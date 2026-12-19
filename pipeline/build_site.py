@@ -2,15 +2,17 @@
 
 Usage: python pipeline/build_site.py [out_dir]   (default: build/site)
 
-Writes index.html, privacy/index.html, method/index.html, assets/site.css and
-robots.txt. Every page carries a visible DRAFT banner and a
+Writes index.html, privacy/index.html, method/index.html, stations/index.html,
+firearms/index.html, fleet/index.html, assets/site.css and robots.txt. Every page carries a visible DRAFT banner and a
 <meta name="robots" content="noindex, nofollow">; robots.txt disallows all
 crawling. Indexing stays off: there is no opt-in in this build.
 The build refuses to write anything if the source register fails its schema
 or the data gate.
 """
 import html
+import json
 import shutil
+from collections import Counter, defaultdict
 import sys
 from pathlib import Path
 
@@ -28,7 +30,54 @@ from pw_common import (
 )
 
 DEFAULT_OUT = ROOT / "build" / "site"
-PAGES = (("/", "Home"), ("/method/", "Method and labels"), ("/privacy/", "Privacy"))
+PAGES = (
+    ("/", "Home"),
+    ("/stations/", "Stations"),
+    ("/firearms/", "Firearms"),
+    ("/fleet/", "Fleet"),
+    ("/method/", "Method and labels"),
+    ("/privacy/", "Privacy"),
+)
+CRIMEWATCH_BASE = SIBLINGS[0][1].rstrip("/")
+DATA_FILES = ("stations.json", "satellites.json", "firearm_losses.json", "fleet_provinces.json")
+
+MATCH_TEXT = {
+    "exact": "Matched exactly",
+    "case_or_punctuation_only": "Matched (capitalisation or punctuation differs)",
+    "mapped": "Matched by explicit mapping",
+    "rnw4070_only": "Only in RNW4070 Annexure A",
+    "crimewatch_only": "Only in CrimeWatch SA",
+}
+SAT_MATCH_TEXT = {
+    "exact": "Linked exactly",
+    "mapped": "Linked by explicit mapping",
+    "main_station_not_in_station_lists": "Main station not in the station lists",
+}
+FIREARM_MATCH_TEXT = {
+    "matched": "Joined",
+    "matched_annexure_rename": "Joined (annexure states the new name)",
+    "unmatched": "Not joined",
+    "not_joined_p_comm": "P COMM row, not joined",
+}
+YEAR_BAND_TEXT = {
+    "before_2010": "Before 2010",
+    "2010_2014": "2010-2014",
+    "2015_2019": "2015-2019",
+    "2020_2024": "2020-2024",
+    "2025_2026": "2025-2026",
+}
+ODO_BAND_TEXT = {
+    "0_100000_km": "0-100 000 km",
+    "100000_200000_km": "100 000-200 000 km",
+    "200000_300000_km": "200 000-300 000 km",
+    "over_300000_km": "Over 300 000 km",
+}
+REASON_TEXT = {"mechanical_repair": "Mechanical repair", "panel_beating": "Panel-beating", "service": "Service"}
+BLOCK_KIND_TEXT = {
+    "province": "Province block",
+    "supplementary_province": "Supplementary province block",
+    "p_comm": "P COMM block",
+}
 ROBOTS_TXT = "User-agent: *\nDisallow: /\n"
 CSP = "default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
 
@@ -188,16 +237,343 @@ def method_page() -> str:
     return page("/method/", "Method and labels", body)
 
 
+def n(value) -> str:
+    if value is None:
+        return "&mdash;"
+    if isinstance(value, int) and not isinstance(value, bool):
+        return f"{value:,}".replace(",", " ")
+    return e(value)
+
+
+def load_data(data_dir: Path = DATA_DIR) -> dict:
+    docs = {}
+    for name in DATA_FILES:
+        docs[name] = json.loads((Path(data_dir) / name).read_text(encoding="utf-8"))
+    return docs
+
+
+def _sources(doc: dict) -> str:
+    items = []
+    for s in doc["sources"]:
+        date = f", published {e(s['published'])}" if s.get("published") else ""
+        items.append(f"<li>{_link(s['url'], s['name'])}{date}</li>")
+    return "<ul>\n" + "\n".join(items) + "\n</ul>"
+
+
+def _cw_link(path, text) -> str:
+    if not path:
+        return e(text)
+    return _link(CRIMEWATCH_BASE + path, text)
+
+
+def _notes(doc: dict) -> str:
+    return "<ul>\n" + "\n".join(f"<li>{e(x)}</li>" for x in doc.get("notes", [])) + "\n</ul>"
+
+
+def stations_page(st: dict, sat: dict) -> str:
+    rec = st["reconciliation"]
+    srec = sat["reconciliation"]
+    by_prov = defaultdict(Counter)
+    for s in st["stations"]:
+        by_prov[s["province"]][s["match_status"]] += 1
+        by_prov[s["province"]]["records"] += 1
+    sat_by_prov = Counter(s["province"] for s in sat["satellites"])
+    prov_rows = []
+    for prov in sorted(by_prov):
+        c = by_prov[prov]
+        prov_rows.append(
+            f"<tr><td>{e(prov)}</td><td>{n(c['records'])}</td><td>{n(c['exact'] + c['case_or_punctuation_only'] + c['mapped'])}</td>"
+            f"<td>{n(c['rnw4070_only'])}</td><td>{n(c['crimewatch_only'])}</td><td>{n(sat_by_prov.get(prov, 0))}</td></tr>"
+        )
+    mapping = "\n".join(
+        f"<tr><td>{e(m['province'])}</td><td>{e(m['rnw4070_name'])}</td><td>{e(m['crimewatch_name'])}</td><td>{e(m['note'])}</td></tr>"
+        for m in st["name_mapping"]
+    )
+    only_rows = "\n".join(f"<tr><td>{e(x)}</td><td>Only in RNW4070 Annexure A</td></tr>" for x in rec["rnw4070_only_names"])
+    only_rows += "\n" + "\n".join(f"<tr><td>{e(x)}</td><td>Only in CrimeWatch SA</td></tr>" for x in rec["crimewatch_only_names"])
+    sat_map = "\n".join(
+        f"<tr><td>{e(m['province'])}</td><td>{e(m['annexure_b_main'])}</td><td>{e(m['station_list_name'])}</td><td>{e(m['note'])}</td></tr>"
+        for m in sat["main_station_mapping"]
+    )
+    sat_unlinked = "\n".join(f"<li>{e(x)}</li>" for x in srec["main_not_in_station_lists_names"])
+    station_rows = []
+    for s in sorted(st["stations"], key=lambda x: (x["province"], x["station"].lower())):
+        key = s["station_key"]
+        station_rows.append(
+            "<tr>"
+            f"<td>{e(s['province'])}</td><td>{e(s['station'])}</td><td>{e(s['district']) if s['district'] else '&mdash;'}</td>"
+            f"<td><code>{e(key)}</code></td>"
+            f"<td>{_cw_link(s['crimewatch_profile_path'], 'CrimeWatch profile') if s['crimewatch_profile_path'] else '&mdash;'}</td>"
+            f"<td>{e(MATCH_TEXT.get(s['match_status'], s['match_status']))}</td>"
+            f"<td>{n(s['ideal_posts'])}</td>"
+            "</tr>"
+        )
+    sat_rows = []
+    st_by_key = {s["station_key"]: s for s in st["stations"]}
+    for s in sorted(sat["satellites"], key=lambda x: x["satellite_no"]):
+        mk = s["main_station_key"]
+        main = st_by_key.get(mk)
+        main_cell = e(s["main_station_name_annexure_b"])
+        if mk:
+            main_cell += f" (<code>{e(mk)}</code>)"
+            if main and main["crimewatch_profile_path"]:
+                main_cell += " " + _cw_link(main["crimewatch_profile_path"], "CrimeWatch profile")
+        sat_rows.append(
+            f"<tr><td>{n(s['satellite_no'])}</td><td>{e(s['province'])}</td><td>{e(s['satellite'])}</td>"
+            f"<td><code>{e(s['satellite_key'])}</code></td><td>{main_cell}</td>"
+            f"<td>{e(SAT_MATCH_TEXT.get(s['main_match_status'], s['main_match_status']))}</td></tr>"
+        )
+    body = f"""<h1>Police stations and satellite stations</h1>
+<p>Label: <strong>{e(st['label'])}</strong>. Station key scheme shared with CrimeWatch SA: <code>{e(st['key_scheme'])}</code>.</p>
+<h2>Sources</h2>
+{_sources(st)}
+{_sources(sat)}
+<h2>Summary</h2>
+<table>
+<tbody>
+<tr><th>Stations in RNW4070 Annexure A</th><td>{n(rec['rnw4070_annexure_a_rows'])}</td></tr>
+<tr><th>Stations in the CrimeWatch SA station file</th><td>{n(rec['crimewatch_station_rows'])}</td></tr>
+<tr><th>Matched one to one</th><td>{n(rec['matched_total'])} ({n(rec['matched_exact'])} exactly, {n(rec['matched_case_or_punctuation_only'])} apart from capitalisation or punctuation, {n(rec['matched_by_explicit_mapping'])} by explicit mapping)</td></tr>
+<tr><th>Only in RNW4070 Annexure A</th><td>{n(rec['rnw4070_only'])}</td></tr>
+<tr><th>Only in CrimeWatch SA</th><td>{n(rec['crimewatch_only'])}</td></tr>
+<tr><th>Station records in the master list</th><td>{n(rec['station_records'])}</td></tr>
+<tr><th>Station key collisions</th><td>{n(rec['station_key_collisions'])} in the master list; {n(rec['crimewatch_key_collisions'])} across the {n(rec['crimewatch_station_rows'])} CrimeWatch SA stations</td></tr>
+<tr><th>Designated satellite stations (RNW4070 Annexure B)</th><td>{n(srec['satellites'])}</td></tr>
+<tr><th>Satellites linked to a main station</th><td>{n(srec['main_linked_exact'] + srec['main_linked_by_mapping'])} ({n(srec['main_linked_exact'])} exactly, {n(srec['main_linked_by_mapping'])} by explicit mapping)</td></tr>
+<tr><th>Satellites whose main station is not in the station lists</th><td>{n(srec['main_not_in_station_lists'])}</td></tr>
+</tbody>
+</table>
+<h2>Notes</h2>
+{_notes(st)}
+{_notes(sat)}
+<h2>By province</h2>
+<table>
+<thead><tr><th>Province</th><th>Station records</th><th>Matched</th><th>Only in RNW4070</th><th>Only in CrimeWatch SA</th><th>Satellites</th></tr></thead>
+<tbody>
+{chr(10).join(prov_rows)}
+</tbody>
+</table>
+<h2>Name mapping between RNW4070 and CrimeWatch SA</h2>
+<table>
+<thead><tr><th>Province</th><th>RNW4070 name</th><th>CrimeWatch SA name</th><th>Note</th></tr></thead>
+<tbody>
+{mapping}
+</tbody>
+</table>
+<h2>Stations listed in only one source</h2>
+<p>These are kept as separate records and flagged; none is dropped or merged without a source.</p>
+<table>
+<thead><tr><th>Province and station</th><th>Listed in</th></tr></thead>
+<tbody>
+{only_rows}
+</tbody>
+</table>
+<h2>Satellite stations</h2>
+<table>
+<thead><tr><th>Province</th><th>Annexure B main station</th><th>Station list name</th><th>Note</th></tr></thead>
+<tbody>
+{sat_map}
+</tbody>
+</table>
+<p>Satellites whose main station is not in the station lists (their main station key is left empty):</p>
+<ul>
+{sat_unlinked}
+</ul>
+<table>
+<thead><tr><th>No.</th><th>Province</th><th>Satellite</th><th>Satellite key</th><th>Main station</th><th>Link</th></tr></thead>
+<tbody>
+{chr(10).join(sat_rows)}
+</tbody>
+</table>
+<h2>Station master list</h2>
+<table>
+<thead><tr><th>Province</th><th>Station</th><th>District</th><th>Station key</th><th>CrimeWatch SA</th><th>Match</th><th>Ideal posts</th></tr></thead>
+<tbody>
+{chr(10).join(station_rows)}
+</tbody>
+</table>
+"""
+    return page("/stations/", "Stations", body)
+
+
+def firearms_page(fl: dict, st: dict) -> str:
+    rec = fl["reconciliation"]
+    g = rec["printed_grand_total"]
+    year_rows = "\n".join(
+        f"<tr><td>{e(y['financial_year'])}</td><td>{n(y['stolen'])}</td><td>{n(y['lost'])}</td><td>{n(y['total'])}</td></tr>"
+        for y in fl["years"]
+    )
+    kinds = rec["totals_by_block_kind"]
+    kind_rows = "\n".join(
+        f"<tr><td>{e(BLOCK_KIND_TEXT.get(k, k))}</td><td>{n(v)}</td></tr>" for k, v in kinds.items()
+    )
+    pcomm = [r for r in fl["records"] if r["entity_type"] == "p_comm"]
+    pcomm_rows = "\n".join(
+        f"<tr><td>{e(r['financial_year'])}</td><td>{e(r['block_label'])}</td><td>{e(r['station_name_annexure'])}</td>"
+        f"<td>{n(r['stolen'])}</td><td>{n(r['lost'])}</td><td>{n(r['total'])}</td></tr>"
+        for r in pcomm
+    )
+    agg = defaultdict(lambda: {"stolen": 0, "lost": 0, "total": 0, "years": Counter()})
+    for r in fl["records"]:
+        if r["entity_type"] != "station":
+            continue
+        k = (r["province"], r["station_key"] or "", r["station_name_annexure"] if not r["station_key"] else "")
+        a = agg[k]
+        a["stolen"] += r["stolen"]
+        a["lost"] += r["lost"]
+        a["total"] += r["total"]
+        a["years"][r["financial_year"]] += r["total"]
+        a["name"] = r["station_name_annexure"]
+        a["status"] = r["match_status"]
+    st_by_key = {s["station_key"]: s for s in st["stations"]}
+    top = sorted(agg.items(), key=lambda kv: (-kv[1]["total"], kv[0][0], kv[1]["name"]))[:20]
+    top_rows = []
+    for (prov, key, _), a in top:
+        if key and key in st_by_key:
+            name = _cw_link(st_by_key[key]["crimewatch_profile_path"], st_by_key[key]["station"])
+            keycell = f"<code>{e(key)}</code>"
+        else:
+            name = e(a["name"])
+            keycell = "&mdash;"
+        top_rows.append(
+            f"<tr><td>{e(prov)}</td><td>{name}</td><td>{keycell}</td><td>{n(a['stolen'])}</td><td>{n(a['lost'])}</td><td>{n(a['total'])}</td>"
+            f"<td>{e(FIREARM_MATCH_TEXT.get(a['status'], a['status']))}</td></tr>"
+        )
+    unmatched = "\n".join(
+        f"<tr><td>{e(u['province'])}</td><td>{e(u['station_name_annexure'])}</td><td>{n(u['rows'])}</td><td>{e(u['note'])}</td></tr>"
+        for u in rec["unmatched_station_names"]
+    )
+    blocks = "\n".join(
+        f"<tr><td>{e(b['financial_year'])}</td><td>{e(b['block_label'])}</td><td>{e(BLOCK_KIND_TEXT.get(b['block_kind'], b['block_kind']))}</td>"
+        f"<td>{n(b['rows'])}</td><td>{n(b['printed_total'])}</td></tr>"
+        for b in fl["blocks"]
+    )
+    body = f"""<h1>Official SAPS firearms stolen or lost</h1>
+<p>Label: <strong>{e(fl['label'])}</strong>. Period: {e(fl['period'])}.</p>
+<h2>Sources</h2>
+{_sources(fl)}
+<h2>Custody split</h2>
+<p>{e(fl['custody_split_note'])}</p>
+<h2>National totals by financial year</h2>
+<p>"Stolen" and "lost" are summed over all firearm types from the annexure's stolen and lost columns.</p>
+<table>
+<thead><tr><th>Financial year</th><th>Stolen</th><th>Lost</th><th>Total</th></tr></thead>
+<tbody>
+{year_rows}
+<tr><th>All years (printed grand total)</th><td>{n(g['stolen'])}</td><td>{n(g['lost'])}</td><td>{n(g['total'])}</td></tr>
+</tbody>
+</table>
+<p>The parsed rows add up to {n(rec['parsed_rows_total'])}, equal to the printed grand total of {n(g['total'])}.</p>
+<h2>Station rows and P COMM rows</h2>
+<p>The annexure has {n(rec['annexure_rows'])} rows: {n(rec['station_rows'])} station rows and {n(rec['p_comm_rows'])} rows under blocks labelled "P COMM". P COMM rows are kept apart from station counts. The annexure does not say what "P COMM" means.</p>
+<table>
+<thead><tr><th>Block kind</th><th>Firearms</th></tr></thead>
+<tbody>
+{kind_rows}
+</tbody>
+</table>
+<p>Of the {n(rec['station_rows'])} station rows, {n(rec['station_rows_matched'])} join to a station key, {n(rec['station_rows_matched_annexure_rename'])} join because the annexure itself states the new name, and {n(rec['station_rows_unmatched'])} do not join. Unjoined rows are kept, with no station key.</p>
+<table>
+<thead><tr><th>Financial year</th><th>Block label</th><th>Block kind</th><th>Rows</th><th>Printed block total</th></tr></thead>
+<tbody>
+{blocks}
+</tbody>
+</table>
+<h2>P COMM rows</h2>
+<table>
+<thead><tr><th>Financial year</th><th>Block</th><th>Name in annexure</th><th>Stolen</th><th>Lost</th><th>Total</th></tr></thead>
+<tbody>
+{pcomm_rows}
+</tbody>
+</table>
+<h2>Top 20 stations by firearms stolen or lost, all years</h2>
+<p>Station rows only; P COMM rows are excluded. Where a name did not join to a station key, the annexure name is shown.</p>
+<table>
+<thead><tr><th>Province</th><th>Station</th><th>Station key</th><th>Stolen</th><th>Lost</th><th>Total</th><th>Join</th></tr></thead>
+<tbody>
+{chr(10).join(top_rows)}
+</tbody>
+</table>
+<h2>Station names not joined to a station key</h2>
+<table>
+<thead><tr><th>Province</th><th>Name in annexure</th><th>Rows</th><th>Note</th></tr></thead>
+<tbody>
+{unmatched}
+</tbody>
+</table>
+<h2>Notes</h2>
+{_notes(fl)}
+"""
+    return page("/firearms/", "Firearms", body)
+
+
+def fleet_page(fl: dict) -> str:
+    nat = fl["national"]
+    n7 = fl["nw4407_national"]
+    rows = []
+    for r in fl["rows"]:
+        rows.append(
+            f"<tr><td>{e(r['province'])}</td><td>{n(r['fleet_total'])}</td><td>{n(r['booked_in_total'])}</td>"
+            + "".join(f"<td>{n(r['year_of_manufacture'][k])}</td>" for k in YEAR_BAND_TEXT)
+            + "".join(f"<td>{n(r['odometer'][k])}</td>" for k in ODO_BAND_TEXT)
+            + "".join(f"<td>{n(r['booked_in_by_reason'][k])}</td>" for k in REASON_TEXT)
+            + "</tr>"
+        )
+    nat_row = (
+        f"<tr><th>National total</th><td>{n(nat['fleet_total'])}</td><td>{n(nat['booked_in_total'])}</td>"
+        + "".join(f"<td>{n(nat['year_of_manufacture'][k])}</td>" for k in YEAR_BAND_TEXT)
+        + "".join(f"<td>{n(nat['odometer'][k])}</td>" for k in ODO_BAND_TEXT)
+        + "".join(f"<td>{n(nat['booked_in_by_reason'][k])}</td>" for k in REASON_TEXT)
+        + "</tr>"
+    )
+    heads = "".join(f"<th>{e(v)}</th>" for v in list(YEAR_BAND_TEXT.values()) + list(ODO_BAND_TEXT.values()) + list(REASON_TEXT.values()))
+    body = f"""<h1>SAPS vehicle fleet by province</h1>
+<p>Label: <strong>{e(fl['label'])}</strong> for the NW4408 figures.</p>
+<h2>Sources</h2>
+{_sources(fl)}
+<h2>Fleet by province (NW4408)</h2>
+<p>"Booked in" means vehicles booked in for maintenance or repairs (reply section (2)(a)). NW4408 does not give operational or unserviceable counts by province, so those columns are not shown by province.</p>
+<table>
+<thead><tr><th>Province</th><th>Fleet</th><th>Booked in</th>{heads}</tr></thead>
+<tbody>
+{chr(10).join(rows)}
+{nat_row}
+</tbody>
+</table>
+<h2>National status figures (NW4407)</h2>
+<p>Label: <strong>{e(n7['label'])}</strong>. As at {e(n7['as_at'])}.</p>
+<table>
+<tbody>
+<tr><th>Fleet</th><td>{n(n7['fleet_total'])}</td></tr>
+<tr><th>Operational</th><td>{n(n7['operational'])}</td></tr>
+<tr><th>Booked in</th><td>{n(n7['booked_in'])}</td></tr>
+<tr><th>Unserviceable (board of survey)</th><td>{n(n7['unserviceable_board_of_survey'])}</td></tr>
+</tbody>
+</table>
+<p>{e(n7['note'])}</p>
+<h2>Station-level vehicle data</h2>
+<p>Station-level vehicle data is not in the primary parliamentary replies; fleet figures are province level only.</p>
+<h2>Notes</h2>
+{_notes(fl)}
+"""
+    return page("/fleet/", "Fleet", body)
+
+
 def build(out: Path = DEFAULT_OUT, sources_path: Path = SOURCES_PATH) -> Path:
     out = Path(out)
-    failures = popia_gate.check_tree(Path(sources_path).parent)
+    data_dir = Path(sources_path).parent
+    failures = popia_gate.check_tree(data_dir)
     if failures:
         raise SystemExit("FAIL build refused: data gate failed\n" + "\n".join("FAIL " + f for f in failures))
     register = ss.load_register(sources_path)
+    docs = load_data(data_dir)
     files = {
         "index.html": home_page(register),
         "privacy/index.html": privacy_page(),
         "method/index.html": method_page(),
+        "stations/index.html": stations_page(docs["stations.json"], docs["satellites.json"]),
+        "firearms/index.html": firearms_page(docs["firearm_losses.json"], docs["stations.json"]),
+        "fleet/index.html": fleet_page(docs["fleet_provinces.json"]),
         "assets/site.css": CSS,
         "robots.txt": ROBOTS_TXT,
     }

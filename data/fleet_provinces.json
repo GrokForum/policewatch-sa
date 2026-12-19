@@ -1,0 +1,326 @@
+{
+  "dataset": "fleet_provinces",
+  "title": "SAPS vehicle fleet by province (NW4408) with national NW4407 figures",
+  "label": "Proven",
+  "sources": [
+    {
+      "name": "NW4408 reply (27 Aug 2026), sections (1)(b), (1)(d) and (2)(a)",
+      "url": "https://pmg.org.za/committee-question/40098/",
+      "published": "2026-08-27"
+    },
+    {
+      "name": "NW4408 Annexure A workbook: vehicles booked in for maintenance or repairs",
+      "url": "https://pmg.org.za/committee-question/40098/",
+      "published": "2026-08-27"
+    },
+    {
+      "name": "NW4407 reply (17 Sep 2026), national figures as cited in the scoping research",
+      "url": "https://pmg.org.za/committee-question/40777/",
+      "published": "2026-09-17"
+    }
+  ],
+  "national": {
+    "fleet_total": 42648,
+    "booked_in_total": 6925,
+    "year_of_manufacture": {
+      "before_2010": 1875,
+      "2010_2014": 3971,
+      "2015_2019": 12450,
+      "2020_2024": 18198,
+      "2025_2026": 6154
+    },
+    "odometer": {
+      "0_100000_km": 11699,
+      "100000_200000_km": 10932,
+      "200000_300000_km": 10639,
+      "over_300000_km": 9378
+    },
+    "booked_in_by_reason": {
+      "mechanical_repair": 5565,
+      "panel_beating": 892,
+      "service": 468
+    },
+    "annexure_a_rows_counted": 6925
+  },
+  "nw4407_national": {
+    "label": "Established",
+    "as_at": "2026-08-14",
+    "fleet_total": 42648,
+    "operational": 35377,
+    "booked_in": 6925,
+    "unserviceable_board_of_survey": 1531,
+    "note": "National figures only, as cited by the scoping research from NW4407. The NW4407 reply is not among the source files, so these figures were not re-read from the primary reply. Operational plus booked in plus unserviceable is 43 833, which is more than the fleet of 42 648, so the categories overlap or are counted differently; they are not added or reconciled here."
+  },
+  "notes": [
+    "Head Office (called National Head Garage in reply section (2)(a) and NAT HEAD OFFICE in Annexure A) is listed separately from the nine provinces.",
+    "Vehicles booked in for maintenance or repairs are not the same as vehicles classified unserviceable.",
+    "Station-level vehicle data is not in the primary parliamentary replies; fleet figures are province level only.",
+    "Vehicle registration numbers in Annexure A are not stored.",
+    "A dash in the reply is recorded as 0."
+  ],
+  "reconciliation": {
+    "problems": []
+  },
+  "rows": [
+    {
+      "province": "Eastern Cape",
+      "province_code": "ec",
+      "is_province": true,
+      "fleet_total": 4046,
+      "year_of_manufacture": {
+        "before_2010": 109,
+        "2010_2014": 298,
+        "2015_2019": 1171,
+        "2020_2024": 1839,
+        "2025_2026": 629
+      },
+      "odometer": {
+        "0_100000_km": 966,
+        "100000_200000_km": 1085,
+        "200000_300000_km": 1163,
+        "over_300000_km": 832
+      },
+      "booked_in_total": 983,
+      "booked_in_by_reason": {
+        "mechanical_repair": 848,
+        "panel_beating": 84,
+        "service": 51
+      },
+      "annexure_a_rows_counted": 983
+    },
+    {
+      "province": "Free State",
+      "province_code": "fs",
+      "is_province": true,
+      "fleet_total": 2541,
+      "year_of_manufacture": {
+        "before_2010": 61,
+        "2010_2014": 178,
+        "2015_2019": 920,
+        "2020_2024": 984,
+        "2025_2026": 398
+      },
+      "odometer": {
+        "0_100000_km": 563,
+        "100000_200000_km": 558,
+        "200000_300000_km": 742,
+        "over_300000_km": 678
+      },
+      "booked_in_total": 484,
+      "booked_in_by_reason": {
+        "mechanical_repair": 361,
+        "panel_beating": 50,
+        "service": 73
+      },
+      "annexure_a_rows_counted": 484
+    },
+    {
+      "province": "Gauteng",
+      "province_code": "gp",
+      "is_province": true,
+      "fleet_total": 7439,
+      "year_of_manufacture": {
+        "before_2010": 160,
+        "2010_2014": 347,
+        "2015_2019": 2369,
+        "2020_2024": 3505,
+        "2025_2026": 1058
+      },
+      "odometer": {
+        "0_100000_km": 1975,
+        "100000_200000_km": 1894,
+        "200000_300000_km": 2068,
+        "over_300000_km": 1502
+      },
+      "booked_in_total": 1642,
+      "booked_in_by_reason": {
+        "mechanical_repair": 1242,
+        "panel_beating": 353,
+        "service": 47
+      },
+      "annexure_a_rows_counted": 1642
+    },
+    {
+      "province": "KwaZulu-Natal",
+      "province_code": "kzn",
+      "is_province": true,
+      "fleet_total": 5226,
+      "year_of_manufacture": {
+        "before_2010": 57,
+        "2010_2014": 347,
+        "2015_2019": 1325,
+        "2020_2024": 2540,
+        "2025_2026": 957
+      },
+      "odometer": {
+        "0_100000_km": 1688,
+        "100000_200000_km": 1233,
+        "200000_300000_km": 1128,
+        "over_300000_km": 1177
+      },
+      "booked_in_total": 1416,
+      "booked_in_by_reason": {
+        "mechanical_repair": 1164,
+        "panel_beating": 98,
+        "service": 154
+      },
+      "annexure_a_rows_counted": 1416
+    },
+    {
+      "province": "Limpopo",
+      "province_code": "lp",
+      "is_province": true,
+      "fleet_total": 2485,
+      "year_of_manufacture": {
+        "before_2010": 32,
+        "2010_2014": 52,
+        "2015_2019": 671,
+        "2020_2024": 1335,
+        "2025_2026": 395
+      },
+      "odometer": {
+        "0_100000_km": 629,
+        "100000_200000_km": 663,
+        "200000_300000_km": 598,
+        "over_300000_km": 595
+      },
+      "booked_in_total": 398,
+      "booked_in_by_reason": {
+        "mechanical_repair": 270,
+        "panel_beating": 59,
+        "service": 69
+      },
+      "annexure_a_rows_counted": 398
+    },
+    {
+      "province": "Mpumalanga",
+      "province_code": "mp",
+      "is_province": true,
+      "fleet_total": 1875,
+      "year_of_manufacture": {
+        "before_2010": 53,
+        "2010_2014": 63,
+        "2015_2019": 505,
+        "2020_2024": 887,
+        "2025_2026": 367
+      },
+      "odometer": {
+        "0_100000_km": 420,
+        "100000_200000_km": 379,
+        "200000_300000_km": 428,
+        "over_300000_km": 648
+      },
+      "booked_in_total": 289,
+      "booked_in_by_reason": {
+        "mechanical_repair": 258,
+        "panel_beating": 31,
+        "service": 0
+      },
+      "annexure_a_rows_counted": 289
+    },
+    {
+      "province": "Northern Cape",
+      "province_code": "nc",
+      "is_province": true,
+      "fleet_total": 1636,
+      "year_of_manufacture": {
+        "before_2010": 78,
+        "2010_2014": 231,
+        "2015_2019": 509,
+        "2020_2024": 593,
+        "2025_2026": 225
+      },
+      "odometer": {
+        "0_100000_km": 322,
+        "100000_200000_km": 329,
+        "200000_300000_km": 385,
+        "over_300000_km": 600
+      },
+      "booked_in_total": 394,
+      "booked_in_by_reason": {
+        "mechanical_repair": 352,
+        "panel_beating": 35,
+        "service": 7
+      },
+      "annexure_a_rows_counted": 394
+    },
+    {
+      "province": "North West",
+      "province_code": "nw",
+      "is_province": true,
+      "fleet_total": 2197,
+      "year_of_manufacture": {
+        "before_2010": 60,
+        "2010_2014": 111,
+        "2015_2019": 531,
+        "2020_2024": 1100,
+        "2025_2026": 395
+      },
+      "odometer": {
+        "0_100000_km": 519,
+        "100000_200000_km": 523,
+        "200000_300000_km": 583,
+        "over_300000_km": 572
+      },
+      "booked_in_total": 376,
+      "booked_in_by_reason": {
+        "mechanical_repair": 343,
+        "panel_beating": 12,
+        "service": 21
+      },
+      "annexure_a_rows_counted": 376
+    },
+    {
+      "province": "Western Cape",
+      "province_code": "wc",
+      "is_province": true,
+      "fleet_total": 5046,
+      "year_of_manufacture": {
+        "before_2010": 136,
+        "2010_2014": 738,
+        "2015_2019": 1462,
+        "2020_2024": 2010,
+        "2025_2026": 700
+      },
+      "odometer": {
+        "0_100000_km": 1327,
+        "100000_200000_km": 1271,
+        "200000_300000_km": 1359,
+        "over_300000_km": 1089
+      },
+      "booked_in_total": 863,
+      "booked_in_by_reason": {
+        "mechanical_repair": 647,
+        "panel_beating": 170,
+        "service": 46
+      },
+      "annexure_a_rows_counted": 863
+    },
+    {
+      "province": "Head Office",
+      "province_code": null,
+      "is_province": false,
+      "fleet_total": 10157,
+      "year_of_manufacture": {
+        "before_2010": 1129,
+        "2010_2014": 1606,
+        "2015_2019": 2987,
+        "2020_2024": 3405,
+        "2025_2026": 1030
+      },
+      "odometer": {
+        "0_100000_km": 3290,
+        "100000_200000_km": 2997,
+        "200000_300000_km": 2185,
+        "over_300000_km": 1685
+      },
+      "booked_in_total": 80,
+      "booked_in_by_reason": {
+        "mechanical_repair": 80,
+        "panel_beating": 0,
+        "service": 0
+      },
+      "annexure_a_rows_counted": 80
+    }
+  ]
+}

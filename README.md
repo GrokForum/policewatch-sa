@@ -26,7 +26,7 @@ Claims stay marked Alleged until they are proven or a court rules. The scoping r
 
 ## Build, checks and tests
 
-Standard-library Python 3.11+ for the build and gates; `pytest` for the tests.
+Standard-library Python 3.11+ for the build and gates; `pytest` for the tests. Rebuilding the datasets from the source documents needs `pdftotext` (poppler-utils), and `openpyxl` for the NW4408 workbook.
 
 ```bash
 python -m venv .venv
@@ -37,14 +37,18 @@ python -m venv .venv
 .venv/bin/python -m pytest -q
 ```
 
-- `pipeline/build_site.py` writes a static draft site into `build/site/` (not committed): a home page with the source-register summary, a privacy notice and a method page, plus `robots.txt`.
-- `pipeline/popia_gate.py` checks the committed data files (`data/sources.json`): field allowlists, required fields, schema, and identity-number, phone, email, vehicle-registration, internal-path and internal-name checks. It fails closed on empty, unreadable or unexpected input.
+- `pipeline/build_site.py` writes a static draft site into `build/site/` (not committed): a home page with the source-register summary, a privacy notice, a method page, and pages for stations, firearms and fleet, plus `robots.txt`.
+- `pipeline/popia_gate.py` checks the committed data files (`data/sources.json`, `data/stations.json`, `data/satellites.json`, `data/firearm_losses.json`, `data/fleet_provinces.json`): field allowlists, required fields, schema, and identity-number, phone, email, vehicle-registration, internal-path and internal-name checks. It fails closed on empty, unreadable or unexpected input.
 - `pipeline/site_gate.py` parses the generated HTML and fails closed if a page lacks an effective `noindex, nofollow` meta in the document head or the visible DRAFT banner, if the privacy notice does not carry all ten shared privacy rules word for word, if `robots.txt` does not disallow everything, if director or registration details appear, if a local path or internal name leaks, if a required page is missing, or if `changes/` is missing or has been copied into the site.
 
 ## Data
 
 | Path | What |
 |---|---|
+| `data/stations.json` | Station master list: RNW4070 Annexure A joined to CrimeWatch SA stations, with the shared station key and reconciliation. |
+| `data/satellites.json` | Designated satellite stations from RNW4070 Annexure B, linked to their main station key. |
+| `data/firearm_losses.json` | Official SAPS firearms stolen or lost by station and financial year, from NW2490 Annexure A, with P COMM rows kept separate. |
+| `data/fleet_provinces.json` | SAPS vehicle fleet by province from NW4408, with national NW4407 figures. No vehicle registration numbers. |
 | `data/sources.json` | Source register: each source's name, URL, extra URLs, fetch method, format, update cadence, last-checked date, fetch status and notes, taken from the project's scoping research of 9 Dec 2026. |
 
 ## Change process

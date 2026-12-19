@@ -41,7 +41,7 @@ from pw_common import (
 )
 
 DEFAULT_SITE = ROOT / "build" / "site"
-REQUIRED_PAGES = ("index.html", "privacy/index.html", "method/index.html", "robots.txt", "assets/site.css")
+REQUIRED_PAGES = ("index.html", "privacy/index.html", "method/index.html", "stations/index.html", "firearms/index.html", "fleet/index.html", "robots.txt", "assets/site.css")
 TEXT_SUFFIXES = {".html", ".css", ".txt", ".json", ".js", ".xml", ".yml", ".svg"}
 HIDDEN_TAGS = {"template", "noscript", "script", "style", "textarea", "iframe", "noembed", "noframes"}
 VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}

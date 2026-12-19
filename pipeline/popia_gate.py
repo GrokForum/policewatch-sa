@@ -5,8 +5,10 @@ Usage: python pipeline/popia_gate.py [data_dir]
 Fails closed (exit 1) if:
   - the data directory is missing, or holds no files, or holds a file type or
     file that has no reviewed rule (new data files fail until reviewed);
-  - data/sources.json is empty, unreadable, not valid JSON, or fails the
-    source-register schema (required fields, field allowlist, value sets);
+  - a reviewed JSON file is empty, unreadable, not valid JSON, or fails its
+    allowlisted schema (required fields, field allowlist, value sets, key
+    formats, cross-file key references, reconciliation to printed totals);
+  - a reviewed file is missing;
   - any string anywhere in a data file matches an identity-number, phone,
     email (other than the published privacy contact), vehicle-registration
     or local file-system path pattern, or contains an internal name
@@ -15,9 +17,11 @@ Fails closed (exit 1) if:
 """
 import csv
 import json
+import re
 import sys
 from pathlib import Path
 
+import data_schemas as ds
 import sources_schema as ss
 from pw_common import (
     DATA_DIR,
@@ -26,12 +30,22 @@ from pw_common import (
     personal_info_findings,
 )
 
-# Reviewed data files. Anything else under data/ fails closed.
-JSON_FILES = {"sources.json"}
-# Reviewed CSV column allowlists (none yet; station, firearm and fleet tables
-# arrive in later build units and need a reviewed entry here first).
+# Reviewed JSON data files and their validators. Anything else fails closed.
+JSON_FILES = ("sources.json", "stations.json", "satellites.json", "firearm_losses.json", "fleet_provinces.json")
+# Reviewed CSV column allowlists (none yet).
 CSV_ALLOWLIST: dict = {}
 ALLOWED_SUFFIXES = {".json", ".csv"}
+
+# Generic vehicle-registration token: 6-10 letters and digits, starting with a
+# letter, mixing both, e.g. the formats in the NW4408 Annexure A workbook.
+# Parliamentary question numbers (NW1234, RNW1234) are excluded.
+REG_TOKEN_RE = re.compile(r"\b(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z][A-Z0-9]{5,9}\b")
+QUESTION_NO_RE = re.compile(r"^R?NW\d{4}$")
+
+
+def registration_tokens(text: str) -> list:
+    from pw_common import decode_text
+    return [t for t in REG_TOKEN_RE.findall(decode_text(text).upper()) if not QUESTION_NO_RE.match(t)]
 
 
 def _walk_strings(value, where):
@@ -52,19 +66,45 @@ def scan_strings(pairs, banned: set) -> list:
     failures = []
     for where, text in pairs:
         failures.extend(personal_info_findings(text, where))
+        if registration_tokens(text):
+            failures.append(f"{where}: vehicle-registration token")
         if banned_hits(text, banned):
             failures.append(f"{where}: internal name")
     return failures
 
 
-def check_sources(path: Path, banned: set) -> list:
+def _load_json(path: Path):
     try:
-        doc = ss.load_register(path)
-    except ss.RegisterError as exc:
-        return [f"{path.name}: {exc} (fails closed)"]
-    failures = [f"{path.name}: {x}" for x in ss.validate_register(doc)]
-    failures.extend(scan_strings(_walk_strings(doc, path.name), banned))
-    return failures
+        raw = path.read_text(encoding="utf-8")
+    except OSError as exc:
+        return None, f"{path.name}: unreadable ({exc.__class__.__name__}) (fails closed)"
+    if not raw.strip():
+        return None, f"{path.name}: empty file (fails closed)"
+    try:
+        return json.loads(raw), None
+    except ValueError:
+        return None, f"{path.name}: not valid JSON (fails closed)"
+
+
+def check_json(path: Path, banned: set, stations_doc=None) -> tuple:
+    doc, err = _load_json(path)
+    if err:
+        return [err], None
+    name = path.name
+    if name == "sources.json":
+        failures = [f"{name}: {x}" for x in ss.validate_register(doc)]
+    elif name == "stations.json":
+        failures = ds.validate_stations(doc)
+    elif name == "satellites.json":
+        failures = ds.validate_satellites(doc, stations_doc)
+    elif name == "firearm_losses.json":
+        failures = ds.validate_firearms(doc, stations_doc)
+    elif name == "fleet_provinces.json":
+        failures = ds.validate_fleet(doc)
+    else:
+        failures = [f"{name}: JSON file has no reviewed rule (fails closed)"]
+    failures = list(failures) + scan_strings(_walk_strings(doc, name), banned)
+    return failures, doc
 
 
 def check_csv(path: Path, banned: set) -> list:
@@ -99,21 +139,27 @@ def check_tree(data_dir: Path = DATA_DIR) -> list:
     except (OSError, ValueError) as exc:
         return [f"banned-terms list unusable: {exc} (fails closed)"]
     failures = []
-    seen_sources = False
-    for path in files:
+    present = {p.relative_to(data_dir).as_posix() for p in files}
+    for req in JSON_FILES:
+        if req not in present:
+            failures.append(f"{req} missing (fails closed)")
+    stations_doc = None
+    if (data_dir / "stations.json").is_file():
+        stations_doc, _ = _load_json(data_dir / "stations.json")
+    # stations.json first so cross-file checks have it
+    ordered = sorted(files, key=lambda p: (p.name != "stations.json", p.name))
+    for path in ordered:
         rel = path.relative_to(data_dir).as_posix()
         if path.suffix not in ALLOWED_SUFFIXES:
             failures.append(f"{rel}: file type has no reviewed rule (fails closed)")
         elif path.suffix == ".json":
-            if rel != "sources.json":
+            if rel not in JSON_FILES:
                 failures.append(f"{rel}: JSON file has no reviewed rule (fails closed)")
                 continue
-            seen_sources = True
-            failures.extend(check_sources(path, banned))
+            f, _ = check_json(path, banned, stations_doc)
+            failures.extend(f)
         else:
             failures.extend(check_csv(path, banned))
-    if not seen_sources and not failures:
-        failures.append("sources.json missing (fails closed)")
     return failures
 
 
@@ -125,8 +171,12 @@ def main(argv) -> int:
         except (OSError, ValueError) as exc:
             print("FAIL", f"banned-terms list unusable: {exc} (fails closed)")
             return 1
-        if target.name == "sources.json":
-            failures = check_sources(target, banned)
+        if target.suffix == ".json":
+            stations_doc = None
+            sp = target.parent / "stations.json"
+            if sp.is_file():
+                stations_doc, _ = _load_json(sp)
+            failures, _ = check_json(target, banned, stations_doc)
         elif target.suffix == ".csv":
             failures = check_csv(target, banned)
         else:

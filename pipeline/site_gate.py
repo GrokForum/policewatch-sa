@@ -1,0 +1,269 @@
+"""Hygiene gate for the generated PoliceWatch SA draft site.
+
+Usage: python pipeline/site_gate.py [site_dir]   (default: build/site)
+
+Fails closed (exit 1) if:
+  - the site directory is missing or empty, or a required page is missing;
+  - an HTML page lacks an *effective* robots meta of exactly
+    "noindex, nofollow": the meta must be a real element inside <head>, before
+    <body>. A meta inside an HTML comment, <template>, <noscript>, <script>,
+    <style> or <textarea>, or placed in <body>, does not count. Any other
+    robots meta (for example "index, follow") fails;
+  - an HTML page lacks a visible DRAFT banner (an element with class "draft"
+    outside comments and hidden containers whose text starts with "DRAFT");
+  - the privacy page does not list all ten shared privacy rules word for word,
+    in order, as the items of one ordered list;
+  - robots.txt is missing or does not disallow all crawling;
+  - any generated text contains director or registration-number wording, an
+    identity-number, phone, email (other than the published privacy contact),
+    vehicle-registration or local file-system path pattern, or an internal
+    name (checked against pipeline/banned_terms.sha256);
+  - the repository's changes/ folder is missing or empty, or changes/ or
+    STATUS.md has been copied into the site;
+  - the site holds an unexpected file type.
+"""
+import re
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+
+from pw_common import (
+    CHANGES_DIR,
+    DIRECTOR_RE,
+    PRIVACY_RULES,
+    REG_NUMBER_RE,
+    ROOT,
+    banned_hits,
+    decode_text,
+    load_banned_hashes,
+    normalise,
+    personal_info_findings,
+)
+
+DEFAULT_SITE = ROOT / "build" / "site"
+REQUIRED_PAGES = ("index.html", "privacy/index.html", "method/index.html", "robots.txt", "assets/site.css")
+TEXT_SUFFIXES = {".html", ".css", ".txt", ".json", ".js", ".xml", ".yml", ".svg"}
+HIDDEN_TAGS = {"template", "noscript", "script", "style", "textarea", "iframe", "noembed", "noframes"}
+VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+EXPECTED_ROBOTS = "noindex, nofollow"
+NEVER_IN_SITE = ("changes", "STATUS.md", ".git")
+
+
+def robots_value_ok(value: str) -> bool:
+    parts = [p.strip().lower() for p in value.split(",")]
+    return parts == ["noindex", "nofollow"]
+
+
+class PageParser(HTMLParser):
+    """Collect effective robots metas, the DRAFT banner, ordered lists, links and text."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack = []  # open non-void tags
+        self.seen_body = False
+        self.in_head = False
+        self.head_closed = False
+        self.robots = []  # (content, effective)
+        self.draft_depth = None
+        self.draft_texts = []
+        self._draft_buf = []
+        self.ol_stack = []
+        self.ordered_lists = []  # list of list of item texts
+        self._li_buf = None
+        self.text_parts = []
+        self.attrs_values = []
+        self.hrefs = []
+
+    # -- helpers
+    def _hidden(self) -> bool:
+        return any(t in HIDDEN_TAGS for t in self.stack)
+
+    def handle_starttag(self, tag, attrs):
+        a = {k.lower(): (v or "") for k, v in attrs}
+        for v in a.values():
+            self.attrs_values.append(v)
+        if "href" in a:
+            self.hrefs.append(a["href"])
+        if tag == "head":
+            self.in_head = True
+        if tag == "body":
+            self.seen_body = True
+            self.in_head = False
+        if tag == "meta" and a.get("name", "").strip().lower() == "robots":
+            effective = (
+                self.in_head and not self.seen_body and not self.head_closed
+                and not self._hidden() and "head" in self.stack
+            )
+            self.robots.append((a.get("content", ""), effective))
+        if tag in VOID_TAGS:
+            return
+        classes = a.get("class", "").split()
+        if tag == "div" and "draft" in classes and self.draft_depth is None and not self._hidden():
+            self.draft_depth = len(self.stack)
+            self._draft_buf = []
+        if tag == "ol":
+            self.ol_stack.append([])
+        if tag == "li" and self.ol_stack:
+            self._li_buf = []
+        self.stack.append(tag)
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in VOID_TAGS and self.stack and self.stack[-1] == tag:
+            self.stack.pop()
+
+    def handle_endtag(self, tag):
+        if tag in VOID_TAGS:
+            return
+        if tag in self.stack:
+            while self.stack:
+                t = self.stack.pop()
+                if t == "head" or (t == tag and tag == "head"):
+                    self.head_closed = True
+                if self.draft_depth is not None and t == "div" and len(self.stack) == self.draft_depth:
+                    self.draft_texts.append(normalise("".join(self._draft_buf)))
+                    self.draft_depth = None
+                if t == "li" and self._li_buf is not None and self.ol_stack:
+                    self.ol_stack[-1].append(normalise("".join(self._li_buf)))
+                    self._li_buf = None
+                if t == "ol" and self.ol_stack:
+                    self.ordered_lists.append(self.ol_stack.pop())
+                if t == tag:
+                    break
+            if tag == "head":
+                self.head_closed = True
+                self.in_head = False
+
+    def handle_data(self, data):
+        if self._hidden():
+            return
+        self.text_parts.append(data)
+        if self.draft_depth is not None:
+            self._draft_buf.append(data)
+        if self._li_buf is not None:
+            self._li_buf.append(data)
+
+    def handle_comment(self, data):
+        # Comments are never rendered: nothing inside them counts.
+        return
+
+
+def parse_page(text: str) -> PageParser:
+    p = PageParser()
+    p.feed(text)
+    p.close()
+    return p
+
+
+def check_html(rel: str, text: str) -> tuple:
+    p = parse_page(text)
+    failures = []
+    effective = [c for c, ok in p.robots if ok]
+    if not effective:
+        failures.append(f"{rel}: no effective robots noindex meta in <head>")
+    for c in effective:
+        if not robots_value_ok(c):
+            failures.append(f"{rel}: effective robots meta is not 'noindex, nofollow'")
+    for c, ok in p.robots:
+        if not ok and re.search(r"\bindex\b", c.lower()) and not re.search(r"\bnoindex\b", c.lower()):
+            failures.append(f"{rel}: an indexable robots meta is present")
+    if not any(t.upper().startswith("DRAFT") for t in p.draft_texts):
+        failures.append(f"{rel}: visible DRAFT banner missing")
+    if re.search(r"http-equiv\s*=\s*[\"']?refresh", text, re.I):
+        failures.append(f"{rel}: meta refresh present")
+    return failures, p
+
+
+def check_privacy_rules(rel: str, p: PageParser) -> list:
+    want = [normalise(r) for r in PRIVACY_RULES]
+    for ol in p.ordered_lists:
+        if [normalise(x) for x in ol] == want:
+            return []
+    found = set()
+    for ol in p.ordered_lists:
+        found.update(normalise(x) for x in ol)
+    missing = [i + 1 for i, r in enumerate(want) if r not in found]
+    if missing:
+        return [f"{rel}: privacy rules missing or not word for word: rules {missing}"]
+    return [f"{rel}: privacy rules not listed in order as one ordered list of ten"]
+
+
+def check_robots_txt(site: Path) -> list:
+    path = site / "robots.txt"
+    if not path.is_file():
+        return ["robots.txt missing"]
+    lines = [ln.strip() for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip() and not ln.strip().startswith("#")]
+    if lines != ["User-agent: *", "Disallow: /"]:
+        return ["robots.txt does not disallow all crawling"]
+    return []
+
+
+def check_changes(changes_dir: Path = CHANGES_DIR) -> list:
+    changes_dir = Path(changes_dir)
+    if not changes_dir.is_dir():
+        return ["changes/ folder missing from the repository"]
+    if not any(p.is_file() for p in changes_dir.iterdir()):
+        return ["changes/ folder is empty"]
+    return []
+
+
+def check_site(site: Path = DEFAULT_SITE, changes_dir: Path = CHANGES_DIR) -> list:
+    site = Path(site)
+    failures = check_changes(changes_dir)
+    if not site.is_dir():
+        return failures + ["site directory missing (fails closed)"]
+    files = sorted(p for p in site.rglob("*") if p.is_file())
+    if not files:
+        return failures + ["site directory empty (fails closed)"]
+    for req in REQUIRED_PAGES:
+        if not (site / req).is_file():
+            failures.append(f"{req}: required page missing")
+    for name in NEVER_IN_SITE:
+        if (site / name).exists():
+            failures.append(f"{name} must not be copied into the site")
+    try:
+        banned = load_banned_hashes()
+    except (OSError, ValueError) as exc:
+        return failures + [f"banned-terms list unusable: {exc} (fails closed)"]
+    failures.extend(check_robots_txt(site))
+    for path in files:
+        rel = path.relative_to(site).as_posix()
+        if path.suffix.lower() not in TEXT_SUFFIXES:
+            failures.append(f"{rel}: unexpected file type in site")
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
+        scan = text
+        if path.suffix.lower() == ".html":
+            page_failures, p = check_html(rel, text)
+            failures.extend(page_failures)
+            if rel == "privacy/index.html":
+                failures.extend(check_privacy_rules(rel, p))
+            # Scan rendered text and attribute values (decoded), plus raw source.
+            scan = text + "\n" + "\n".join(p.text_parts) + "\n" + "\n".join(p.attrs_values)
+            for href in p.hrefs:
+                if decode_text(href).strip().lower().startswith(("file:", "javascript:", "data:")):
+                    failures.append(f"{rel}: unsafe link scheme")
+        decoded = decode_text(scan)
+        failures.extend(personal_info_findings(scan, rel))
+        if REG_NUMBER_RE.search(decoded):
+            failures.append(f"{rel}: registration-number pattern")
+        if DIRECTOR_RE.search(decoded):
+            failures.append(f"{rel}: director or registration wording")
+        if banned_hits(scan, banned):
+            failures.append(f"{rel}: internal name")
+    return failures
+
+
+def main(argv) -> int:
+    site = Path(argv[1]) if len(argv) > 1 else DEFAULT_SITE
+    failures = check_site(site)
+    if failures:
+        for item in failures:
+            print("FAIL", item)
+        return 1
+    print("PASS site gate")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "register": "PoliceWatch SA source register (build unit U2), seeded from section 3 of the scoping research",
+  "last_tested": "2026-12-09",
+  "sources": [
+    {
+      "id": "saps-quarterly-crime-stats",
+      "name": "SAPS quarterly crime statistics",
+      "url": "https://www.saps.gov.za/services/crimestats.php",
+      "extra_urls": [
+        "https://www.saps.gov.za/services/downloads/2026/2026-2027_-_2nd_Quarter_WEB.pdf"
+      ],
+      "fetch_method": "webfetch",
+      "format": "PDF report + XLSX station data",
+      "cadence": "Quarterly (Q2 2026/27 released 20 Nov 2026); next Q3 around Feb 2027",
+      "last_checked": "2026-12-09",
+      "status": "webfetch_only",
+      "notes": "Direct HTTP from the shell fails with a TLS \"unknown CA\" error; the web fetch tool reads it (PDF text returned). A station workbook (.xlsx) is pinned in the CrimeWatch SA manifest; reuse CrimeWatch SA's reviewed download and pin. Station-level counts are reused from CrimeWatch SA.",
+      "scope_items": [
+        "P1",
+        "P3",
+        "P5"
+      ]
+    },
+    {
+      "id": "saps-annual-reports",
+      "name": "SAPS annual reports",
+      "url": "https://www.saps.gov.za/about/stratframework/annualreports.php",
+      "extra_urls": [],
+      "fetch_method": "webfetch",
+      "format": "PDF (2025/26 listed)",
+      "cadence": "Annual (Sept-Oct)",
+      "last_checked": "2026-12-09",
+      "status": "webfetch_only",
+      "notes": "Direct HTTP from the shell fails with a TLS error; the web fetch tool reads the listing."
+    },
+    {
+      "id": "pmg-portfolio-committee-police",
+      "name": "PMG: Portfolio Committee on Police",
+      "url": "https://pmg.org.za/committee/86/",
+      "extra_urls": [
+        "https://pmg.org.za/committee-meeting/43956/"
+      ],
+      "fetch_method": "curl",
+      "format": "HTML meeting summaries + linked documents",
+      "cadence": "Several meetings a month (e.g. 18 Nov, 25 Nov, 2 Dec 2026)",
+      "last_checked": "2026-12-09",
+      "status": "ok",
+      "notes": "Direct HTTP from the shell returns 200.",
+      "scope_items": [
+        "P6",
+        "P7"
+      ]
+    },
+    {
+      "id": "pmg-questions-minister-police",
+      "name": "PMG: parliamentary questions and replies to the Minister of Police",
+      "url": "https://pmg.org.za/committee-question/39889/",
+      "extra_urls": [
+        "https://pmg.org.za/committee-question/40098/",
+        "https://pmg.org.za/committee-question/40777/",
+        "https://pmg.org.za/committee-question/40096/",
+        "https://pmg.org.za/files/RNW2490-2026-08-13-Annexure_A.pdf"
+      ],
+      "fetch_method": "curl",
+      "format": "HTML reply + PDF/DOCX/XLSX annexures",
+      "cadence": "Continuous, as replies are published",
+      "last_checked": "2026-12-09",
+      "status": "ok",
+      "notes": "Direct HTTP from the shell returns 200; annexure PDFs and XLSX also readable. Examples: NW2490 (firearm losses by station), NW4408 and NW4407 (fleet), NW4070 (stations and satellites). NW2490 records official SAPS firearms stolen or lost against police stations but does not split firearms taken from station safes from those lost by members on duty, and does not cover exhibits. The NW4408 Annexure A spreadsheet lists vehicle registration numbers: do not republish them; aggregate by province.",
+      "scope_items": [
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V6"
+      ]
+    },
+    {
+      "id": "parliament-questions-written-reply",
+      "name": "Parliament: questions for written reply",
+      "url": "https://www.parliament.gov.za/storage/app/media/Docs/exe_rq_na/",
+      "url_is_prefix": true,
+      "extra_urls": [],
+      "fetch_method": "curl",
+      "format": "PDF",
+      "cadence": "Continuous",
+      "last_checked": "2026-12-09",
+      "status": "partial",
+      "notes": "The URL is a folder prefix for individual PDFs, which are readable by direct HTTP; the /questions-replies listing returned 404."
+    },
+    {
+      "id": "ipid",
+      "name": "IPID (Independent Police Investigative Directorate)",
+      "url": "https://www.ipid.gov.za/",
+      "extra_urls": [
+        "https://pmg.org.za/files/IPID_Annual_Report_2025-26_FY.pdf"
+      ],
+      "fetch_method": "webfetch",
+      "format": "HTML + PDF",
+      "cadence": "Annual report; quarterly performance to committee",
+      "last_checked": "2026-12-09",
+      "status": "webfetch_only",
+      "notes": "ipid.gov.za fails by direct HTTP with a TLS error; the web fetch tool reads it. The PMG copy of the annual report is readable by direct HTTP.",
+      "scope_items": [
+        "P9"
+      ]
+    },
+    {
+      "id": "madlanga-commission-official",
+      "name": "Madlanga Commission (official)",
+      "url": "https://criminaljusticecommission.org.za/",
+      "extra_urls": [],
+      "fetch_method": "curl",
+      "format": "HTML (JS-loaded content)",
+      "cadence": "Irregular",
+      "last_checked": "2026-12-09",
+      "status": "partial",
+      "notes": "Direct HTTP returns 200, but the homepage shows \"No documents yet\"."
+    },
+    {
+      "id": "madlanga-commission-archive",
+      "name": "Madlanga Commission archive (independent civic project, not official)",
+      "url": "https://madlangacommission.co.za/documents",
+      "extra_urls": [
+        "https://madlangacommission.co.za/feed.xml"
+      ],
+      "fetch_method": "curl",
+      "format": "HTML index of rulings, statements, interim-report statements; RSS",
+      "cadence": "Updated as the commission issues documents",
+      "last_checked": "2026-12-09",
+      "status": "ok",
+      "notes": "Independent civic project, not an official source. Direct HTTP returns 200; the RSS feed listed 50 items."
+    },
+    {
+      "id": "auditor-general",
+      "name": "Auditor-General of South Africa",
+      "url": "https://www.agsa.co.za/",
+      "extra_urls": [
+        "https://www.agsa.co.za/Reporting/PFMAReports.aspx"
+      ],
+      "fetch_method": "curl",
+      "format": "HTML + PDF",
+      "cadence": "Annual PFMA general report (Nov); SAPS audit in the SAPS annual report",
+      "last_checked": "2026-12-09",
+      "status": "ok",
+      "notes": "Direct HTTP returns 200."
+    },
+    {
+      "id": "civilian-secretariat-police",
+      "name": "Civilian Secretariat for Police Service",
+      "url": "https://www.policesecretariat.gov.za/",
+      "extra_urls": [
+        "https://www.parliament.gov.za/storage/app/media/Docs/ann_rep/01dx3n75eqawl5inbiwrazfobfxk4zvjdm.pdf"
+      ],
+      "fetch_method": "webfetch",
+      "format": "HTML + PDF",
+      "cadence": "Annual report; oversight reports on station visits",
+      "last_checked": "2026-12-09",
+      "status": "webfetch_only",
+      "notes": "The Secretariat site fails by direct HTTP with a TLS error; the web fetch tool reads it. The Parliament copy of the annual report is readable by direct HTTP."
+    },
+    {
+      "id": "parliament-ad-hoc-committee",
+      "name": "Parliament ad hoc committee on Mkhwanazi's allegations",
+      "url": "https://www.parliament.gov.za/ad-hoc-committee-gen-mkhwanazis-allegations",
+      "extra_urls": [],
+      "fetch_method": "not_tested",
+      "format": "HTML + documents",
+      "cadence": "Until report to Speaker by 31 Dec 2026",
+      "last_checked": null,
+      "status": "untested",
+      "notes": "Not separately tested; the parliament.gov.za home page returned 200.",
+      "scope_items": [
+        "M6"
+      ]
+    },
+    {
+      "id": "presidency-govza",
+      "name": "Presidency / gov.za statements",
+      "url": "https://www.gov.za/",
+      "extra_urls": [
+        "https://www.gov.za/news/media-statements/president-cyril-ramaphosa-grants-final-extension-madlanga-commission-report",
+        "https://www.gov.za/news/speeches/acting-minister-firoz-cachalia-release-second-quarter-crime-statistics-20-nov-2026"
+      ],
+      "fetch_method": "webfetch",
+      "format": "HTML",
+      "cadence": "Irregular",
+      "last_checked": "2026-12-09",
+      "status": "webfetch_only",
+      "notes": "Direct HTTP fails with a TLS error; the web fetch tool reads it.",
+      "scope_items": [
+        "M2",
+        "P2",
+        "P4"
+      ]
+    },
+    {
+      "id": "media",
+      "name": "Media (Sowetan, IOL, TimesLIVE, Citizen, Explain and others)",
+      "url": null,
+      "extra_urls": [
+        "https://explain.co.za/2026/11/13/sixteen-months-two-reports-no-final-answer-has-the-madlanga-commission-done-its-job/",
+        "https://witness.co.za/news/pietermaritzburg/2026/11/25/mkhwanazi-gets-cabinet-approval-to-head-hawks/",
+        "https://www.citizen.co.za/news/second-madlanga-recommendations-all-implicated-officials/",
+        "https://iol.co.za/news/crime-and-courts/2026-12-03-cachalia-explains-why-he-appointed-general-nhlanhla-mkhwanazi/",
+        "https://www.timeslive.co.za/politics/2026-12-09-no-crime-specified-mchunu-pushes-back-against-flawed-ad-hoc-committee-provisional-report/",
+        "https://www.dailymaverick.co.za/article/2026-12-09-destroy-their-system-man-disrupts-madlanga-commission-forced-out-while-shouting/",
+        "https://iol.co.za/mercury/news/2026-11-27-kwazulu-natal-police-commissioner-takes-over-as-hawks-head/",
+        "https://iol.co.za/capeargus/news/2026-11-29-mkhwanazis-hawks-appointment-could-be-finalised-within-two-weeks-cachalia/",
+        "https://thenational.co.za/news/2026-11-26-cabinet-greenlights-mkhwanazi-s-appointment-as-hawks-head/",
+        "https://www.sowetan.co.za/news/2026-12-03-explainer-why-cachalia-chose-lt-gen-mkhwanazi-to-be-head-of-the-hawks/",
+        "https://iol.co.za/news/crime-and-courts/2026-10-27-brigadier-attie-lamprecht-wins-award-for-protecting-whistleblowers-and-exposing-crime/",
+        "https://www.da.org.za/2026/06/da-reveals-saps-firearms-are-being-used-in-crimes",
+        "https://reported.co.za/saps-annual-report-2025-26-52-percent-targets-murder-down-9-4/",
+        "https://www.politicsweb.co.za/news/140-saps-flying-squad-vehicles-off-the-road-da",
+        "https://newsday.co.za/south-africa/29923/police-station-in-south-africas-capital-has-only-3-chairs-and-one-computer-for-30-detectives-no-telephones-and-no-internet-access/",
+        "https://iol.co.za/news/south-africa/2026-09-27-saps-10111-r193m-spent-as-ageing-technology-staffing-shortages-persist/",
+        "https://www.parliament.gov.za/press-releases/media-statement-select-committee-security-and-justice-concerned-about-ag-audit-findings-saps-2025-26-annual-report",
+        "https://www.sowetan.co.za/news/2026-12-07-cops-refuse-to-work-at-vandalised-station/",
+        "https://x.com/TimesLIVE/status/2129859696303419863"
+      ],
+      "fetch_method": "mixed",
+      "format": "HTML",
+      "cadence": "Daily",
+      "last_checked": "2026-12-09",
+      "status": "ok",
+      "notes": "Various outlets, each article linked where it is cited. Mostly readable by bots. The list includes a party statement (DA) and a Parliament media statement cited in the research.",
+      "scope_items": [
+        "M1",
+        "M3",
+        "M4",
+        "M5",
+        "M7",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5",
+        "V5",
+        "V8",
+        "V9",
+        "P6",
+        "P8"
+      ]
+    },
+    {
+      "id": "social-media-leads",
+      "name": "Social media (Alert South Africa on Facebook)",
+      "url": "https://www.facebook.com/share/p/1JevgbRKXv/",
+      "extra_urls": [],
+      "fetch_method": "curl",
+      "format": "HTML",
+      "cadence": "n/a. Treat as a lead only",
+      "last_checked": "2026-12-09",
+      "status": "lead_only",
+      "notes": "Direct HTTP returned 200 once and 400 on retry; only the page's preview text is readable. Treat as a lead only and corroborate before use. Do not copy commenters' names or profile details."
+    }
+  ]
+}

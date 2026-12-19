@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Official source files are downloaded at run time, not stored here
+raw/
+
+# Secrets and local-only files
+.env
+.env.*
+*.pem
+*.key
+secrets/
+
+# OS
+.DS_Store
+
+# Build output and run logs (generated; never committed)
+build/
+logs/

@@ -35,11 +35,15 @@ PAGES = (
     ("/stations/", "Stations"),
     ("/firearms/", "Firearms"),
     ("/fleet/", "Fleet"),
+    ("/performance/", "Performance"),
+    ("/oversight/", "Oversight"),
+    ("/leadership/", "Leadership"),
     ("/method/", "Method and labels"),
     ("/privacy/", "Privacy"),
 )
 CRIMEWATCH_BASE = SIBLINGS[0][1].rstrip("/")
-DATA_FILES = ("stations.json", "satellites.json", "firearm_losses.json", "fleet_provinces.json")
+DATA_FILES = ("stations.json", "satellites.json", "firearm_losses.json", "fleet_provinces.json",
+              "performance.json", "oversight_timeline.json", "leadership.json")
 
 MATCH_TEXT = {
     "exact": "Matched exactly",
@@ -174,6 +178,17 @@ def home_page(register: dict) -> str:
         )
     body = f"""<h1>{e(SITE_NAME)}</h1>
 <p>A fact-first record of the South African Police Service as an institution: who leads it, how it is overseen, whether members and stations have working vehicles, equipment and buildings, how many official firearms are stolen or lost and from where, and what the crime and detection figures say about performance.</p>
+<h2>Draft pages</h2>
+<ul class="cards">
+<li><a href="/stations/">Stations</a>: station master list and satellite stations.</li>
+<li><a href="/firearms/">Firearms</a>: official SAPS firearms stolen or lost.</li>
+<li><a href="/fleet/">Fleet</a>: SAPS vehicle fleet by province.</li>
+<li><a href="/performance/">Performance</a>: murders, detection rate and targets.</li>
+<li><a href="/oversight/">Oversight</a>: Madlanga Commission and Parliament ad hoc committee timeline.</li>
+<li><a href="/leadership/">Leadership</a>: SAPS and police ministry leadership status.</li>
+<li><a href="/method/">Method and labels</a>: the five fact labels and source rules.</li>
+<li><a href="/privacy/">Privacy</a>: privacy notice and the ten shared privacy rules.</li>
+</ul>
 <h2>Scope</h2>
 <ul>
 <li><strong>Leadership and oversight:</strong> the Madlanga Commission, Parliament's ad hoc committee on Mkhwanazi's allegations, senior appointments, and links between police and politicians.</li>
@@ -559,6 +574,165 @@ def fleet_page(fl: dict) -> str:
     return page("/fleet/", "Fleet", body)
 
 
+def _links_html(links) -> str:
+    return " · ".join(_link(s["url"], s["link_text"]) for s in links)
+
+
+def _dataset_sources(doc) -> str:
+    items = []
+    for s in doc["sources"]:
+        date = s["published"] if s.get("published") else "undated"
+        outlet = s["name"].split(":", 1)[0].strip()
+        items.append(f"<li>{_link(s['url'], outlet + ', ' + date)}</li>")
+    return "<ul>\n" + "\n".join(items) + "\n</ul>"
+
+
+def _signed(v) -> str:
+    if v is None:
+        return "&mdash;"
+    return ("+" if v > 0 else "&minus;" if v < 0 else "") + n(abs(v))
+
+
+def performance_page(pf: dict) -> str:
+    m = pf["murders"]
+    nat = m["national"]
+    prov_rows = "\n".join(
+        f"<tr><td>{e(p['province'])}</td><td>{n(p['murders_q2_2026_27'])}</td><td>{n(p['murders_q2_2025_26'])}</td>"
+        f"<td>{_signed(p['change'])}</td><td>{n(p['station_rows_sum_q2_2026_27'])}</td></tr>"
+        for p in m["provinces"]
+    )
+    diff_items = "\n".join(
+        f"<li>{e(d['province'])}: province row {n(d['province_row'])}, station rows add up to {n(d['station_rows_sum'])} ({_signed(d['difference'])}).</li>"
+        for d in m["station_rows_vs_province_rows"]
+    )
+    top_rows = "\n".join(
+        f"<tr><td>{n(t['rank'])}</td><td>{_cw_link(t['crimewatch_profile_path'], t['station'])}</td><td>{e(t['district'])}</td>"
+        f"<td>{e(t['province'])}</td><td><code>{e(t['station_key'])}</code></td><td>{n(t['murders_q2_2026_27'])}</td><td>{n(t['murders_q2_2025_26'])}</td></tr>"
+        for t in pf["top_stations"]
+    )
+    d = pf["detection_and_targets_2025_26"]
+    prog_names = {
+        "administration": "Administration",
+        "visible_policing": "Visible Policing",
+        "detective_services": "Detective Services",
+        "crime_intelligence": "Crime Intelligence",
+        "protection_and_security_services": "Protection and Security Services",
+    }
+    prog_rows = "\n".join(
+        f"<tr><td>{e(prog_names.get(k, k))}</td><td>{e(v)}%</td></tr>" for k, v in d["targets_achieved_by_programme_percent"].items()
+    )
+    disc = pf["minister_speech_discrepancy"]
+    body = f"""<h1>Police performance</h1>
+<p>Murder counts are charges recorded by SAPS, not court findings. Period: {e(pf['period'])}.</p>
+<h2>Sources</h2>
+{_dataset_sources(pf)}
+<h2>Murders, July-September 2026</h2>
+<p>Label: <strong>{e(m['label'])}</strong>. SAPS recorded {n(nat['murders_q2_2026_27'])} murders in July-September 2026, against {n(nat['murders_q2_2025_26'])} in July-September 2025: {_signed(nat['change'])} ({e(abs(nat['change_percent']))}% {'fewer' if nat['change'] < 0 else 'more'}).</p>
+<table>
+<thead><tr><th>Province</th><th>Jul-Sep 2026</th><th>Jul-Sep 2025</th><th>Change</th><th>Sum of station rows, Jul-Sep 2026</th></tr></thead>
+<tbody>
+{prov_rows}
+<tr><th>South Africa</th><td>{n(nat['murders_q2_2026_27'])}</td><td>{n(nat['murders_q2_2025_26'])}</td><td>{_signed(nat['change'])}</td><td>{n(m['station_rows_total_q2_2026_27'])}</td></tr>
+</tbody>
+</table>
+<p>Province figures are the SAPS workbook's own province rows. The province rows add up to the national total. Station rows add up to the national total, but not to the province row in every province:</p>
+<ul>
+{diff_items}
+</ul>
+<h2>SAPS table and the minister's speech</h2>
+<p>Label: <strong>{e(disc['label'])}</strong>. {e(disc['note'])} Source: {_link(disc['speech_url'], 'gov.za speech, ' + disc['speech_published'])}.</p>
+<h2>Top 30 stations by murders, July-September 2026</h2>
+<p>Station names link to the CrimeWatch SA station profile.</p>
+<table>
+<thead><tr><th>Rank</th><th>Station</th><th>District</th><th>Province</th><th>Station key</th><th>Jul-Sep 2026</th><th>Jul-Sep 2025</th></tr></thead>
+<tbody>
+{top_rows}
+</tbody>
+</table>
+<h2>Detection rate and targets, 2025/26</h2>
+<p>Label: <strong>{e(d['label'])}</strong>. Source: {_link(d['source_url'], 'SAPS annual report presentation, 2026-10-22')}.</p>
+<table>
+<tbody>
+<tr><th>Murder detection rate</th><td>{e(d['murder_detection_rate_detail'])}, against a target of {e(d['murder_detection_rate_target_percent'])}% ({e(d['murder_detection_rate_status'].lower())})</td></tr>
+<tr><th>Contact crime detection rate</th><td>{e(d['contact_crime_detection_rate_percent'])}%, against a target of {e(d['contact_crime_detection_rate_target_percent'])}%</td></tr>
+<tr><th>Predetermined targets achieved</th><td>{e(d['targets_achieved_percent'])}% of targets, with {e(d['budget_spent_percent'])}% of the R{e(d['budget_rand_billion'])} billion budget spent</td></tr>
+<tr><th>Detectives placed</th><td>{n(d['detectives_placed'])} against a target of {n(d['detectives_placement_target'])}</td></tr>
+<tr><th>Murders, full year</th><td>{n(d['annual_murders_2024_25'])} in 2024/25 to {n(d['annual_murders_2025_26'])} in 2025/26 ({e(d['annual_murder_change_percent'])}%)</td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th>Programme</th><th>Targets achieved</th></tr></thead>
+<tbody>
+{prog_rows}
+</tbody>
+</table>
+<h2>Notes</h2>
+{_notes(pf)}
+"""
+    return page("/performance/", "Performance", body)
+
+
+def oversight_page(ov: dict) -> str:
+    dl_rows = "\n".join(
+        f"<tr><td>{e(d['body'])}</td><td>{e(d['deadline'])}</td><td>{e(d['what'])}</td><td>{e(d['status_as_of_refresh'])}</td><td>{e(d['label'])}</td></tr>"
+        for d in ov["deadlines"]
+    )
+    ev_rows = []
+    for ev in ov["events"]:
+        note = f"<br>{e(ev['date_note'])}" if ev.get("date_note") else ""
+        resp = "<br>".join(e(r) for r in ev["responses"]) if ev["responses"] else "&mdash;"
+        ev_rows.append(
+            f"<tr><td>{e(ev['event_date'])}{note}</td><td>{e(ev['body'])}</td><td>{e(ev['event'])}</td>"
+            f"<td>{resp}</td><td>{e(ev['label'])}</td><td>{_links_html(ev['sources'])}</td></tr>"
+        )
+    body = f"""<h1>Oversight: Madlanga Commission and Parliament's ad hoc committee</h1>
+<p>Refreshed on {e(ov['refreshed'])}. Committee and commission findings are findings of those bodies, not court findings. Allegations stay Alleged until proven or decided by a court.</p>
+<h2>Deadlines</h2>
+<table>
+<thead><tr><th>Body</th><th>Deadline</th><th>What is due</th><th>Status at refresh</th><th>Label</th></tr></thead>
+<tbody>
+{dl_rows}
+</tbody>
+</table>
+<h2>Timeline</h2>
+<table>
+<thead><tr><th>Event date</th><th>Body</th><th>What happened</th><th>Response</th><th>Label</th><th>Sources</th></tr></thead>
+<tbody>
+{chr(10).join(ev_rows)}
+</tbody>
+</table>
+<h2>Sources</h2>
+{_dataset_sources(ov)}
+<h2>Notes</h2>
+{_notes(ov)}
+"""
+    return page("/oversight/", "Oversight", body)
+
+
+def leadership_page(ld: dict) -> str:
+    rows = []
+    for p in ld["people"]:
+        evs = "<br>".join(f"{e(x['date'])}: {e(x['what'])}" for x in p["events"])
+        rows.append(
+            f"<tr><td>{e(p['person'])}</td><td>{e(p['role'])}</td><td>{e(p['status_short'])}</td><td>{e(p['status'])}</td>"
+            f"<td>{evs}</td><td>{e(p['label'])}</td><td>{_links_html(p['sources'])}</td></tr>"
+        )
+    body = f"""<h1>Leadership tracker</h1>
+<p>SAPS and police ministry leadership, as of {e(ld['refreshed'])}.</p>
+<table>
+<thead><tr><th>Person</th><th>Role</th><th>Status</th><th>Detail</th><th>Events</th><th>Label</th><th>Sources</th></tr></thead>
+<tbody>
+{chr(10).join(rows)}
+</tbody>
+</table>
+<h2>Sources</h2>
+{_dataset_sources(ld)}
+<h2>Notes</h2>
+{_notes(ld)}
+"""
+    return page("/leadership/", "Leadership", body)
+
+
 def build(out: Path = DEFAULT_OUT, sources_path: Path = SOURCES_PATH) -> Path:
     out = Path(out)
     data_dir = Path(sources_path).parent
@@ -574,6 +748,9 @@ def build(out: Path = DEFAULT_OUT, sources_path: Path = SOURCES_PATH) -> Path:
         "stations/index.html": stations_page(docs["stations.json"], docs["satellites.json"]),
         "firearms/index.html": firearms_page(docs["firearm_losses.json"], docs["stations.json"]),
         "fleet/index.html": fleet_page(docs["fleet_provinces.json"]),
+        "performance/index.html": performance_page(docs["performance.json"]),
+        "oversight/index.html": oversight_page(docs["oversight_timeline.json"]),
+        "leadership/index.html": leadership_page(docs["leadership.json"]),
         "assets/site.css": CSS,
         "robots.txt": ROBOTS_TXT,
     }

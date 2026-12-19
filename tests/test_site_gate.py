@@ -6,7 +6,7 @@ import build_site
 import site_gate
 from pw_common import LABELS, PRIVACY_RULES, ROOT
 
-PAGES = ("index.html", "privacy/index.html", "method/index.html", "stations/index.html", "firearms/index.html", "fleet/index.html")
+PAGES = ("index.html", "privacy/index.html", "method/index.html", "stations/index.html", "firearms/index.html", "fleet/index.html", "performance/index.html", "oversight/index.html", "leadership/index.html")
 META = '<meta name="robots" content="noindex, nofollow">'
 
 
@@ -59,7 +59,7 @@ def test_built_site_passes(site):
 
 def test_build_writes_expected_files(site):
     got = sorted(p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file())
-    assert got == ["assets/site.css", "firearms/index.html", "fleet/index.html", "index.html", "method/index.html", "privacy/index.html", "robots.txt", "stations/index.html"]
+    assert got == ["assets/site.css", "firearms/index.html", "fleet/index.html", "index.html", "leadership/index.html", "method/index.html", "oversight/index.html", "performance/index.html", "privacy/index.html", "robots.txt", "stations/index.html"]
 
 
 def test_every_page_has_parsed_noindex_and_draft(site):

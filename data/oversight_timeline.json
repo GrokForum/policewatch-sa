@@ -1,0 +1,334 @@
+{
+  "dataset": "oversight_timeline",
+  "title": "Madlanga Commission and Parliament's Ad Hoc Committee on Gen Mkhwanazi's allegations: timeline, as refreshed on 19 Dec 2026",
+  "label": "Established",
+  "refreshed": "2026-12-19",
+  "sources": [
+    {
+      "name": "The Presidency: President grants final extension of Madlanga Commission report deadline",
+      "url": "https://www.gov.za/news/media-statements/president-cyril-ramaphosa-grants-final-extension-madlanga-commission-report",
+      "published": "2026-09-19"
+    },
+    {
+      "name": "TimesLIVE: Mchunu pushes back against ad hoc committee provisional report",
+      "url": "https://www.timeslive.co.za/politics/2026-12-09-no-crime-specified-mchunu-pushes-back-against-flawed-ad-hoc-committee-provisional-report/",
+      "published": "2026-12-09"
+    },
+    {
+      "name": "Eyewitness News: ad hoc committee hears objections from witnesses",
+      "url": "https://www.ewn.co.za/ad-hoc-committee-hears-objections-from-witnesses-over-police-corruption-findings/",
+      "published": "2026-12-14"
+    },
+    {
+      "name": "TimesLIVE: ad hoc committee adopts its final report",
+      "url": "https://www.timeslive.co.za/politics/2026-12-15-senzo-mchunus-ties-to-fixer-brown-mogotsi-frowned-on-by-mps-in-ad-hoc-committee/",
+      "published": "2026-12-15"
+    },
+    {
+      "name": "Business Day: Madlanga commission concludes 2026 public hearings, returns January 13",
+      "url": "https://www.businesslive.co.za/news/law/2026-12-15-madlanga-commission-concludes-2026-public-hearings-returns-january-13/",
+      "published": "2026-12-15"
+    },
+    {
+      "name": "Daily Maverick: Cachalia warns criminal infiltration of SA policing may soon be beyond remedy",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-15-cachalia-warns-criminal-infiltration-of-sa-policing-may-soon-be-beyond-remedy/",
+      "published": "2026-12-15"
+    },
+    {
+      "name": "The Mercury: Madlanga Commission wraps up 2026 hearings for the festive season",
+      "url": "https://www.themercury.co.za/news/2026-12-16-madlanga-commission-wraps-up-2026-hearings-for-the-festive-season/",
+      "published": "2026-12-16"
+    },
+    {
+      "name": "The Citizen: Cachalia faces questions about Saps 'reset' at Madlanga commission",
+      "url": "https://www.citizen.co.za/news/cachalia-faces-grilling-saps-reset-madlanga-commission/",
+      "published": "2026-12-15"
+    },
+    {
+      "name": "IOL: Cachalia explains why he appointed General Nhlanhla Mkhwanazi",
+      "url": "https://iol.co.za/news/crime-and-courts/2026-12-03-cachalia-explains-why-he-appointed-general-nhlanhla-mkhwanazi/",
+      "published": "2026-12-03"
+    },
+    {
+      "name": "Parliament: Ad Hoc Committee on Gen Mkhwanazi's Allegations",
+      "url": "https://www.parliament.gov.za/ad-hoc-committee-gen-mkhwanazis-allegations",
+      "published": null
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 204",
+      "url": "https://madlangacommission.co.za/hearings/day-204",
+      "published": "2026-12-09"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 205",
+      "url": "https://madlangacommission.co.za/hearings/day-205",
+      "published": "2026-12-10"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 206",
+      "url": "https://madlangacommission.co.za/hearings/day-206",
+      "published": "2026-12-11"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 207",
+      "url": "https://madlangacommission.co.za/hearings/day-207",
+      "published": "2026-12-14"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 208",
+      "url": "https://madlangacommission.co.za/hearings/day-208",
+      "published": "2026-12-15"
+    },
+    {
+      "name": "Briefly: Police Minister on special leave",
+      "url": "https://briefly.co.za/south-africa/262262-police-minister-mchunu-organised-crime-allegations-emotional-toll-special-leave/",
+      "published": "2026-12-18"
+    },
+    {
+      "name": "allAfrica (Scrolla): Mchunu awaits commission report",
+      "url": "https://allafrica.com/stories/202612180094.html",
+      "published": "2026-12-18"
+    }
+  ],
+  "deadlines": [
+    {
+      "body": "Parliament's Ad Hoc Committee on Gen Mkhwanazi's allegations",
+      "deadline": "2026-12-31",
+      "what": "Report to the Speaker of the National Assembly by 31 Dec 2026.",
+      "status_as_of_refresh": "The committee adopted its final report on Mon 14 Dec 2026. TimesLIVE (15 Dec 2026) reported that members agreed to incorporate the final amendments before submitting the report to the Speaker. No source found by 19 Dec 2026 reports that the report has been submitted or tabled.",
+      "label": "Established",
+      "source_urls": [
+        "https://www.timeslive.co.za/politics/2026-12-15-senzo-mchunus-ties-to-fixer-brown-mogotsi-frowned-on-by-mps-in-ad-hoc-committee/",
+        "https://www.timeslive.co.za/politics/2026-12-09-no-crime-specified-mchunu-pushes-back-against-flawed-ad-hoc-committee-provisional-report/"
+      ]
+    },
+    {
+      "body": "Madlanga Commission of Inquiry into Criminality, Political Interference and Corruption in the Criminal Justice System",
+      "deadline": "2027-01-25",
+      "what": "Final report to the President by Mon 25 Jan 2027, described by the Presidency as the final extension.",
+      "status_as_of_refresh": "Public hearings for 2026 ended on Tue 15 Dec 2026; the commission adjourned to resume on Wed 13 Jan 2027.",
+      "label": "Proven",
+      "source_urls": [
+        "https://www.gov.za/news/media-statements/president-cyril-ramaphosa-grants-final-extension-madlanga-commission-report",
+        "https://www.themercury.co.za/news/2026-12-16-madlanga-commission-wraps-up-2026-hearings-for-the-festive-season/"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "event_date": "2025-07-06",
+      "date_note": null,
+      "body": "Background",
+      "event": "Lt-Gen Nhlanhla Mkhwanazi, then KwaZulu-Natal provincial commissioner, made allegations at a media briefing about political interference in the police, including a directive to disband the Political Killings Task Team. The allegations led to the Madlanga Commission and Parliament's ad hoc committee.",
+      "label": "Established",
+      "responses": [],
+      "sources": [
+        {
+          "link_text": "TimesLIVE, 2026-12-15",
+          "url": "https://www.timeslive.co.za/politics/2026-12-15-senzo-mchunus-ties-to-fixer-brown-mogotsi-frowned-on-by-mps-in-ad-hoc-committee/"
+        }
+      ]
+    },
+    {
+      "event_date": "2026-09-19",
+      "date_note": null,
+      "body": "Madlanga Commission",
+      "event": "The President extended the deadline for the commission's final report to Mon 25 Jan 2027.",
+      "label": "Proven",
+      "responses": [],
+      "sources": [
+        {
+          "link_text": "The Presidency (gov.za), 2026-09-19",
+          "url": "https://www.gov.za/news/media-statements/president-cyril-ramaphosa-grants-final-extension-madlanga-commission-report"
+        }
+      ]
+    },
+    {
+      "event_date": "2026-12-03",
+      "date_note": "Article date; the article reports what the acting minister said earlier.",
+      "body": "Madlanga Commission",
+      "event": "Acting Police Minister Firoz Cachalia was reported to be due to appear before the commission on 15 Dec 2026 to present the department's reflections on the SAPS Reset.",
+      "label": "Established",
+      "responses": [],
+      "sources": [
+        {
+          "link_text": "IOL, 2026-12-03",
+          "url": "https://iol.co.za/news/crime-and-courts/2026-12-03-cachalia-explains-why-he-appointed-general-nhlanhla-mkhwanazi/"
+        }
+      ]
+    },
+    {
+      "event_date": "2026-12-08",
+      "date_note": "Committee meeting on Tuesday evening 8 Dec 2026, as reported on 9 Dec 2026.",
+      "body": "Parliament ad hoc committee",
+      "event": "The committee's provisional findings were outlined, including that the process leading to the directive to disband the Political Killings Task Team was materially deficient. Suspended Police Minister Senzo Mchunu responded to the provisional report, arguing that it had contradictory findings, findings without a rational link to the evidence, and arbitrary recommendations, and asking for findings about the directive to be withdrawn.",
+      "label": "Established",
+      "responses": [
+        "Mchunu disputes the provisional findings (TimesLIVE, 9 Dec 2026)."
+      ],
+      "sources": [
+        {
+          "link_text": "TimesLIVE, 2026-12-09",
+          "url": "https://www.timeslive.co.za/politics/2026-12-09-no-crime-specified-mchunu-pushes-back-against-flawed-ad-hoc-committee-provisional-report/"
+        }
+      ]
+    },
+    {
+      "event_date": "2026-12-09",
+      "date_note": null,
+      "body": "Madlanga Commission",
+      "event": "Day 204: former head of the National Prosecuting Authority, Adv Shamila Batohi began her evidence. A man disrupted the hearing and the chairperson cleared the room.",
+      "label": "Established",
+      "responses": [],
+      "sources": [
+        {
+          "link_text": "Madlanga Commission archive (independent) Day 204, 2026-12-09",
+          "url": "https://madlangacommission.co.za/hearings/day-204"
+        }
+      ]
+    },
+    {
+      "event_date": "2026-12-10",
+      "date_note": null,
+      "body": "Madlanga Commission",
+      "event": "Day 205: Adv Batohi continued her evidence, and SAPS Maj-Gen Petronella van Rooyen gave evidence on metropolitan police legislation.",
+      "label": "Established",
+      "responses": [],
+      "sources": [
+        {
+          "link_text": "Madlanga Commission archive (independent) Day 205, 2026-12-10",
+          "url": "https://madlangacommission.co.za/hearings/day-205"
+        }
+      ]
+    },
+    {
+      "event_date": "2026-12-11",
+      "date_note": null,
+      "body": "Madlanga Commission",
+      "event": "Day 206: Minister in the Presidency Khumbudzo Ntshavheni gave evidence.",
+      "label": "Established",
+      "responses": [],
+      "sources": [
+        {
+          "link_text": "Madlanga Commission archive (independent) Day 206, 2026-12-11",
+          "url": "https://madlangacommission.co.za/hearings/day-206"
+        }
+      ]
+    },
+    {
+      "event_date": "2026-12-14",
+      "date_note": "The committee met virtually on Monday 14 Dec 2026.",
+      "body": "Parliament ad hoc committee",
+      "event": "The committee considered responses from witnesses to its draft report. Eyewitness News reported that it had received responses from 22 witnesses, many of whom disagreed with its findings and recommendations.",
+      "label": "Established",
+      "responses": [
+        "Many of the 22 witnesses who responded disagreed with the findings and recommendations (Eyewitness News, 14 Dec 2026)."
+      ],
+      "sources": [
+        {
+          "link_text": "Eyewitness News, 2026-12-14",
+          "url": "https://www.ewn.co.za/ad-hoc-committee-hears-objections-from-witnesses-over-police-corruption-findings/"
+        },
+        {
+          "link_text": "TimesLIVE, 2026-12-15",
+          "url": "https://www.timeslive.co.za/politics/2026-12-15-senzo-mchunus-ties-to-fixer-brown-mogotsi-frowned-on-by-mps-in-ad-hoc-committee/"
+        }
+      ]
+    },
+    {
+      "event_date": "2026-12-14",
+      "date_note": "Adopted on Monday 14 Dec 2026; reported on 15 Dec 2026.",
+      "body": "Parliament ad hoc committee",
+      "event": "The committee adopted its final report with minor amendments, ahead of its 31 Dec 2026 deadline. Among the late amendments was a recommendation to open a criminal perjury case against former Investigating Directorate Against Corruption head Adv Andrea Johnson over discrepancies between her parliamentary testimony and her evidence at the commission. The committee revised its earlier recommendation on DA MP Dianne Kohler-Barnard: the Joint Standing Committee on Intelligence must first determine the classification status of the information before investigating any potential leaks. The final report found that suspended Police Minister Senzo Mchunu shared a longstanding association and repeated direct communication with B.M. (described as a political fixer), who in turn had direct contact with V.M. (a businessman); it recommended referring Mchunu's relationship with B.M. to the ethics committee. The committee said its mandate is not to determine criminal guilt or innocence.",
+      "label": "Established",
+      "responses": [
+        "Mchunu had rejected the provisional findings on 9 Dec 2026 (TimesLIVE, 9 Dec 2026). On 17 Dec 2026 he said he would not comment on the ad hoc committee's work (Briefly, 18 Dec 2026)."
+      ],
+      "sources": [
+        {
+          "link_text": "TimesLIVE, 2026-12-15",
+          "url": "https://www.timeslive.co.za/politics/2026-12-15-senzo-mchunus-ties-to-fixer-brown-mogotsi-frowned-on-by-mps-in-ad-hoc-committee/"
+        },
+        {
+          "link_text": "TimesLIVE, 2026-12-09",
+          "url": "https://www.timeslive.co.za/politics/2026-12-09-no-crime-specified-mchunu-pushes-back-against-flawed-ad-hoc-committee-provisional-report/"
+        },
+        {
+          "link_text": "Briefly, 2026-12-18",
+          "url": "https://briefly.co.za/south-africa/262262-police-minister-mchunu-organised-crime-allegations-emotional-toll-special-leave/"
+        }
+      ]
+    },
+    {
+      "event_date": "2026-12-14",
+      "date_note": null,
+      "body": "Madlanga Commission",
+      "event": "Day 207: the head of the National Prosecuting Authority, Adv Andy Mothibi, gave evidence.",
+      "label": "Established",
+      "responses": [],
+      "sources": [
+        {
+          "link_text": "Madlanga Commission archive (independent) Day 207, 2026-12-14",
+          "url": "https://madlangacommission.co.za/hearings/day-207"
+        }
+      ]
+    },
+    {
+      "event_date": "2026-12-15",
+      "date_note": null,
+      "body": "Madlanga Commission",
+      "event": "Day 208: Acting Police Minister Firoz Cachalia testified, his first appearance as a witness, and addressed the SAPS reset. He warned that criminal networks were accumulating the power to prevent change, and proposed building the Directorate for Priority Crime Investigation into an FBI-type institution focused on organised crime. The commission ended its public hearings for 2026 and adjourned to resume on 13 Jan 2027. A commission statement said it had heard 128 witnesses over 208 days.",
+      "label": "Established",
+      "responses": [],
+      "sources": [
+        {
+          "link_text": "Business Day, 2026-12-15",
+          "url": "https://www.businesslive.co.za/news/law/2026-12-15-madlanga-commission-concludes-2026-public-hearings-returns-january-13/"
+        },
+        {
+          "link_text": "Daily Maverick, 2026-12-15",
+          "url": "https://www.dailymaverick.co.za/article/2026-12-15-cachalia-warns-criminal-infiltration-of-sa-policing-may-soon-be-beyond-remedy/"
+        },
+        {
+          "link_text": "The Mercury, 2026-12-16",
+          "url": "https://www.themercury.co.za/news/2026-12-16-madlanga-commission-wraps-up-2026-hearings-for-the-festive-season/"
+        },
+        {
+          "link_text": "The Citizen, 2026-12-15",
+          "url": "https://www.citizen.co.za/news/cachalia-faces-grilling-saps-reset-madlanga-commission/"
+        },
+        {
+          "link_text": "Madlanga Commission archive (independent) Day 208, 2026-12-15",
+          "url": "https://madlangacommission.co.za/hearings/day-208"
+        }
+      ]
+    },
+    {
+      "event_date": "2026-12-17",
+      "date_note": "Said on Wednesday 17 Dec 2026; reported on 18 Dec 2026.",
+      "body": "Background",
+      "event": "Suspended Police Minister Senzo Mchunu said he was eagerly awaiting the commission's final report and maintained that he had nothing to do with the allegations. He said he had followed the ad hoc committee but would not comment on its work.",
+      "label": "Established",
+      "responses": [
+        "Mchunu denies the allegations against him."
+      ],
+      "sources": [
+        {
+          "link_text": "Briefly, 2026-12-18",
+          "url": "https://briefly.co.za/south-africa/262262-police-minister-mchunu-organised-crime-allegations-emotional-toll-special-leave/"
+        },
+        {
+          "link_text": "allAfrica (Scrolla), 2026-12-18",
+          "url": "https://allafrica.com/stories/202612180094.html"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Committee and commission findings are findings of those bodies, not court findings. Allegations stay Alleged until proven or decided by a court.",
+    "Private people who are accused or referred for investigation are referred to by initials and a description.",
+    "Source links are kept as published. Where a link's address contains a person's name, the link text gives the outlet and publication date only.",
+    "The Madlanga Commission archive (madlangacommission.co.za) is an independent civic project, not the official commission site.",
+    "Event dates and publication dates are recorded separately where they differ."
+  ]
+}

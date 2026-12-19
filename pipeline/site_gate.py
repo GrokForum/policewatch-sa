@@ -20,14 +20,22 @@ Fails closed (exit 1) if:
     name (checked against pipeline/banned_terms.sha256);
   - the repository's changes/ folder is missing or empty, or changes/ or
     STATUS.md has been copied into the site;
-  - the site holds an unexpected file type.
+  - the site holds an unexpected file type;
+  - on the oversight and leadership pages, an external source link's text is
+    not '<outlet>, <YYYY-MM-DD>' (privacy rule 8), or the page has no source
+    links;
+  - a new page's visible text names a private person from the Madlanga
+    Commission story who must be referred to by initials (privacy rule 3).
+    Link addresses are not visible text and are kept as published.
 """
 import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
+import privacy_names
 from pw_common import (
+    SIBLINGS,
     CHANGES_DIR,
     DIRECTOR_RE,
     PRIVACY_RULES,
@@ -41,7 +49,11 @@ from pw_common import (
 )
 
 DEFAULT_SITE = ROOT / "build" / "site"
-REQUIRED_PAGES = ("index.html", "privacy/index.html", "method/index.html", "stations/index.html", "firearms/index.html", "fleet/index.html", "robots.txt", "assets/site.css")
+REQUIRED_PAGES = ("index.html", "privacy/index.html", "method/index.html", "stations/index.html", "firearms/index.html", "fleet/index.html",
+                  "performance/index.html", "oversight/index.html", "leadership/index.html", "robots.txt", "assets/site.css")
+# Pages whose external source links must use '<outlet>, <YYYY-MM-DD>' (or 'undated') as link text.
+LINK_TEXT_PAGES = ("oversight/index.html", "leadership/index.html")
+LINK_TEXT_RE = re.compile(r"^[^,]+, (\d{4}-\d{2}-\d{2}|undated)$")
 TEXT_SUFFIXES = {".html", ".css", ".txt", ".json", ".js", ".xml", ".yml", ".svg"}
 HIDDEN_TAGS = {"template", "noscript", "script", "style", "textarea", "iframe", "noembed", "noframes"}
 VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
@@ -73,6 +85,9 @@ class PageParser(HTMLParser):
         self.text_parts = []
         self.attrs_values = []
         self.hrefs = []
+        self.anchors = []  # (href, link text) for http(s) links
+        self._a_href = None
+        self._a_buf = []
 
     # -- helpers
     def _hidden(self) -> bool:
@@ -84,6 +99,9 @@ class PageParser(HTMLParser):
             self.attrs_values.append(v)
         if "href" in a:
             self.hrefs.append(a["href"])
+        if tag == "a":
+            self._a_href = a.get("href", "")
+            self._a_buf = []
         if tag == "head":
             self.in_head = True
         if tag == "body":
@@ -133,6 +151,10 @@ class PageParser(HTMLParser):
             if tag == "head":
                 self.head_closed = True
                 self.in_head = False
+        if tag == "a" and self._a_href is not None:
+            self.anchors.append((self._a_href, normalise("".join(self._a_buf))))
+            self._a_href = None
+            self._a_buf = []
 
     def handle_data(self, data):
         if self._hidden():
@@ -142,6 +164,8 @@ class PageParser(HTMLParser):
             self._draft_buf.append(data)
         if self._li_buf is not None:
             self._li_buf.append(data)
+        if self._a_href is not None:
+            self._a_buf.append(data)
 
     def handle_comment(self, data):
         # Comments are never rendered: nothing inside them counts.
@@ -243,6 +267,18 @@ def check_site(site: Path = DEFAULT_SITE, changes_dir: Path = CHANGES_DIR) -> li
             for href in p.hrefs:
                 if decode_text(href).strip().lower().startswith(("file:", "javascript:", "data:")):
                     failures.append(f"{rel}: unsafe link scheme")
+            if rel in LINK_TEXT_PAGES:
+                sibling_urls = {u for _, u in SIBLINGS}
+                external = [(h, x) for h, x in p.anchors if h.lower().startswith(("http://", "https://")) and h not in sibling_urls]
+                if not external:
+                    failures.append(f"{rel}: no source links found (fails closed)")
+                for h, x in external:
+                    if not LINK_TEXT_RE.match(x):
+                        failures.append(f"{rel}: source link text is not '<outlet>, <date>'")
+            if rel in LINK_TEXT_PAGES or rel in ("performance/index.html", "index.html"):
+                visible = "\n".join(p.text_parts)
+                if privacy_names.hits(visible):
+                    failures.append(f"{rel}: names a private person who must be referred to by initials")
         decoded = decode_text(scan)
         failures.extend(personal_info_findings(scan, rel))
         if REG_NUMBER_RE.search(decoded):

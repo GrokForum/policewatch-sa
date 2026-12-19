@@ -13,6 +13,9 @@ Fails closed (exit 1) if:
     email (other than the published privacy contact), vehicle-registration
     or local file-system path pattern, or contains an internal name
     (checked against pipeline/banned_terms.sha256);
+  - a string outside a source URL names a private person from the Madlanga
+    Commission story who must be referred to by initials (privacy rule 3);
+    names inside source URLs are allowed, because source links are kept;
   - a CSV has no reviewed column allowlist, or a column that is not on it.
 """
 import csv
@@ -22,6 +25,8 @@ import sys
 from pathlib import Path
 
 import data_schemas as ds
+import oversight_schemas as ovs
+import privacy_names
 import sources_schema as ss
 from pw_common import (
     DATA_DIR,
@@ -31,7 +36,8 @@ from pw_common import (
 )
 
 # Reviewed JSON data files and their validators. Anything else fails closed.
-JSON_FILES = ("sources.json", "stations.json", "satellites.json", "firearm_losses.json", "fleet_provinces.json")
+JSON_FILES = ("sources.json", "stations.json", "satellites.json", "firearm_losses.json", "fleet_provinces.json",
+              "performance.json", "oversight_timeline.json", "leadership.json")
 # Reviewed CSV column allowlists (none yet).
 CSV_ALLOWLIST: dict = {}
 ALLOWED_SUFFIXES = {".json", ".csv"}
@@ -41,11 +47,13 @@ ALLOWED_SUFFIXES = {".json", ".csv"}
 # Parliamentary question numbers (NW1234, RNW1234) are excluded.
 REG_TOKEN_RE = re.compile(r"\b(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z][A-Z0-9]{5,9}\b")
 QUESTION_NO_RE = re.compile(r"^R?NW\d{4}$")
+# Outlet names that look like registration tokens.
+NOT_REGISTRATION = frozenset({"NEWS24"})
 
 
 def registration_tokens(text: str) -> list:
     from pw_common import decode_text
-    return [t for t in REG_TOKEN_RE.findall(decode_text(text).upper()) if not QUESTION_NO_RE.match(t)]
+    return [t for t in REG_TOKEN_RE.findall(decode_text(text).upper()) if not QUESTION_NO_RE.match(t) and t not in NOT_REGISTRATION]
 
 
 def _walk_strings(value, where):
@@ -101,9 +109,17 @@ def check_json(path: Path, banned: set, stations_doc=None) -> tuple:
         failures = ds.validate_firearms(doc, stations_doc)
     elif name == "fleet_provinces.json":
         failures = ds.validate_fleet(doc)
+    elif name == "performance.json":
+        failures = ovs.validate_performance(doc, stations_doc)
+    elif name == "oversight_timeline.json":
+        failures = ovs.validate_oversight(doc)
+    elif name == "leadership.json":
+        failures = ovs.validate_leadership(doc)
     else:
         failures = [f"{name}: JSON file has no reviewed rule (fails closed)"]
     failures = list(failures) + scan_strings(_walk_strings(doc, name), banned)
+    if name in privacy_names.CHECKED_FILES:
+        failures += [f"{name}: {x}" for x in privacy_names.findings_in_json(doc)]
     return failures, doc
 
 

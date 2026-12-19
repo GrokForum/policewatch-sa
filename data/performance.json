@@ -1,0 +1,520 @@
+{
+  "dataset": "performance",
+  "title": "SAPS performance: murders in Q2 2026/27, top-30 murder stations, and 2025/26 detection and targets",
+  "label": "Proven",
+  "sources": [
+    {
+      "name": "SAPS quarterly crime statistics, Q2 2026/27 (station workbook, via CrimeWatch SA's derived station, district, province and national files)",
+      "url": "https://www.saps.gov.za/services/downloads/2026/2026-2027_-_2nd_Quarter_WEB.xlsx",
+      "published": "2026-11-20"
+    },
+    {
+      "name": "SAPS quarterly crime statistics report, Q2 2026/27",
+      "url": "https://www.saps.gov.za/services/downloads/2026/2026-2027_-_2nd_Quarter_WEB.pdf",
+      "published": "2026-11-20"
+    },
+    {
+      "name": "Acting Minister Firoz Cachalia: release of the second quarter crime statistics (speech)",
+      "url": "https://www.gov.za/news/speeches/acting-minister-firoz-cachalia-release-second-quarter-crime-statistics-20-nov-2026",
+      "published": "2026-11-20"
+    },
+    {
+      "name": "SAPS presentation to the Select Committee on Security and Justice: annual report 2025/26, achievement of predetermined targets",
+      "url": "https://pmg.org.za/files/261022SAPS_PRESENTATION_FOR_THE_SELECT_COMMIITTEE.pdf",
+      "published": "2026-10-22"
+    },
+    {
+      "name": "PMG meeting summary: SAPS annual report 2025/26, NCOP Security and Justice, 22 Oct 2026",
+      "url": "https://pmg.org.za/committee-meeting/43956/",
+      "published": "2026-10-22"
+    }
+  ],
+  "period": "Q2 2026/27 (July-September 2026), compared with Q2 2025/26 (July-September 2025); annual figures for 2025/26 (April 2025-March 2026)",
+  "murders": {
+    "label": "Proven",
+    "national": {
+      "murders_q2_2026_27": 5590,
+      "murders_q2_2025_26": 5794,
+      "change": -204,
+      "change_percent": -3.5
+    },
+    "provinces": [
+      {
+        "province": "Eastern Cape",
+        "province_code": "ec",
+        "murders_q2_2026_27": 1068,
+        "murders_q2_2025_26": 1032,
+        "change": 36,
+        "station_rows_sum_q2_2026_27": 1064,
+        "station_rows_sum_q2_2025_26": 1032
+      },
+      {
+        "province": "Free State",
+        "province_code": "fs",
+        "murders_q2_2026_27": 197,
+        "murders_q2_2025_26": 188,
+        "change": 9,
+        "station_rows_sum_q2_2026_27": 197,
+        "station_rows_sum_q2_2025_26": 188
+      },
+      {
+        "province": "Gauteng",
+        "province_code": "gp",
+        "murders_q2_2026_27": 1418,
+        "murders_q2_2025_26": 1443,
+        "change": -25,
+        "station_rows_sum_q2_2026_27": 1418,
+        "station_rows_sum_q2_2025_26": 1443
+      },
+      {
+        "province": "KwaZulu-Natal",
+        "province_code": "kzn",
+        "murders_q2_2026_27": 1090,
+        "murders_q2_2025_26": 1189,
+        "change": -99,
+        "station_rows_sum_q2_2026_27": 1090,
+        "station_rows_sum_q2_2025_26": 1189
+      },
+      {
+        "province": "Limpopo",
+        "province_code": "lp",
+        "murders_q2_2026_27": 160,
+        "murders_q2_2025_26": 194,
+        "change": -34,
+        "station_rows_sum_q2_2026_27": 160,
+        "station_rows_sum_q2_2025_26": 194
+      },
+      {
+        "province": "Mpumalanga",
+        "province_code": "mp",
+        "murders_q2_2026_27": 242,
+        "murders_q2_2025_26": 267,
+        "change": -25,
+        "station_rows_sum_q2_2026_27": 242,
+        "station_rows_sum_q2_2025_26": 267
+      },
+      {
+        "province": "Northern Cape",
+        "province_code": "nc",
+        "murders_q2_2026_27": 83,
+        "murders_q2_2025_26": 72,
+        "change": 11,
+        "station_rows_sum_q2_2026_27": 83,
+        "station_rows_sum_q2_2025_26": 72
+      },
+      {
+        "province": "North West",
+        "province_code": "nw",
+        "murders_q2_2026_27": 223,
+        "murders_q2_2025_26": 249,
+        "change": -26,
+        "station_rows_sum_q2_2026_27": 223,
+        "station_rows_sum_q2_2025_26": 249
+      },
+      {
+        "province": "Western Cape",
+        "province_code": "wc",
+        "murders_q2_2026_27": 1109,
+        "murders_q2_2025_26": 1160,
+        "change": -51,
+        "station_rows_sum_q2_2026_27": 1113,
+        "station_rows_sum_q2_2025_26": 1160
+      }
+    ],
+    "station_rows_total_q2_2026_27": 5590,
+    "station_rows_vs_province_rows": [
+      {
+        "province": "Eastern Cape",
+        "province_row": 1068,
+        "station_rows_sum": 1064,
+        "difference": -4
+      },
+      {
+        "province": "Western Cape",
+        "province_row": 1109,
+        "station_rows_sum": 1113,
+        "difference": 4
+      }
+    ]
+  },
+  "top_stations": [
+    {
+      "rank": 1,
+      "station_key": "wc-delft",
+      "station": "Delft",
+      "district": "City of Cape Town District",
+      "province": "Western Cape",
+      "province_code": "wc",
+      "crimewatch_profile_path": "/stations/?station=wc-delft",
+      "murders_q2_2026_27": 66,
+      "murders_q2_2025_26": 60
+    },
+    {
+      "rank": 2,
+      "station_key": "wc-khayelitsha",
+      "station": "Khayelitsha",
+      "district": "City of Cape Town District",
+      "province": "Western Cape",
+      "province_code": "wc",
+      "crimewatch_profile_path": "/stations/?station=wc-khayelitsha",
+      "murders_q2_2026_27": 66,
+      "murders_q2_2025_26": 43
+    },
+    {
+      "rank": 3,
+      "station_key": "wc-harare",
+      "station": "Harare",
+      "district": "City of Cape Town District",
+      "province": "Western Cape",
+      "province_code": "wc",
+      "crimewatch_profile_path": "/stations/?station=wc-harare",
+      "murders_q2_2026_27": 65,
+      "murders_q2_2025_26": 51
+    },
+    {
+      "rank": 4,
+      "station_key": "wc-kraaifontein",
+      "station": "Kraaifontein",
+      "district": "City of Cape Town District",
+      "province": "Western Cape",
+      "province_code": "wc",
+      "crimewatch_profile_path": "/stations/?station=wc-kraaifontein",
+      "murders_q2_2026_27": 57,
+      "murders_q2_2025_26": 64
+    },
+    {
+      "rank": 5,
+      "station_key": "kzn-inanda",
+      "station": "Inanda",
+      "district": "eThekwini District",
+      "province": "KwaZulu-Natal",
+      "province_code": "kzn",
+      "crimewatch_profile_path": "/stations/?station=kzn-inanda",
+      "murders_q2_2026_27": 53,
+      "murders_q2_2025_26": 47
+    },
+    {
+      "rank": 6,
+      "station_key": "wc-mfuleni",
+      "station": "Mfuleni",
+      "district": "City of Cape Town District",
+      "province": "Western Cape",
+      "province_code": "wc",
+      "crimewatch_profile_path": "/stations/?station=wc-mfuleni",
+      "murders_q2_2026_27": 53,
+      "murders_q2_2025_26": 84
+    },
+    {
+      "rank": 7,
+      "station_key": "wc-nyanga",
+      "station": "Nyanga",
+      "district": "City of Cape Town District",
+      "province": "Western Cape",
+      "province_code": "wc",
+      "crimewatch_profile_path": "/stations/?station=wc-nyanga",
+      "murders_q2_2026_27": 50,
+      "murders_q2_2025_26": 48
+    },
+    {
+      "rank": 8,
+      "station_key": "kzn-umlazi",
+      "station": "Umlazi",
+      "district": "eThekwini District",
+      "province": "KwaZulu-Natal",
+      "province_code": "kzn",
+      "crimewatch_profile_path": "/stations/?station=kzn-umlazi",
+      "murders_q2_2026_27": 48,
+      "murders_q2_2025_26": 42
+    },
+    {
+      "rank": 9,
+      "station_key": "wc-lwandle",
+      "station": "Lwandle",
+      "district": "City of Cape Town District",
+      "province": "Western Cape",
+      "province_code": "wc",
+      "crimewatch_profile_path": "/stations/?station=wc-lwandle",
+      "murders_q2_2026_27": 48,
+      "murders_q2_2025_26": 15
+    },
+    {
+      "rank": 10,
+      "station_key": "ec-kwazakele",
+      "station": "Kwazakele",
+      "district": "Nelson Mandela District",
+      "province": "Eastern Cape",
+      "province_code": "ec",
+      "crimewatch_profile_path": "/stations/?station=ec-kwazakele",
+      "murders_q2_2026_27": 45,
+      "murders_q2_2025_26": 45
+    },
+    {
+      "rank": 11,
+      "station_key": "wc-gugulethu",
+      "station": "Gugulethu",
+      "district": "City of Cape Town District",
+      "province": "Western Cape",
+      "province_code": "wc",
+      "crimewatch_profile_path": "/stations/?station=wc-gugulethu",
+      "murders_q2_2026_27": 43,
+      "murders_q2_2025_26": 56
+    },
+    {
+      "rank": 12,
+      "station_key": "wc-lingelethu-west",
+      "station": "Lingelethu-West",
+      "district": "City of Cape Town District",
+      "province": "Western Cape",
+      "province_code": "wc",
+      "crimewatch_profile_path": "/stations/?station=wc-lingelethu-west",
+      "murders_q2_2026_27": 41,
+      "murders_q2_2025_26": 29
+    },
+    {
+      "rank": 13,
+      "station_key": "wc-philippi-east",
+      "station": "Philippi East",
+      "district": "City of Cape Town District",
+      "province": "Western Cape",
+      "province_code": "wc",
+      "crimewatch_profile_path": "/stations/?station=wc-philippi-east",
+      "murders_q2_2026_27": 41,
+      "murders_q2_2025_26": 53
+    },
+    {
+      "rank": 14,
+      "station_key": "ec-new-brighton",
+      "station": "New Brighton",
+      "district": "Nelson Mandela District",
+      "province": "Eastern Cape",
+      "province_code": "ec",
+      "crimewatch_profile_path": "/stations/?station=ec-new-brighton",
+      "murders_q2_2026_27": 39,
+      "murders_q2_2025_26": 52
+    },
+    {
+      "rank": 15,
+      "station_key": "ec-motherwell",
+      "station": "Motherwell",
+      "district": "Nelson Mandela District",
+      "province": "Eastern Cape",
+      "province_code": "ec",
+      "crimewatch_profile_path": "/stations/?station=ec-motherwell",
+      "murders_q2_2026_27": 38,
+      "murders_q2_2025_26": 19
+    },
+    {
+      "rank": 16,
+      "station_key": "ec-ngcobo",
+      "station": "Ngcobo",
+      "district": "Chris Hani District",
+      "province": "Eastern Cape",
+      "province_code": "ec",
+      "crimewatch_profile_path": "/stations/?station=ec-ngcobo",
+      "murders_q2_2026_27": 38,
+      "murders_q2_2025_26": 19
+    },
+    {
+      "rank": 17,
+      "station_key": "gp-jeppe",
+      "station": "Jeppe",
+      "district": "Johannesburg District",
+      "province": "Gauteng",
+      "province_code": "gp",
+      "crimewatch_profile_path": "/stations/?station=gp-jeppe",
+      "murders_q2_2026_27": 38,
+      "murders_q2_2025_26": 57
+    },
+    {
+      "rank": 18,
+      "station_key": "wc-milnerton",
+      "station": "Milnerton",
+      "district": "City of Cape Town District",
+      "province": "Western Cape",
+      "province_code": "wc",
+      "crimewatch_profile_path": "/stations/?station=wc-milnerton",
+      "murders_q2_2026_27": 38,
+      "murders_q2_2025_26": 15
+    },
+    {
+      "rank": 19,
+      "station_key": "ec-willowvale",
+      "station": "Willowvale",
+      "district": "Amathole District",
+      "province": "Eastern Cape",
+      "province_code": "ec",
+      "crimewatch_profile_path": "/stations/?station=ec-willowvale",
+      "murders_q2_2026_27": 37,
+      "murders_q2_2025_26": 17
+    },
+    {
+      "rank": 20,
+      "station_key": "gp-westonaria",
+      "station": "Westonaria",
+      "district": "West Rand District",
+      "province": "Gauteng",
+      "province_code": "gp",
+      "crimewatch_profile_path": "/stations/?station=gp-westonaria",
+      "murders_q2_2026_27": 37,
+      "murders_q2_2025_26": 14
+    },
+    {
+      "rank": 21,
+      "station_key": "gp-alexandra",
+      "station": "Alexandra",
+      "district": "Johannesburg District",
+      "province": "Gauteng",
+      "province_code": "gp",
+      "crimewatch_profile_path": "/stations/?station=gp-alexandra",
+      "murders_q2_2026_27": 36,
+      "murders_q2_2025_26": 30
+    },
+    {
+      "rank": 22,
+      "station_key": "ec-mthatha",
+      "station": "Mthatha",
+      "district": "OR Tambo District",
+      "province": "Eastern Cape",
+      "province_code": "ec",
+      "crimewatch_profile_path": "/stations/?station=ec-mthatha",
+      "murders_q2_2026_27": 35,
+      "murders_q2_2025_26": 44
+    },
+    {
+      "rank": 23,
+      "station_key": "gp-sophia-town",
+      "station": "Sophia Town",
+      "district": "Johannesburg District",
+      "province": "Gauteng",
+      "province_code": "gp",
+      "crimewatch_profile_path": "/stations/?station=gp-sophia-town",
+      "murders_q2_2026_27": 35,
+      "murders_q2_2025_26": 29
+    },
+    {
+      "rank": 24,
+      "station_key": "gp-ivory-park",
+      "station": "Ivory Park",
+      "district": "Ekurhuleni District",
+      "province": "Gauteng",
+      "province_code": "gp",
+      "crimewatch_profile_path": "/stations/?station=gp-ivory-park",
+      "murders_q2_2026_27": 34,
+      "murders_q2_2025_26": 44
+    },
+    {
+      "rank": 25,
+      "station_key": "wc-mitchells-plain",
+      "station": "Mitchells Plain",
+      "district": "City of Cape Town District",
+      "province": "Western Cape",
+      "province_code": "wc",
+      "crimewatch_profile_path": "/stations/?station=wc-mitchells-plain",
+      "murders_q2_2026_27": 34,
+      "murders_q2_2025_26": 49
+    },
+    {
+      "rank": 26,
+      "station_key": "gp-tembisa-south",
+      "station": "Tembisa South",
+      "district": "Ekurhuleni District",
+      "province": "Gauteng",
+      "province_code": "gp",
+      "crimewatch_profile_path": "/stations/?station=gp-tembisa-south",
+      "murders_q2_2026_27": 32,
+      "murders_q2_2025_26": 20
+    },
+    {
+      "rank": 27,
+      "station_key": "ec-walmer",
+      "station": "Walmer",
+      "district": "Nelson Mandela District",
+      "province": "Eastern Cape",
+      "province_code": "ec",
+      "crimewatch_profile_path": "/stations/?station=ec-walmer",
+      "murders_q2_2026_27": 31,
+      "murders_q2_2025_26": 22
+    },
+    {
+      "rank": 28,
+      "station_key": "ec-kwanobuhle",
+      "station": "Kwanobuhle",
+      "district": "Nelson Mandela District",
+      "province": "Eastern Cape",
+      "province_code": "ec",
+      "crimewatch_profile_path": "/stations/?station=ec-kwanobuhle",
+      "murders_q2_2026_27": 30,
+      "murders_q2_2025_26": 25
+    },
+    {
+      "rank": 29,
+      "station_key": "gp-ennerdale",
+      "station": "Ennerdale",
+      "district": "Johannesburg District",
+      "province": "Gauteng",
+      "province_code": "gp",
+      "crimewatch_profile_path": "/stations/?station=gp-ennerdale",
+      "murders_q2_2026_27": 30,
+      "murders_q2_2025_26": 23
+    },
+    {
+      "rank": 30,
+      "station_key": "gp-kagiso",
+      "station": "Kagiso",
+      "district": "West Rand District",
+      "province": "Gauteng",
+      "province_code": "gp",
+      "crimewatch_profile_path": "/stations/?station=gp-kagiso",
+      "murders_q2_2026_27": 30,
+      "murders_q2_2025_26": 25
+    }
+  ],
+  "detection_and_targets_2025_26": {
+    "label": "Proven",
+    "source_url": "https://pmg.org.za/files/261022SAPS_PRESENTATION_FOR_THE_SELECT_COMMIITTEE.pdf",
+    "murder_detection_rate_percent": 9.5,
+    "murder_detection_rate_detail": "9,50% (10 741 of 113 064)",
+    "murder_detection_rate_target_percent": 60,
+    "murder_detection_rate_status": "Not achieved",
+    "contact_crime_detection_rate_percent": 49.25,
+    "contact_crime_detection_rate_target_percent": 60,
+    "targets_achieved_percent": 52.13,
+    "targets_achieved_by_programme_percent": {
+      "administration": 37.93,
+      "visible_policing": 70.83,
+      "detective_services": 40.91,
+      "crime_intelligence": 58.33,
+      "protection_and_security_services": 71.43
+    },
+    "budget_spent_percent": 100,
+    "budget_rand_billion": 120.889,
+    "detectives_placed": 2444,
+    "detectives_placement_target": 4000,
+    "annual_murders_2024_25": 25573,
+    "annual_murders_2025_26": 23171,
+    "annual_murder_change_percent": -9.4
+  },
+  "minister_speech_discrepancy": {
+    "label": "Disputed",
+    "saps_table_change": -204,
+    "speech_quote": "between 1 July and 30 September this year, there were over 1 600 fewer murders than the same period last year",
+    "speech_url": "https://www.gov.za/news/speeches/acting-minister-firoz-cachalia-release-second-quarter-crime-statistics-20-nov-2026",
+    "speech_published": "2026-11-20",
+    "note": "SAPS's own Q2 2026/27 figures show 5 590 murders in July-September 2026 against 5 794 in July-September 2025, 204 fewer (3.5%). In the speech releasing the figures, the Acting Minister said there were 'over 1 600 fewer murders than the same period last year'. The speech does not explain the difference. This site uses the SAPS table figure."
+  },
+  "notes": [
+    "Murder counts are charges recorded by SAPS, not court findings.",
+    "Province figures are the workbook's own province rows, which equal the sum of its district rows.",
+    "Station rows for two provinces do not add up to the province row; CrimeWatch SA lists the districts concerned (Amathole, City of Cape Town) as Disputed. Nationally the station rows add up to the national total.",
+    "Top-30 stations are ranked by Q2 2026/27 murders from the station rows; stations with equal counts are ordered by province and name.",
+    "Station-level counts are reused from CrimeWatch SA; the raw CrimeWatch SA files are not copied into this repository.",
+    "Detection rates and targets-met figures are from the SAPS presentation on its 2025/26 annual report to Parliament's Select Committee on Security and Justice on 22 Oct 2026."
+  ],
+  "reconciliation": {
+    "station_rows": 1174,
+    "top_stations": 30,
+    "top_stations_joined": 30,
+    "top_30_cutoff_ties_beyond_rank_30": [],
+    "problems": []
+  }
+}

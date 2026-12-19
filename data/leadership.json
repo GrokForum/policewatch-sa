@@ -1,0 +1,327 @@
+{
+  "dataset": "leadership",
+  "title": "SAPS and police ministry leadership status, as of 19 Dec 2026",
+  "label": "Established",
+  "refreshed": "2026-12-19",
+  "sources": [
+    {
+      "name": "SAnews: Cachalia seeks concurrence to appoint Mkhwanazi as DPCI head",
+      "url": "https://www.sanews.gov.za/south-africa/cachalia-seeks-concurrence-appoint-mkhwanazi-dpci-head",
+      "published": "2026-10-29"
+    },
+    {
+      "name": "IOL Mercury: KwaZulu-Natal police commissioner takes over as Hawks head",
+      "url": "https://iol.co.za/mercury/news/2026-11-27-kwazulu-natal-police-commissioner-takes-over-as-hawks-head/",
+      "published": "2026-11-27"
+    },
+    {
+      "name": "Cape Argus: Mkhwanazi's Hawks appointment could be finalised within two weeks, Cachalia",
+      "url": "https://iol.co.za/capeargus/news/2026-11-29-mkhwanazis-hawks-appointment-could-be-finalised-within-two-weeks-cachalia/",
+      "published": "2026-11-29"
+    },
+    {
+      "name": "News24: Cachalia calls for Hawks to become SA's FBI",
+      "url": "https://www.news24.com/southafrica/crime-and-courts/reset-agenda-cachalia-calls-for-hawks-now-led-by-mkhwanazi-to-become-sas-fbi-20261216/",
+      "published": "2026-12-16"
+    },
+    {
+      "name": "Briefly: acting KZN police commissioner confirms role",
+      "url": "https://briefly.co.za/south-africa/261610-general-phumelele-makoba-confirms-acting-kzn-police-commissioner-role-mkhwanazis-hawks-move/",
+      "published": "2026-12-10"
+    },
+    {
+      "name": "The Presidency: President uplifts suspension of General Fannie Masemola",
+      "url": "https://www.gov.za/news/media-statements/president-cyril-ramaphosa-uplifts-suspension-general-fannie-masemola-16-oct",
+      "published": "2026-10-16"
+    },
+    {
+      "name": "The Citizen: former acting police commissioner among three Saps generals facing suspension",
+      "url": "https://www.citizen.co.za/news/former-acting-police-commissioner-dimpane-among-three-saps-generals-facing-suspension/",
+      "published": "2026-12-14"
+    },
+    {
+      "name": "IOL: three senior officers served with suspension notices",
+      "url": "https://iol.co.za/news/south-africa/2026-12-13-dimpane-among-three-senior-officers-served-with-suspension-notices/",
+      "published": "2026-12-13"
+    },
+    {
+      "name": "Briefly: Police Minister Mchunu on special leave",
+      "url": "https://briefly.co.za/south-africa/262262-police-minister-mchunu-organised-crime-allegations-emotional-toll-special-leave/",
+      "published": "2026-12-18"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 208",
+      "url": "https://madlangacommission.co.za/hearings/day-208",
+      "published": "2026-12-15"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): former Deputy National Commissioner",
+      "url": "https://madlangacommission.co.za/witnesses/shadrack-sibiya",
+      "published": null
+    },
+    {
+      "name": "Daily Maverick: Cachalia warns criminal infiltration may soon be beyond remedy",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-15-cachalia-warns-criminal-infiltration-of-sa-policing-may-soon-be-beyond-remedy/",
+      "published": "2026-12-15"
+    },
+    {
+      "name": "TimesLIVE: Mchunu pushes back against ad hoc committee provisional report",
+      "url": "https://www.timeslive.co.za/politics/2026-12-09-no-crime-specified-mchunu-pushes-back-against-flawed-ad-hoc-committee-provisional-report/",
+      "published": "2026-12-09"
+    }
+  ],
+  "people": [
+    {
+      "person": "Lt-Gen Nhlanhla Mkhwanazi",
+      "role": "Appointed national head of the Hawks (Directorate for Priority Crime Investigation); formerly KwaZulu-Natal provincial commissioner; the officer whose July 2025 allegations led to the Madlanga Commission",
+      "status": "Cabinet concurred with the appointment on 25 Nov 2026, and it was announced on 27 Nov 2026. On 29 Nov 2026 Acting Police Minister Firoz Cachalia said Parliament still had to be informed, with a 14-day period while Parliament is in session, and that the formalities were under way. No source found by 19 Dec 2026 reports whether Parliament has been informed or whether the 14-day period has ended. News24's standfirst on 16 Dec 2026 described the Hawks as 'now led by' Mkhwanazi.",
+      "status_short": "Appointed; parliamentary 14-day step not confirmed either way",
+      "label": "Established",
+      "events": [
+        {
+          "date": "2026-10-29",
+          "what": "Acting minister submitted a Cabinet memorandum seeking concurrence."
+        },
+        {
+          "date": "2026-11-25",
+          "what": "Cabinet concurred."
+        },
+        {
+          "date": "2026-11-27",
+          "what": "Appointment announced by the Minister in the Presidency."
+        },
+        {
+          "date": "2026-11-29",
+          "what": "Acting minister said Parliament still had to be informed, with a 14-day period."
+        }
+      ],
+      "sources": [
+        {
+          "link_text": "SAnews, 2026-10-29",
+          "url": "https://www.sanews.gov.za/south-africa/cachalia-seeks-concurrence-appoint-mkhwanazi-dpci-head"
+        },
+        {
+          "link_text": "IOL Mercury, 2026-11-27",
+          "url": "https://iol.co.za/mercury/news/2026-11-27-kwazulu-natal-police-commissioner-takes-over-as-hawks-head/"
+        },
+        {
+          "link_text": "Cape Argus, 2026-11-29",
+          "url": "https://iol.co.za/capeargus/news/2026-11-29-mkhwanazis-hawks-appointment-could-be-finalised-within-two-weeks-cachalia/"
+        },
+        {
+          "link_text": "News24, 2026-12-16",
+          "url": "https://www.news24.com/southafrica/crime-and-courts/reset-agenda-cachalia-calls-for-hawks-now-led-by-mkhwanazi-to-become-sas-fbi-20261216/"
+        }
+      ]
+    },
+    {
+      "person": "Maj-Gen Phumelele Makoba",
+      "role": "Acting KwaZulu-Natal provincial commissioner",
+      "status": "Confirmed on 10 Dec 2026 that she is serving as acting provincial commissioner. She said her acting appointment runs to 30 Mar 2027.",
+      "status_short": "Acting",
+      "label": "Established",
+      "events": [
+        {
+          "date": "2026-12-10",
+          "what": "Confirmed her acting role in an interview."
+        }
+      ],
+      "sources": [
+        {
+          "link_text": "Briefly, 2026-12-10",
+          "url": "https://briefly.co.za/south-africa/261610-general-phumelele-makoba-confirms-acting-kzn-police-commissioner-role-mkhwanazis-hawks-move/"
+        },
+        {
+          "link_text": "IOL Mercury, 2026-11-27",
+          "url": "https://iol.co.za/mercury/news/2026-11-27-kwazulu-natal-police-commissioner-takes-over-as-hawks-head/"
+        }
+      ]
+    },
+    {
+      "person": "Firoz Cachalia",
+      "role": "Acting Minister of Police",
+      "status": "Acting Minister of Police while Minister Senzo Mchunu is on special leave. Testified before the Madlanga Commission on 15 Dec 2026.",
+      "status_short": "Acting Minister",
+      "label": "Established",
+      "events": [
+        {
+          "date": "2025-07-13",
+          "what": "President placed Minister Mchunu on leave; Cachalia was subsequently appointed acting minister."
+        },
+        {
+          "date": "2026-12-15",
+          "what": "Testified before the Madlanga Commission."
+        }
+      ],
+      "sources": [
+        {
+          "link_text": "Briefly, 2026-12-18",
+          "url": "https://briefly.co.za/south-africa/262262-police-minister-mchunu-organised-crime-allegations-emotional-toll-special-leave/"
+        },
+        {
+          "link_text": "Madlanga Commission archive (independent), 2026-12-15",
+          "url": "https://madlangacommission.co.za/hearings/day-208"
+        },
+        {
+          "link_text": "Daily Maverick, 2026-12-15",
+          "url": "https://www.dailymaverick.co.za/article/2026-12-15-cachalia-warns-criminal-infiltration-of-sa-policing-may-soon-be-beyond-remedy/"
+        }
+      ]
+    },
+    {
+      "person": "Senzo Mchunu",
+      "role": "Minister of Police, on special leave",
+      "status": "On special leave since 13 Jul 2025, when the President placed him on leave. Allegations against him are before the Madlanga Commission and were examined by Parliament's ad hoc committee. He denies the allegations.",
+      "status_short": "On special leave",
+      "label": "Established",
+      "events": [
+        {
+          "date": "2025-07-13",
+          "what": "Placed on special leave by the President."
+        },
+        {
+          "date": "2026-12-09",
+          "what": "Pushed back against the ad hoc committee's provisional report (reported)."
+        },
+        {
+          "date": "2026-12-17",
+          "what": "Said he was eagerly awaiting the commission's final report and denied the allegations."
+        }
+      ],
+      "sources": [
+        {
+          "link_text": "Briefly, 2026-12-18",
+          "url": "https://briefly.co.za/south-africa/262262-police-minister-mchunu-organised-crime-allegations-emotional-toll-special-leave/"
+        },
+        {
+          "link_text": "TimesLIVE, 2026-12-09",
+          "url": "https://www.timeslive.co.za/politics/2026-12-09-no-crime-specified-mchunu-pushes-back-against-flawed-ad-hoc-committee-provisional-report/"
+        }
+      ]
+    },
+    {
+      "person": "Gen Fannie Masemola",
+      "role": "National Commissioner of the SAPS",
+      "status": "Returned to full duties on 19 Oct 2026 after the President uplifted his cautionary suspension on 16 Oct 2026. Charges against him were withdrawn in the Pretoria Magistrates' Court on 22 Sep 2026.",
+      "status_short": "National Commissioner, on duty",
+      "label": "Proven",
+      "events": [
+        {
+          "date": "2026-04",
+          "what": "Deemed to be on precautionary suspension, by agreement with the President."
+        },
+        {
+          "date": "2026-09-22",
+          "what": "Charges formally withdrawn."
+        },
+        {
+          "date": "2026-10-16",
+          "what": "President uplifted the suspension."
+        },
+        {
+          "date": "2026-10-19",
+          "what": "Resumed full duties."
+        }
+      ],
+      "sources": [
+        {
+          "link_text": "The Presidency (gov.za), 2026-10-16",
+          "url": "https://www.gov.za/news/media-statements/president-cyril-ramaphosa-uplifts-suspension-general-fannie-masemola-16-oct"
+        }
+      ]
+    },
+    {
+      "person": "Lt-Gen Puleng Dimpane",
+      "role": "SAPS Chief Financial Officer (Divisional Commissioner: Financial Management Services); former acting National Commissioner",
+      "status": "Served as acting National Commissioner while Gen Masemola was suspended. Served with a notice of intention to suspend over the weekend before 13 Dec 2026, with two major-generals. A notice of intention to suspend is not a suspension; the officers were given time to make written representations.",
+      "status_short": "Served with notice of intention to suspend",
+      "label": "Established",
+      "events": [
+        {
+          "date": "2026-12",
+          "what": "Served with a notice of intention to suspend, over the weekend before 13 Dec 2026."
+        }
+      ],
+      "sources": [
+        {
+          "link_text": "IOL, 2026-12-13",
+          "url": "https://iol.co.za/news/south-africa/2026-12-13-dimpane-among-three-senior-officers-served-with-suspension-notices/"
+        },
+        {
+          "link_text": "The Citizen, 2026-12-14",
+          "url": "https://www.citizen.co.za/news/former-acting-police-commissioner-dimpane-among-three-saps-generals-facing-suspension/"
+        },
+        {
+          "link_text": "The Presidency (gov.za), 2026-10-16",
+          "url": "https://www.gov.za/news/media-statements/president-cyril-ramaphosa-uplifts-suspension-general-fannie-masemola-16-oct"
+        }
+      ]
+    },
+    {
+      "person": "Maj-Gen Charity Mmatlala Matlou",
+      "role": "SAPS Chief Risk Officer, National Head Office",
+      "status": "Served with a notice of intention to suspend over the weekend before 13 Dec 2026. A notice of intention to suspend is not a suspension.",
+      "status_short": "Served with notice of intention to suspend",
+      "label": "Established",
+      "events": [
+        {
+          "date": "2026-12",
+          "what": "Served with a notice of intention to suspend."
+        }
+      ],
+      "sources": [
+        {
+          "link_text": "IOL, 2026-12-13",
+          "url": "https://iol.co.za/news/south-africa/2026-12-13-dimpane-among-three-senior-officers-served-with-suspension-notices/"
+        }
+      ]
+    },
+    {
+      "person": "Maj-Gen Dipuo Sylvia Ramorena-Tsoai",
+      "role": "SAPS attorney and litigation chief",
+      "status": "Served with a notice of intention to suspend over the weekend before 13 Dec 2026. A notice of intention to suspend is not a suspension.",
+      "status_short": "Served with notice of intention to suspend",
+      "label": "Established",
+      "events": [
+        {
+          "date": "2026-12",
+          "what": "Served with a notice of intention to suspend."
+        }
+      ],
+      "sources": [
+        {
+          "link_text": "IOL, 2026-12-13",
+          "url": "https://iol.co.za/news/south-africa/2026-12-13-dimpane-among-three-senior-officers-served-with-suspension-notices/"
+        }
+      ]
+    },
+    {
+      "person": "Lt-Gen Shadrack Sibiya",
+      "role": "Former Deputy National Commissioner of Police (Crime Detection)",
+      "status": "Suspended in July 2025. Resigned on 12 Oct 2026 during a disciplinary hearing; SAPS said his employment was terminated with immediate effect and regarded the departure as a dishonourable discharge because a disciplinary case was pending. He faces separate criminal charges, which he denies.",
+      "status_short": "Left SAPS on 12 Oct 2026",
+      "label": "Established",
+      "events": [
+        {
+          "date": "2025-07",
+          "what": "Suspended."
+        },
+        {
+          "date": "2026-10-12",
+          "what": "Resigned; employment terminated with immediate effect."
+        }
+      ],
+      "sources": [
+        {
+          "link_text": "Madlanga Commission archive (independent), undated",
+          "url": "https://madlangacommission.co.za/witnesses/shadrack-sibiya"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Status is as reported by the cited sources up to 19 Dec 2026.",
+    "Allegations against any person stay Alleged until proven or decided by a court.",
+    "Source links are kept as published; link text gives the outlet and publication date."
+  ]
+}

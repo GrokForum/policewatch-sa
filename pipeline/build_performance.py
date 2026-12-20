@@ -70,7 +70,7 @@ def build(stations_csv, long_csv, districts_csv, stations_doc):
             problems.append(f"{prov}: district rows {dist_sum[prov]} differ from province row {[cur, prev]}")
         provinces.append({
             "province": prov,
-            "province_code": PROVINCE_CODES[prov],
+            "province_code": PROVINCE_CODES[prov].upper(),
             "murders_q2_2026_27": cur,
             "murders_q2_2025_26": prev,
             "change": cur - prev,
@@ -101,7 +101,7 @@ def build(stations_csv, long_csv, districts_csv, stations_doc):
             "station": s["station"],
             "district": s["district"],
             "province": s["province"],
-            "province_code": PROVINCE_CODES[s["province"]],
+            "province_code": PROVINCE_CODES[s["province"]].upper(),
             "crimewatch_profile_path": m["crimewatch_profile_path"] if m else None,
             "murders_q2_2026_27": _int(s["murder"]),
             "murders_q2_2025_26": _int(s["murder_q2_2025"]),

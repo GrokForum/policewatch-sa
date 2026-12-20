@@ -1,0 +1,55 @@
+{
+  "schema": "policewatch.geo-ref-lock/v1",
+  "source": {
+    "repository": "GrokForum/watch-directory",
+    "tag": "geo-v1.0.0",
+    "commit_sha": "5174759ec5e18638d671f523521a4ebffddc5503",
+    "base_url": "https://watch.grokforum.site/data/v1/geo/"
+  },
+  "mdb_vintage": "2021",
+  "saps_crosswalk_schema_url": "https://watch.grokforum.site/data/v1/geo/sa_geo_saps_crosswalk.schema.json",
+  "province_codes": [
+    "EC",
+    "FS",
+    "GP",
+    "KZN",
+    "LP",
+    "MP",
+    "NC",
+    "NW",
+    "WC"
+  ],
+  "files": [
+    {
+      "name": "sa_geo_municipalities.json",
+      "sha256": "894b02c625438898dac9c7cf544f0425cd8fd76c7ae383a7c9ad88269cd12a7b"
+    },
+    {
+      "name": "sa_geo_municipalities.csv",
+      "sha256": "27998ed73ecc58f6aca243cb10cfc24e84405823b9948ddeed21e5dbfcfbe128"
+    },
+    {
+      "name": "sa_geo_municipalities.schema.json",
+      "sha256": "d953fa73e294db4835eff70d429668dec53f3616c6d78e848465e391c0a1d371"
+    },
+    {
+      "name": "sa_geo_saps_crosswalk.schema.json",
+      "sha256": "07c178b3326c789c1f9777d8af094fea67b6975077fe369018a419ccaf3628e4"
+    },
+    {
+      "name": "datapackage.json",
+      "sha256": "6ba95c10d2a027b2ab161b2cd45ff95b821fef59a4115addb1f2da9d06683416"
+    },
+    {
+      "name": "manifest.json",
+      "sha256": "447a6bedcb2fd8d0ee315cc759047b96d625ff77f2bbc243a2c9f2fc8bbdcdf3"
+    }
+  ],
+  "adoption": {
+    "province_code_field": "province_code is the uppercase canonical code. Rows that are not one of the nine provinces (Head Office in fleet_provinces.json) use null.",
+    "station_key": "station_key and satellite_key keep the lowercase <prov>-<station-slug> scheme shared with CrimeWatch SA; only the province_code field is uppercase.",
+    "mdb_mapping": "No SAPS precinct-to-municipality crosswalk has been verified yet, so no station row carries an mdb_code. When the crosswalk is added it will follow sa_geo_saps_crosswalk.schema.json: primary_mdb_code is JSON null for unmapped stations, never \"0\" or \"N/A\", with mdb_vintage \"2021\".",
+    "mdb_code": null,
+    "mdb_vintage": "2021"
+  }
+}

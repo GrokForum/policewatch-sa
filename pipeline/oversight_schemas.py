@@ -90,7 +90,7 @@ def validate_performance(doc, stations_doc=None) -> list:
                 w = f"{name}.murders.provinces[{i}]"
                 if not _fields(p, PROV_FIELDS, (), w, f):
                     continue
-                if PROVINCE_CODES.get(p["province"]) != p["province_code"]:
+                if PROVINCE_CODES.get(p["province"], "").upper() != p["province_code"]:
                     f.append(f"{w}: province and province_code do not match")
                 seen.add(p["province"])
                 nums = [p[k] for k in PROV_FIELDS[2:]]
@@ -133,7 +133,7 @@ def validate_performance(doc, stations_doc=None) -> list:
                 f.append(f"{w}: station_key not in stations.json")
             if t["crimewatch_profile_path"] != f"/stations/?station={k}":
                 f.append(f"{w}: crimewatch_profile_path does not match station_key")
-            if PROVINCE_CODES.get(t["province"]) != t["province_code"]:
+            if PROVINCE_CODES.get(t["province"], "").upper() != t["province_code"]:
                 f.append(f"{w}: province and province_code do not match")
             if not _is_int(t["murders_q2_2026_27"]):
                 f.append(f"{w}: murders must be an integer")

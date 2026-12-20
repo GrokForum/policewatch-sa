@@ -93,9 +93,9 @@ def validate_stations(doc) -> list:
             f.append(f"{where}: duplicate station_key {key}")
         else:
             seen.add(key)
-        if s["province"] not in PROVINCE_CODES or PROVINCE_CODES.get(s["province"]) != s["province_code"]:
+        if s["province"] not in PROVINCE_CODES or PROVINCE_CODES.get(s["province"], "").upper() != s["province_code"]:
             f.append(f"{where}: province and province_code do not match")
-        elif isinstance(key, str) and not key.startswith(s["province_code"] + "-"):
+        elif isinstance(key, str) and (not isinstance(s["province_code"], str) or not key.startswith(s["province_code"].lower() + "-")):
             f.append(f"{where}: station_key prefix does not match province_code")
         if not isinstance(s["station"], str) or not s["station"].strip():
             f.append(f"{where}: station must be a non-empty string")
@@ -152,7 +152,7 @@ def validate_satellites(doc, stations_doc=None) -> list:
         if not _is_int(s["satellite_no"]) or s["satellite_no"] in nos:
             f.append(f"{where}: satellite_no must be a unique integer")
         nos.add(s["satellite_no"])
-        if s["province"] not in PROVINCE_CODES or PROVINCE_CODES.get(s["province"]) != s["province_code"]:
+        if s["province"] not in PROVINCE_CODES or PROVINCE_CODES.get(s["province"], "").upper() != s["province_code"]:
             f.append(f"{where}: province and province_code do not match")
         mk = s["main_station_key"]
         if mk is None:
@@ -202,7 +202,7 @@ def validate_firearms(doc, stations_doc=None) -> list:
             f.append(f"{where}: entity_type must be station or p_comm")
         if (r["block_kind"] == "p_comm") != (r["entity_type"] == "p_comm"):
             f.append(f"{where}: P COMM block rows must have entity_type p_comm, and only those")
-        if r["province"] not in PROVINCE_CODES or PROVINCE_CODES.get(r["province"]) != r["province_code"]:
+        if r["province"] not in PROVINCE_CODES or PROVINCE_CODES.get(r["province"], "").upper() != r["province_code"]:
             f.append(f"{where}: province and province_code do not match")
         for k in ("stolen", "lost", "total"):
             if not _is_int(r[k]) or r[k] < 0:
@@ -260,7 +260,7 @@ def validate_fleet(doc) -> list:
             f.append(f"{where}: duplicate province")
         seen.add(r["province"])
         if r["is_province"] is True:
-            if PROVINCE_CODES.get(r["province"]) != r["province_code"] or not isinstance(r["province_code"], str):
+            if PROVINCE_CODES.get(r["province"], "").upper() != r["province_code"] or not isinstance(r["province_code"], str):
                 f.append(f"{where}: province and province_code do not match")
         elif not (r["province"] == "Head Office" and r["province_code"] is None):
             f.append(f"{where}: only Head Office may be a non-province row")

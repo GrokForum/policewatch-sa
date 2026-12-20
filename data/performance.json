@@ -41,7 +41,7 @@
     "provinces": [
       {
         "province": "Eastern Cape",
-        "province_code": "ec",
+        "province_code": "EC",
         "murders_q2_2026_27": 1068,
         "murders_q2_2025_26": 1032,
         "change": 36,
@@ -50,7 +50,7 @@
       },
       {
         "province": "Free State",
-        "province_code": "fs",
+        "province_code": "FS",
         "murders_q2_2026_27": 197,
         "murders_q2_2025_26": 188,
         "change": 9,
@@ -59,7 +59,7 @@
       },
       {
         "province": "Gauteng",
-        "province_code": "gp",
+        "province_code": "GP",
         "murders_q2_2026_27": 1418,
         "murders_q2_2025_26": 1443,
         "change": -25,
@@ -68,7 +68,7 @@
       },
       {
         "province": "KwaZulu-Natal",
-        "province_code": "kzn",
+        "province_code": "KZN",
         "murders_q2_2026_27": 1090,
         "murders_q2_2025_26": 1189,
         "change": -99,
@@ -77,7 +77,7 @@
       },
       {
         "province": "Limpopo",
-        "province_code": "lp",
+        "province_code": "LP",
         "murders_q2_2026_27": 160,
         "murders_q2_2025_26": 194,
         "change": -34,
@@ -86,7 +86,7 @@
       },
       {
         "province": "Mpumalanga",
-        "province_code": "mp",
+        "province_code": "MP",
         "murders_q2_2026_27": 242,
         "murders_q2_2025_26": 267,
         "change": -25,
@@ -95,7 +95,7 @@
       },
       {
         "province": "Northern Cape",
-        "province_code": "nc",
+        "province_code": "NC",
         "murders_q2_2026_27": 83,
         "murders_q2_2025_26": 72,
         "change": 11,
@@ -104,7 +104,7 @@
       },
       {
         "province": "North West",
-        "province_code": "nw",
+        "province_code": "NW",
         "murders_q2_2026_27": 223,
         "murders_q2_2025_26": 249,
         "change": -26,
@@ -113,7 +113,7 @@
       },
       {
         "province": "Western Cape",
-        "province_code": "wc",
+        "province_code": "WC",
         "murders_q2_2026_27": 1109,
         "murders_q2_2025_26": 1160,
         "change": -51,
@@ -144,7 +144,7 @@
       "station": "Delft",
       "district": "City of Cape Town District",
       "province": "Western Cape",
-      "province_code": "wc",
+      "province_code": "WC",
       "crimewatch_profile_path": "/stations/?station=wc-delft",
       "murders_q2_2026_27": 66,
       "murders_q2_2025_26": 60
@@ -155,7 +155,7 @@
       "station": "Khayelitsha",
       "district": "City of Cape Town District",
       "province": "Western Cape",
-      "province_code": "wc",
+      "province_code": "WC",
       "crimewatch_profile_path": "/stations/?station=wc-khayelitsha",
       "murders_q2_2026_27": 66,
       "murders_q2_2025_26": 43
@@ -166,7 +166,7 @@
       "station": "Harare",
       "district": "City of Cape Town District",
       "province": "Western Cape",
-      "province_code": "wc",
+      "province_code": "WC",
       "crimewatch_profile_path": "/stations/?station=wc-harare",
       "murders_q2_2026_27": 65,
       "murders_q2_2025_26": 51
@@ -177,7 +177,7 @@
       "station": "Kraaifontein",
       "district": "City of Cape Town District",
       "province": "Western Cape",
-      "province_code": "wc",
+      "province_code": "WC",
       "crimewatch_profile_path": "/stations/?station=wc-kraaifontein",
       "murders_q2_2026_27": 57,
       "murders_q2_2025_26": 64
@@ -188,7 +188,7 @@
       "station": "Inanda",
       "district": "eThekwini District",
       "province": "KwaZulu-Natal",
-      "province_code": "kzn",
+      "province_code": "KZN",
       "crimewatch_profile_path": "/stations/?station=kzn-inanda",
       "murders_q2_2026_27": 53,
       "murders_q2_2025_26": 47
@@ -199,7 +199,7 @@
       "station": "Mfuleni",
       "district": "City of Cape Town District",
       "province": "Western Cape",
-      "province_code": "wc",
+      "province_code": "WC",
       "crimewatch_profile_path": "/stations/?station=wc-mfuleni",
       "murders_q2_2026_27": 53,
       "murders_q2_2025_26": 84
@@ -210,7 +210,7 @@
       "station": "Nyanga",
       "district": "City of Cape Town District",
       "province": "Western Cape",
-      "province_code": "wc",
+      "province_code": "WC",
       "crimewatch_profile_path": "/stations/?station=wc-nyanga",
       "murders_q2_2026_27": 50,
       "murders_q2_2025_26": 48
@@ -221,7 +221,7 @@
       "station": "Umlazi",
       "district": "eThekwini District",
       "province": "KwaZulu-Natal",
-      "province_code": "kzn",
+      "province_code": "KZN",
       "crimewatch_profile_path": "/stations/?station=kzn-umlazi",
       "murders_q2_2026_27": 48,
       "murders_q2_2025_26": 42
@@ -232,7 +232,7 @@
       "station": "Lwandle",
       "district": "City of Cape Town District",
       "province": "Western Cape",
-      "province_code": "wc",
+      "province_code": "WC",
       "crimewatch_profile_path": "/stations/?station=wc-lwandle",
       "murders_q2_2026_27": 48,
       "murders_q2_2025_26": 15
@@ -243,7 +243,7 @@
       "station": "Kwazakele",
       "district": "Nelson Mandela District",
       "province": "Eastern Cape",
-      "province_code": "ec",
+      "province_code": "EC",
       "crimewatch_profile_path": "/stations/?station=ec-kwazakele",
       "murders_q2_2026_27": 45,
       "murders_q2_2025_26": 45
@@ -254,7 +254,7 @@
       "station": "Gugulethu",
       "district": "City of Cape Town District",
       "province": "Western Cape",
-      "province_code": "wc",
+      "province_code": "WC",
       "crimewatch_profile_path": "/stations/?station=wc-gugulethu",
       "murders_q2_2026_27": 43,
       "murders_q2_2025_26": 56
@@ -265,7 +265,7 @@
       "station": "Lingelethu-West",
       "district": "City of Cape Town District",
       "province": "Western Cape",
-      "province_code": "wc",
+      "province_code": "WC",
       "crimewatch_profile_path": "/stations/?station=wc-lingelethu-west",
       "murders_q2_2026_27": 41,
       "murders_q2_2025_26": 29
@@ -276,7 +276,7 @@
       "station": "Philippi East",
       "district": "City of Cape Town District",
       "province": "Western Cape",
-      "province_code": "wc",
+      "province_code": "WC",
       "crimewatch_profile_path": "/stations/?station=wc-philippi-east",
       "murders_q2_2026_27": 41,
       "murders_q2_2025_26": 53
@@ -287,7 +287,7 @@
       "station": "New Brighton",
       "district": "Nelson Mandela District",
       "province": "Eastern Cape",
-      "province_code": "ec",
+      "province_code": "EC",
       "crimewatch_profile_path": "/stations/?station=ec-new-brighton",
       "murders_q2_2026_27": 39,
       "murders_q2_2025_26": 52
@@ -298,7 +298,7 @@
       "station": "Motherwell",
       "district": "Nelson Mandela District",
       "province": "Eastern Cape",
-      "province_code": "ec",
+      "province_code": "EC",
       "crimewatch_profile_path": "/stations/?station=ec-motherwell",
       "murders_q2_2026_27": 38,
       "murders_q2_2025_26": 19
@@ -309,7 +309,7 @@
       "station": "Ngcobo",
       "district": "Chris Hani District",
       "province": "Eastern Cape",
-      "province_code": "ec",
+      "province_code": "EC",
       "crimewatch_profile_path": "/stations/?station=ec-ngcobo",
       "murders_q2_2026_27": 38,
       "murders_q2_2025_26": 19
@@ -320,7 +320,7 @@
       "station": "Jeppe",
       "district": "Johannesburg District",
       "province": "Gauteng",
-      "province_code": "gp",
+      "province_code": "GP",
       "crimewatch_profile_path": "/stations/?station=gp-jeppe",
       "murders_q2_2026_27": 38,
       "murders_q2_2025_26": 57
@@ -331,7 +331,7 @@
       "station": "Milnerton",
       "district": "City of Cape Town District",
       "province": "Western Cape",
-      "province_code": "wc",
+      "province_code": "WC",
       "crimewatch_profile_path": "/stations/?station=wc-milnerton",
       "murders_q2_2026_27": 38,
       "murders_q2_2025_26": 15
@@ -342,7 +342,7 @@
       "station": "Willowvale",
       "district": "Amathole District",
       "province": "Eastern Cape",
-      "province_code": "ec",
+      "province_code": "EC",
       "crimewatch_profile_path": "/stations/?station=ec-willowvale",
       "murders_q2_2026_27": 37,
       "murders_q2_2025_26": 17
@@ -353,7 +353,7 @@
       "station": "Westonaria",
       "district": "West Rand District",
       "province": "Gauteng",
-      "province_code": "gp",
+      "province_code": "GP",
       "crimewatch_profile_path": "/stations/?station=gp-westonaria",
       "murders_q2_2026_27": 37,
       "murders_q2_2025_26": 14
@@ -364,7 +364,7 @@
       "station": "Alexandra",
       "district": "Johannesburg District",
       "province": "Gauteng",
-      "province_code": "gp",
+      "province_code": "GP",
       "crimewatch_profile_path": "/stations/?station=gp-alexandra",
       "murders_q2_2026_27": 36,
       "murders_q2_2025_26": 30
@@ -375,7 +375,7 @@
       "station": "Mthatha",
       "district": "OR Tambo District",
       "province": "Eastern Cape",
-      "province_code": "ec",
+      "province_code": "EC",
       "crimewatch_profile_path": "/stations/?station=ec-mthatha",
       "murders_q2_2026_27": 35,
       "murders_q2_2025_26": 44
@@ -386,7 +386,7 @@
       "station": "Sophia Town",
       "district": "Johannesburg District",
       "province": "Gauteng",
-      "province_code": "gp",
+      "province_code": "GP",
       "crimewatch_profile_path": "/stations/?station=gp-sophia-town",
       "murders_q2_2026_27": 35,
       "murders_q2_2025_26": 29
@@ -397,7 +397,7 @@
       "station": "Ivory Park",
       "district": "Ekurhuleni District",
       "province": "Gauteng",
-      "province_code": "gp",
+      "province_code": "GP",
       "crimewatch_profile_path": "/stations/?station=gp-ivory-park",
       "murders_q2_2026_27": 34,
       "murders_q2_2025_26": 44
@@ -408,7 +408,7 @@
       "station": "Mitchells Plain",
       "district": "City of Cape Town District",
       "province": "Western Cape",
-      "province_code": "wc",
+      "province_code": "WC",
       "crimewatch_profile_path": "/stations/?station=wc-mitchells-plain",
       "murders_q2_2026_27": 34,
       "murders_q2_2025_26": 49
@@ -419,7 +419,7 @@
       "station": "Tembisa South",
       "district": "Ekurhuleni District",
       "province": "Gauteng",
-      "province_code": "gp",
+      "province_code": "GP",
       "crimewatch_profile_path": "/stations/?station=gp-tembisa-south",
       "murders_q2_2026_27": 32,
       "murders_q2_2025_26": 20
@@ -430,7 +430,7 @@
       "station": "Walmer",
       "district": "Nelson Mandela District",
       "province": "Eastern Cape",
-      "province_code": "ec",
+      "province_code": "EC",
       "crimewatch_profile_path": "/stations/?station=ec-walmer",
       "murders_q2_2026_27": 31,
       "murders_q2_2025_26": 22
@@ -441,7 +441,7 @@
       "station": "Kwanobuhle",
       "district": "Nelson Mandela District",
       "province": "Eastern Cape",
-      "province_code": "ec",
+      "province_code": "EC",
       "crimewatch_profile_path": "/stations/?station=ec-kwanobuhle",
       "murders_q2_2026_27": 30,
       "murders_q2_2025_26": 25
@@ -452,7 +452,7 @@
       "station": "Ennerdale",
       "district": "Johannesburg District",
       "province": "Gauteng",
-      "province_code": "gp",
+      "province_code": "GP",
       "crimewatch_profile_path": "/stations/?station=gp-ennerdale",
       "murders_q2_2026_27": 30,
       "murders_q2_2025_26": 23
@@ -463,7 +463,7 @@
       "station": "Kagiso",
       "district": "West Rand District",
       "province": "Gauteng",
-      "province_code": "gp",
+      "province_code": "GP",
       "crimewatch_profile_path": "/stations/?station=gp-kagiso",
       "murders_q2_2026_27": 30,
       "murders_q2_2025_26": 25

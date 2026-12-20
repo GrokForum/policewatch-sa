@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 import popia_gate
+import groundwork
 import sources_schema as ss
 from pw_common import (
     DATA_DIR,
@@ -753,6 +754,9 @@ def build(out: Path = DEFAULT_OUT, sources_path: Path = SOURCES_PATH) -> Path:
         "leadership/index.html": leadership_page(docs["leadership.json"]),
         "assets/site.css": CSS,
         "robots.txt": ROBOTS_TXT,
+        "sitemap.xml": groundwork.sitemap_xml(),
+        "llms.txt": groundwork.llms_txt(),
+        "manifest.json": groundwork.manifest_json(data_dir),
     }
     if out.exists():
         shutil.rmtree(out)

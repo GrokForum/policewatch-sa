@@ -64,7 +64,7 @@
   "rows": [
     {
       "province": "Eastern Cape",
-      "province_code": "ec",
+      "province_code": "EC",
       "is_province": true,
       "fleet_total": 4046,
       "year_of_manufacture": {
@@ -90,7 +90,7 @@
     },
     {
       "province": "Free State",
-      "province_code": "fs",
+      "province_code": "FS",
       "is_province": true,
       "fleet_total": 2541,
       "year_of_manufacture": {
@@ -116,7 +116,7 @@
     },
     {
       "province": "Gauteng",
-      "province_code": "gp",
+      "province_code": "GP",
       "is_province": true,
       "fleet_total": 7439,
       "year_of_manufacture": {
@@ -142,7 +142,7 @@
     },
     {
       "province": "KwaZulu-Natal",
-      "province_code": "kzn",
+      "province_code": "KZN",
       "is_province": true,
       "fleet_total": 5226,
       "year_of_manufacture": {
@@ -168,7 +168,7 @@
     },
     {
       "province": "Limpopo",
-      "province_code": "lp",
+      "province_code": "LP",
       "is_province": true,
       "fleet_total": 2485,
       "year_of_manufacture": {
@@ -194,7 +194,7 @@
     },
     {
       "province": "Mpumalanga",
-      "province_code": "mp",
+      "province_code": "MP",
       "is_province": true,
       "fleet_total": 1875,
       "year_of_manufacture": {
@@ -220,7 +220,7 @@
     },
     {
       "province": "Northern Cape",
-      "province_code": "nc",
+      "province_code": "NC",
       "is_province": true,
       "fleet_total": 1636,
       "year_of_manufacture": {
@@ -246,7 +246,7 @@
     },
     {
       "province": "North West",
-      "province_code": "nw",
+      "province_code": "NW",
       "is_province": true,
       "fleet_total": 2197,
       "year_of_manufacture": {
@@ -272,7 +272,7 @@
     },
     {
       "province": "Western Cape",
-      "province_code": "wc",
+      "province_code": "WC",
       "is_province": true,
       "fleet_total": 5046,
       "year_of_manufacture": {

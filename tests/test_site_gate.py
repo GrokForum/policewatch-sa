@@ -59,7 +59,7 @@ def test_built_site_passes(site):
 
 def test_build_writes_expected_files(site):
     got = sorted(p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file())
-    assert got == ["assets/site.css", "firearms/index.html", "fleet/index.html", "index.html", "leadership/index.html", "method/index.html", "oversight/index.html", "performance/index.html", "privacy/index.html", "robots.txt", "stations/index.html"]
+    assert got == ["assets/site.css", "firearms/index.html", "fleet/index.html", "index.html", "leadership/index.html", "llms.txt", "manifest.json", "method/index.html", "oversight/index.html", "performance/index.html", "privacy/index.html", "robots.txt", "sitemap.xml", "stations/index.html"]
 
 
 def test_every_page_has_parsed_noindex_and_draft(site):

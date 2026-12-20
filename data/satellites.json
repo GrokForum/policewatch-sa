@@ -50,7 +50,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Eastern Cape",
-      "province_code": "ec"
+      "province_code": "EC"
     },
     {
       "satellite_no": 2,
@@ -62,7 +62,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Eastern Cape",
-      "province_code": "ec"
+      "province_code": "EC"
     },
     {
       "satellite_no": 3,
@@ -74,7 +74,7 @@
       "main_match_status": "main_station_not_in_station_lists",
       "satellite_name_is_also_a_station": false,
       "province": "Eastern Cape",
-      "province_code": "ec"
+      "province_code": "EC"
     },
     {
       "satellite_no": 4,
@@ -86,7 +86,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Eastern Cape",
-      "province_code": "ec"
+      "province_code": "EC"
     },
     {
       "satellite_no": 5,
@@ -98,7 +98,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Eastern Cape",
-      "province_code": "ec"
+      "province_code": "EC"
     },
     {
       "satellite_no": 6,
@@ -110,7 +110,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Eastern Cape",
-      "province_code": "ec"
+      "province_code": "EC"
     },
     {
       "satellite_no": 7,
@@ -122,7 +122,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Eastern Cape",
-      "province_code": "ec"
+      "province_code": "EC"
     },
     {
       "satellite_no": 8,
@@ -134,7 +134,7 @@
       "main_match_status": "main_station_not_in_station_lists",
       "satellite_name_is_also_a_station": true,
       "province": "Eastern Cape",
-      "province_code": "ec"
+      "province_code": "EC"
     },
     {
       "satellite_no": 9,
@@ -146,7 +146,7 @@
       "main_match_status": "main_station_not_in_station_lists",
       "satellite_name_is_also_a_station": true,
       "province": "Eastern Cape",
-      "province_code": "ec"
+      "province_code": "EC"
     },
     {
       "satellite_no": 10,
@@ -158,7 +158,7 @@
       "main_match_status": "main_station_not_in_station_lists",
       "satellite_name_is_also_a_station": true,
       "province": "Eastern Cape",
-      "province_code": "ec"
+      "province_code": "EC"
     },
     {
       "satellite_no": 11,
@@ -170,7 +170,7 @@
       "main_match_status": "main_station_not_in_station_lists",
       "satellite_name_is_also_a_station": false,
       "province": "Eastern Cape",
-      "province_code": "ec"
+      "province_code": "EC"
     },
     {
       "satellite_no": 12,
@@ -182,7 +182,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Free State",
-      "province_code": "fs"
+      "province_code": "FS"
     },
     {
       "satellite_no": 13,
@@ -194,7 +194,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Free State",
-      "province_code": "fs"
+      "province_code": "FS"
     },
     {
       "satellite_no": 14,
@@ -206,7 +206,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Free State",
-      "province_code": "fs"
+      "province_code": "FS"
     },
     {
       "satellite_no": 15,
@@ -218,7 +218,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Free State",
-      "province_code": "fs"
+      "province_code": "FS"
     },
     {
       "satellite_no": 16,
@@ -230,7 +230,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Free State",
-      "province_code": "fs"
+      "province_code": "FS"
     },
     {
       "satellite_no": 17,
@@ -242,7 +242,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Free State",
-      "province_code": "fs"
+      "province_code": "FS"
     },
     {
       "satellite_no": 18,
@@ -254,7 +254,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Free State",
-      "province_code": "fs"
+      "province_code": "FS"
     },
     {
       "satellite_no": 19,
@@ -266,7 +266,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Free State",
-      "province_code": "fs"
+      "province_code": "FS"
     },
     {
       "satellite_no": 20,
@@ -278,7 +278,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Free State",
-      "province_code": "fs"
+      "province_code": "FS"
     },
     {
       "satellite_no": 21,
@@ -290,7 +290,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Free State",
-      "province_code": "fs"
+      "province_code": "FS"
     },
     {
       "satellite_no": 22,
@@ -302,7 +302,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Free State",
-      "province_code": "fs"
+      "province_code": "FS"
     },
     {
       "satellite_no": 23,
@@ -314,7 +314,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Free State",
-      "province_code": "fs"
+      "province_code": "FS"
     },
     {
       "satellite_no": 24,
@@ -326,7 +326,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Free State",
-      "province_code": "fs"
+      "province_code": "FS"
     },
     {
       "satellite_no": 25,
@@ -338,7 +338,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Free State",
-      "province_code": "fs"
+      "province_code": "FS"
     },
     {
       "satellite_no": 26,
@@ -350,7 +350,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Free State",
-      "province_code": "fs"
+      "province_code": "FS"
     },
     {
       "satellite_no": 27,
@@ -362,7 +362,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Free State",
-      "province_code": "fs"
+      "province_code": "FS"
     },
     {
       "satellite_no": 28,
@@ -374,7 +374,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Free State",
-      "province_code": "fs"
+      "province_code": "FS"
     },
     {
       "satellite_no": 29,
@@ -386,7 +386,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Free State",
-      "province_code": "fs"
+      "province_code": "FS"
     },
     {
       "satellite_no": 30,
@@ -398,7 +398,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Free State",
-      "province_code": "fs"
+      "province_code": "FS"
     },
     {
       "satellite_no": 31,
@@ -410,7 +410,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Free State",
-      "province_code": "fs"
+      "province_code": "FS"
     },
     {
       "satellite_no": 32,
@@ -422,7 +422,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Free State",
-      "province_code": "fs"
+      "province_code": "FS"
     },
     {
       "satellite_no": 33,
@@ -434,7 +434,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Free State",
-      "province_code": "fs"
+      "province_code": "FS"
     },
     {
       "satellite_no": 34,
@@ -446,7 +446,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Free State",
-      "province_code": "fs"
+      "province_code": "FS"
     },
     {
       "satellite_no": 35,
@@ -458,7 +458,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Free State",
-      "province_code": "fs"
+      "province_code": "FS"
     },
     {
       "satellite_no": 36,
@@ -470,7 +470,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Free State",
-      "province_code": "fs"
+      "province_code": "FS"
     },
     {
       "satellite_no": 37,
@@ -482,7 +482,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Free State",
-      "province_code": "fs"
+      "province_code": "FS"
     },
     {
       "satellite_no": 38,
@@ -494,7 +494,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Gauteng",
-      "province_code": "gp"
+      "province_code": "GP"
     },
     {
       "satellite_no": 39,
@@ -506,7 +506,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Gauteng",
-      "province_code": "gp"
+      "province_code": "GP"
     },
     {
       "satellite_no": 40,
@@ -518,7 +518,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Gauteng",
-      "province_code": "gp"
+      "province_code": "GP"
     },
     {
       "satellite_no": 41,
@@ -530,7 +530,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Gauteng",
-      "province_code": "gp"
+      "province_code": "GP"
     },
     {
       "satellite_no": 42,
@@ -542,7 +542,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Gauteng",
-      "province_code": "gp"
+      "province_code": "GP"
     },
     {
       "satellite_no": 43,
@@ -554,7 +554,7 @@
       "main_match_status": "mapped",
       "satellite_name_is_also_a_station": false,
       "province": "Gauteng",
-      "province_code": "gp"
+      "province_code": "GP"
     },
     {
       "satellite_no": 44,
@@ -566,7 +566,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Gauteng",
-      "province_code": "gp"
+      "province_code": "GP"
     },
     {
       "satellite_no": 45,
@@ -578,7 +578,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Gauteng",
-      "province_code": "gp"
+      "province_code": "GP"
     },
     {
       "satellite_no": 46,
@@ -590,7 +590,7 @@
       "main_match_status": "main_station_not_in_station_lists",
       "satellite_name_is_also_a_station": false,
       "province": "Gauteng",
-      "province_code": "gp"
+      "province_code": "GP"
     },
     {
       "satellite_no": 47,
@@ -602,7 +602,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Gauteng",
-      "province_code": "gp"
+      "province_code": "GP"
     },
     {
       "satellite_no": 48,
@@ -614,7 +614,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Gauteng",
-      "province_code": "gp"
+      "province_code": "GP"
     },
     {
       "satellite_no": 49,
@@ -626,7 +626,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Gauteng",
-      "province_code": "gp"
+      "province_code": "GP"
     },
     {
       "satellite_no": 50,
@@ -638,7 +638,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 51,
@@ -650,7 +650,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 52,
@@ -662,7 +662,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 53,
@@ -674,7 +674,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 54,
@@ -686,7 +686,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 55,
@@ -698,7 +698,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 56,
@@ -710,7 +710,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 57,
@@ -722,7 +722,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 58,
@@ -734,7 +734,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 59,
@@ -746,7 +746,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 60,
@@ -758,7 +758,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 61,
@@ -770,7 +770,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 62,
@@ -782,7 +782,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 63,
@@ -794,7 +794,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 64,
@@ -806,7 +806,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 65,
@@ -818,7 +818,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 66,
@@ -830,7 +830,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 67,
@@ -842,7 +842,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 68,
@@ -854,7 +854,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 69,
@@ -866,7 +866,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 70,
@@ -878,7 +878,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 71,
@@ -890,7 +890,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 72,
@@ -902,7 +902,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 73,
@@ -914,7 +914,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 74,
@@ -926,7 +926,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 75,
@@ -938,7 +938,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 76,
@@ -950,7 +950,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 77,
@@ -962,7 +962,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 78,
@@ -974,7 +974,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 79,
@@ -986,7 +986,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 80,
@@ -998,7 +998,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 81,
@@ -1010,7 +1010,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 82,
@@ -1022,7 +1022,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 83,
@@ -1034,7 +1034,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 84,
@@ -1046,7 +1046,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 85,
@@ -1058,7 +1058,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 86,
@@ -1070,7 +1070,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 87,
@@ -1082,7 +1082,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 88,
@@ -1094,7 +1094,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 89,
@@ -1106,7 +1106,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": true,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 90,
@@ -1118,7 +1118,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 91,
@@ -1130,7 +1130,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 92,
@@ -1142,7 +1142,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 93,
@@ -1154,7 +1154,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "KwaZulu-Natal",
-      "province_code": "kzn"
+      "province_code": "KZN"
     },
     {
       "satellite_no": 94,
@@ -1166,7 +1166,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 95,
@@ -1178,7 +1178,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 96,
@@ -1190,7 +1190,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 97,
@@ -1202,7 +1202,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 98,
@@ -1214,7 +1214,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 99,
@@ -1226,7 +1226,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 100,
@@ -1238,7 +1238,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 101,
@@ -1250,7 +1250,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 102,
@@ -1262,7 +1262,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 103,
@@ -1274,7 +1274,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 104,
@@ -1286,7 +1286,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 105,
@@ -1298,7 +1298,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 106,
@@ -1310,7 +1310,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 107,
@@ -1322,7 +1322,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 108,
@@ -1334,7 +1334,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 109,
@@ -1346,7 +1346,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 110,
@@ -1358,7 +1358,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 111,
@@ -1370,7 +1370,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 112,
@@ -1382,7 +1382,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 113,
@@ -1394,7 +1394,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 114,
@@ -1406,7 +1406,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 115,
@@ -1418,7 +1418,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 116,
@@ -1430,7 +1430,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 117,
@@ -1442,7 +1442,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 118,
@@ -1454,7 +1454,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 119,
@@ -1466,7 +1466,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 120,
@@ -1478,7 +1478,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 121,
@@ -1490,7 +1490,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 122,
@@ -1502,7 +1502,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 123,
@@ -1514,7 +1514,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 124,
@@ -1526,7 +1526,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 125,
@@ -1538,7 +1538,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Limpopo",
-      "province_code": "lp"
+      "province_code": "LP"
     },
     {
       "satellite_no": 126,
@@ -1550,7 +1550,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Mpumalanga",
-      "province_code": "mp"
+      "province_code": "MP"
     },
     {
       "satellite_no": 127,
@@ -1562,7 +1562,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Mpumalanga",
-      "province_code": "mp"
+      "province_code": "MP"
     },
     {
       "satellite_no": 128,
@@ -1574,7 +1574,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Mpumalanga",
-      "province_code": "mp"
+      "province_code": "MP"
     },
     {
       "satellite_no": 129,
@@ -1586,7 +1586,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Mpumalanga",
-      "province_code": "mp"
+      "province_code": "MP"
     },
     {
       "satellite_no": 130,
@@ -1598,7 +1598,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Mpumalanga",
-      "province_code": "mp"
+      "province_code": "MP"
     },
     {
       "satellite_no": 131,
@@ -1610,7 +1610,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Mpumalanga",
-      "province_code": "mp"
+      "province_code": "MP"
     },
     {
       "satellite_no": 132,
@@ -1622,7 +1622,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Mpumalanga",
-      "province_code": "mp"
+      "province_code": "MP"
     },
     {
       "satellite_no": 133,
@@ -1634,7 +1634,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Mpumalanga",
-      "province_code": "mp"
+      "province_code": "MP"
     },
     {
       "satellite_no": 134,
@@ -1646,7 +1646,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Mpumalanga",
-      "province_code": "mp"
+      "province_code": "MP"
     },
     {
       "satellite_no": 135,
@@ -1658,7 +1658,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Mpumalanga",
-      "province_code": "mp"
+      "province_code": "MP"
     },
     {
       "satellite_no": 136,
@@ -1670,7 +1670,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Mpumalanga",
-      "province_code": "mp"
+      "province_code": "MP"
     },
     {
       "satellite_no": 137,
@@ -1682,7 +1682,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Mpumalanga",
-      "province_code": "mp"
+      "province_code": "MP"
     },
     {
       "satellite_no": 138,
@@ -1694,7 +1694,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Mpumalanga",
-      "province_code": "mp"
+      "province_code": "MP"
     },
     {
       "satellite_no": 139,
@@ -1706,7 +1706,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Mpumalanga",
-      "province_code": "mp"
+      "province_code": "MP"
     },
     {
       "satellite_no": 140,
@@ -1718,7 +1718,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Mpumalanga",
-      "province_code": "mp"
+      "province_code": "MP"
     },
     {
       "satellite_no": 141,
@@ -1730,7 +1730,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Mpumalanga",
-      "province_code": "mp"
+      "province_code": "MP"
     },
     {
       "satellite_no": 142,
@@ -1742,7 +1742,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Mpumalanga",
-      "province_code": "mp"
+      "province_code": "MP"
     },
     {
       "satellite_no": 143,
@@ -1754,7 +1754,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Mpumalanga",
-      "province_code": "mp"
+      "province_code": "MP"
     },
     {
       "satellite_no": 144,
@@ -1766,7 +1766,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Mpumalanga",
-      "province_code": "mp"
+      "province_code": "MP"
     },
     {
       "satellite_no": 145,
@@ -1778,7 +1778,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "North West",
-      "province_code": "nw"
+      "province_code": "NW"
     },
     {
       "satellite_no": 146,
@@ -1790,7 +1790,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "North West",
-      "province_code": "nw"
+      "province_code": "NW"
     },
     {
       "satellite_no": 147,
@@ -1802,7 +1802,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "North West",
-      "province_code": "nw"
+      "province_code": "NW"
     },
     {
       "satellite_no": 148,
@@ -1814,7 +1814,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "North West",
-      "province_code": "nw"
+      "province_code": "NW"
     },
     {
       "satellite_no": 149,
@@ -1826,7 +1826,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "North West",
-      "province_code": "nw"
+      "province_code": "NW"
     },
     {
       "satellite_no": 150,
@@ -1838,7 +1838,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "North West",
-      "province_code": "nw"
+      "province_code": "NW"
     },
     {
       "satellite_no": 151,
@@ -1850,7 +1850,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "North West",
-      "province_code": "nw"
+      "province_code": "NW"
     },
     {
       "satellite_no": 152,
@@ -1862,7 +1862,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "North West",
-      "province_code": "nw"
+      "province_code": "NW"
     },
     {
       "satellite_no": 153,
@@ -1874,7 +1874,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "North West",
-      "province_code": "nw"
+      "province_code": "NW"
     },
     {
       "satellite_no": 154,
@@ -1886,7 +1886,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "North West",
-      "province_code": "nw"
+      "province_code": "NW"
     },
     {
       "satellite_no": 155,
@@ -1898,7 +1898,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "North West",
-      "province_code": "nw"
+      "province_code": "NW"
     },
     {
       "satellite_no": 156,
@@ -1910,7 +1910,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "North West",
-      "province_code": "nw"
+      "province_code": "NW"
     },
     {
       "satellite_no": 157,
@@ -1922,7 +1922,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "North West",
-      "province_code": "nw"
+      "province_code": "NW"
     },
     {
       "satellite_no": 158,
@@ -1934,7 +1934,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "North West",
-      "province_code": "nw"
+      "province_code": "NW"
     },
     {
       "satellite_no": 159,
@@ -1946,7 +1946,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Northern Cape",
-      "province_code": "nc"
+      "province_code": "NC"
     },
     {
       "satellite_no": 160,
@@ -1958,7 +1958,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Northern Cape",
-      "province_code": "nc"
+      "province_code": "NC"
     },
     {
       "satellite_no": 161,
@@ -1970,7 +1970,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Northern Cape",
-      "province_code": "nc"
+      "province_code": "NC"
     },
     {
       "satellite_no": 162,
@@ -1982,7 +1982,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Northern Cape",
-      "province_code": "nc"
+      "province_code": "NC"
     },
     {
       "satellite_no": 163,
@@ -1994,7 +1994,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Northern Cape",
-      "province_code": "nc"
+      "province_code": "NC"
     },
     {
       "satellite_no": 164,
@@ -2006,7 +2006,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Northern Cape",
-      "province_code": "nc"
+      "province_code": "NC"
     },
     {
       "satellite_no": 165,
@@ -2018,7 +2018,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Northern Cape",
-      "province_code": "nc"
+      "province_code": "NC"
     },
     {
       "satellite_no": 166,
@@ -2030,7 +2030,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Northern Cape",
-      "province_code": "nc"
+      "province_code": "NC"
     },
     {
       "satellite_no": 167,
@@ -2042,7 +2042,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Northern Cape",
-      "province_code": "nc"
+      "province_code": "NC"
     },
     {
       "satellite_no": 168,
@@ -2054,7 +2054,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 169,
@@ -2066,7 +2066,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 170,
@@ -2078,7 +2078,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 171,
@@ -2090,7 +2090,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 172,
@@ -2102,7 +2102,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 173,
@@ -2114,7 +2114,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 174,
@@ -2126,7 +2126,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 175,
@@ -2138,7 +2138,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 176,
@@ -2150,7 +2150,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 177,
@@ -2162,7 +2162,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 178,
@@ -2174,7 +2174,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 179,
@@ -2186,7 +2186,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 180,
@@ -2198,7 +2198,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 181,
@@ -2210,7 +2210,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 182,
@@ -2222,7 +2222,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 183,
@@ -2234,7 +2234,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 184,
@@ -2246,7 +2246,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 185,
@@ -2258,7 +2258,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 186,
@@ -2270,7 +2270,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 187,
@@ -2282,7 +2282,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 188,
@@ -2294,7 +2294,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 189,
@@ -2306,7 +2306,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 190,
@@ -2318,7 +2318,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 191,
@@ -2330,7 +2330,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 192,
@@ -2342,7 +2342,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 193,
@@ -2354,7 +2354,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 194,
@@ -2366,7 +2366,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     },
     {
       "satellite_no": 195,
@@ -2378,7 +2378,7 @@
       "main_match_status": "exact",
       "satellite_name_is_also_a_station": false,
       "province": "Western Cape",
-      "province_code": "wc"
+      "province_code": "WC"
     }
   ]
 }

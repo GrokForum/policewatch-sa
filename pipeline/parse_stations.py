@@ -23,6 +23,7 @@ from pathlib import Path
 from pdf_bbox import group_lines, is_int, pdf_pages, text_of
 from pw_common import DATA_DIR
 from station_keys import (
+    canonical_province_code,
     PROVINCE_CODES,
     normalise_name,
     profile_path,
@@ -135,7 +136,7 @@ def build_stations(annex_a: list, cw: list) -> dict:
         k = (prov, normalise_name(a["station"]))
         rec = {
             "province": prov,
-            "province_code": province_code(prov),
+            "province_code": canonical_province_code(prov),
             "rnw4070_no": a["no"],
             "rnw4070_name": a["station"],
             "ideal_posts": a["ideal_posts"],
@@ -196,7 +197,7 @@ def build_stations(annex_a: list, cw: list) -> dict:
             "rnw4070_no": None,
             "district": r["district"],
             "province": r["province"],
-            "province_code": province_code(r["province"]),
+            "province_code": canonical_province_code(r["province"]),
             "crimewatch_profile_path": profile_path(key),
             "ideal_posts": None,
             "in_rnw4070": False,
@@ -283,7 +284,7 @@ def build_satellites(annex_b: list, stations_doc: dict) -> dict:
             "main_match_status": status,
             "satellite_name_is_also_a_station": sat_is_station,
             "province": prov,
-            "province_code": province_code(prov),
+            "province_code": canonical_province_code(prov),
         })
     keys = [s["satellite_key"] for s in out]
     recon = {

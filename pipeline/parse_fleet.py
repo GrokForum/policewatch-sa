@@ -145,7 +145,7 @@ def build_fleet(reply: dict, annex: dict) -> dict:
             problems.append(f"{name}: Annexure A count {counted.get(name)} / printed {printed.get(name)} != reply booked-in {g[3]}")
         rows.append({
             "province": name,
-            "province_code": PROVINCE_CODES.get(name),
+            "province_code": PROVINCE_CODES[name].upper() if name in PROVINCE_CODES else None,
             "is_province": name in PROVINCE_CODES,
             "fleet_total": fleet,
             "year_of_manufacture": dict(zip(YEAR_BANDS, y[:5])),

@@ -27,6 +27,7 @@ from pathlib import Path
 import data_schemas as ds
 import oversight_schemas as ovs
 import privacy_names
+import groundwork
 import sources_schema as ss
 from pw_common import (
     DATA_DIR,
@@ -118,6 +119,8 @@ def check_json(path: Path, banned: set, stations_doc=None) -> tuple:
     else:
         failures = [f"{name}: JSON file has no reviewed rule (fails closed)"]
     failures = list(failures) + scan_strings(_walk_strings(doc, name), banned)
+    if doc is not None:
+        failures += groundwork.province_code_findings(doc, name)
     if name in privacy_names.CHECKED_FILES:
         failures += [f"{name}: {x}" for x in privacy_names.findings_in_json(doc)]
     return failures, doc
@@ -176,6 +179,23 @@ def check_tree(data_dir: Path = DATA_DIR) -> list:
             failures.extend(f)
         else:
             failures.extend(check_csv(path, banned))
+    # RFC-004: geography-key pin lives beside the data directory.
+    lock_path = data_dir.parent / "geo-ref.lock.json"
+    if not lock_path.is_file():
+        failures.append("geo-ref.lock.json missing (fails closed)")
+    else:
+        try:
+            lock_doc = json.loads(lock_path.read_text(encoding="utf-8") or "null")
+        except ValueError:
+            failures.append("geo-ref.lock.json: not valid JSON (fails closed)")
+        else:
+            failures.extend(groundwork.validate_lock(lock_doc))
+            if lock_doc is not None:
+                # A 64-hex SHA-256 digest can contain letter-digit runs that look
+                # like a vehicle registration; digests are checked by format instead.
+                pairs = [(w, s) for w, s in _walk_strings(lock_doc, "geo-ref.lock.json")
+                         if not (w.endswith(".sha256") and (s == "sha256" or groundwork.SHA256_RE.match(s)))]
+                failures.extend(scan_strings(pairs, banned))
     return failures
 
 

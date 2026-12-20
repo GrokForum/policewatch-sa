@@ -21,4 +21,5 @@ def site(tmp_path):
 def data_copy(tmp_path):
     d = tmp_path / "data"
     shutil.copytree(ROOT / "data", d)
+    shutil.copy2(ROOT / "geo-ref.lock.json", tmp_path / "geo-ref.lock.json")
     return d

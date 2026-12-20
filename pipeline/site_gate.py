@@ -34,6 +34,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 import privacy_names
+import groundwork
 from pw_common import (
     SIBLINGS,
     CHANGES_DIR,
@@ -55,6 +56,7 @@ REQUIRED_PAGES = ("index.html", "privacy/index.html", "method/index.html", "stat
 LINK_TEXT_PAGES = ("oversight/index.html", "leadership/index.html")
 LINK_TEXT_RE = re.compile(r"^[^,]+, (\d{4}-\d{2}-\d{2}|undated)$")
 TEXT_SUFFIXES = {".html", ".css", ".txt", ".json", ".js", ".xml", ".yml", ".svg"}
+SCRIPT_TAG_RE = re.compile(r"<\s*/?\s*script\b", re.I)
 HIDDEN_TAGS = {"template", "noscript", "script", "style", "textarea", "iframe", "noembed", "noframes"}
 VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 EXPECTED_ROBOTS = "noindex, nofollow"
@@ -195,6 +197,9 @@ def check_html(rel: str, text: str) -> tuple:
         failures.append(f"{rel}: visible DRAFT banner missing")
     if re.search(r"http-equiv\s*=\s*[\"']?refresh", text, re.I):
         failures.append(f"{rel}: meta refresh present")
+    # The site is static and script-free: any <script> tag fails closed.
+    if SCRIPT_TAG_RE.search(text):
+        failures.append(f"{rel}: <script> tag present (site must stay script-free)")
     return failures, p
 
 
@@ -250,6 +255,13 @@ def check_site(site: Path = DEFAULT_SITE, changes_dir: Path = CHANGES_DIR) -> li
     except (OSError, ValueError) as exc:
         return failures + [f"banned-terms list unusable: {exc} (fails closed)"]
     failures.extend(check_robots_txt(site))
+    for fname, checker in (("sitemap.xml", groundwork.check_sitemap), ("llms.txt", groundwork.check_llms),
+                           ("manifest.json", groundwork.check_manifest)):
+        fp = site / fname
+        if not fp.is_file():
+            failures.append(f"{fname}: required groundwork file missing")
+        else:
+            failures.extend(checker(fp.read_text(encoding="utf-8", errors="replace")))
     for path in files:
         rel = path.relative_to(site).as_posix()
         if path.suffix.lower() not in TEXT_SUFFIXES:

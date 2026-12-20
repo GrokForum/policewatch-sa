@@ -85,7 +85,7 @@ def test_station_keys_unique_and_well_formed(st):
     assert st["reconciliation"]["station_key_collisions"] == 0
     for s in st["stations"]:
         assert KEY_RE.match(s["station_key"]), s["station_key"]
-        assert s["station_key"].startswith(s["province_code"] + "-")
+        assert s["station_key"].startswith(s["province_code"].lower() + "-")
         if s["in_crimewatch"]:
             assert s["crimewatch_profile_path"] == "/stations/?station=" + s["station_key"]
         else:

@@ -180,7 +180,7 @@ def build_firearms(parsed: dict, stations_doc: dict) -> dict:
             "row_no": i,
             "financial_year": r["year"],
             "province": prov,
-            "province_code": PROVINCE_CODES[prov],
+            "province_code": PROVINCE_CODES[prov].upper(),
             "block_label": b["label"],
             "block_kind": b["kind"],
             "entity_type": entity,

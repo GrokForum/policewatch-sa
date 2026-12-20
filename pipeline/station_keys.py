@@ -20,6 +20,9 @@ PROVINCE_CODES = {
     "Western Cape": "wc",
 }
 CODE_PROVINCES = {v: k for k, v in PROVINCE_CODES.items()}
+# Canonical province codes of the shared geography key (watch-directory geo-v1.0.0):
+# uppercase. station_key keeps the lowercase prefix.
+CANONICAL_PROVINCE_CODES = tuple(c.upper() for c in PROVINCE_CODES.values())
 KEY_RE = re.compile(r"^(ec|fs|gp|kzn|lp|mp|nc|nw|wc)-[a-z0-9]+(?:-[a-z0-9]+)*$")
 SATELLITE_KEY_RE = re.compile(r"^(ec|fs|gp|kzn|lp|mp|nc|nw|wc)-sat-[a-z0-9]+(?:-[a-z0-9]+)*$")
 PROFILE_PATH = "/stations/?station={key}"
@@ -54,6 +57,12 @@ def satellite_key(province: str, satellite: str) -> str:
 
 def profile_path(key: str) -> str:
     return PROFILE_PATH.format(key=key)
+
+
+def canonical_province_code(province: str):
+    """Uppercase canonical province code, or None for a non-provincial name."""
+    code = PROVINCE_CODES.get(province)
+    return code.upper() if code else None
 
 
 def normalise_name(name: str) -> str:

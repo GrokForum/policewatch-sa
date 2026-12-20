@@ -1,6 +1,6 @@
 # RFC-004: Wave 2 shared groundwork (geography-key pin, sitemap, llms.txt, manifest)
 
-**Status:** DRAFT, DEV. Not pushed, merged, deployed or sent: nothing pushed, merged, deployed or sent. Draft PRs and any merge or deploy need the owner's explicit named GO.
+**Status:** DRAFT, DEV. Nothing pushed, merged, deployed or sent. Draft PRs and any merge or deploy need the owner's explicit named GO.
 **Environment:** DEV (local repository, branch `rfc/004-shared-groundwork`).
 **Rollback base:** `9581d47` (RFC-003).
 **Date:** 20 Dec 2026 (Africa/Johannesburg).

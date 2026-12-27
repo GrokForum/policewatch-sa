@@ -1,0 +1,270 @@
+{
+  "dataset": "ipid_oversight",
+  "title": "IPID 2025/26 oversight statistics (Annual Report, Vote 24)",
+  "label": "Proven",
+  "reporting_period": "2025/26 (1 April 2025 to 31 March 2026)",
+  "signed_date": "2026-08-21",
+  "sources": [
+    {
+      "name": "IPID Annual Report for 2025/26 Financial Year (Vote 24, PMG copy)",
+      "url": "https://pmg.org.za/files/IPID_Annual_Report_2025-26_FY.pdf",
+      "published": "2026-08-21"
+    }
+  ],
+  "intake_by_classification": [
+    {
+      "code": "s28-1-a",
+      "statutory_section": "Section 28(1)(a)",
+      "classification": "Deaths in police custody",
+      "incidents_2024_25": 207,
+      "incidents_2025_26": 186,
+      "change_percent": -10,
+      "saps_2025_26": 48,
+      "mps_2025_26": 0,
+      "inmates_or_civilians_2025_26": 4,
+      "self_inflicted_2025_26": 69,
+      "natural_causes_2025_26": 65
+    },
+    {
+      "code": "s28-1-b",
+      "statutory_section": "Section 28(1)(b)",
+      "classification": "Deaths as a result of police action",
+      "incidents_2024_25": 515,
+      "incidents_2025_26": 464,
+      "change_percent": -10,
+      "saps_2025_26": 435,
+      "mps_2025_26": 10,
+      "inmates_or_civilians_2025_26": 0,
+      "self_inflicted_2025_26": 18,
+      "natural_causes_2025_26": 1
+    },
+    {
+      "code": "s28-1-c",
+      "statutory_section": "Section 28(1)(c)",
+      "classification": "Complaints of discharge of an official firearm(s)",
+      "incidents_2024_25": 745,
+      "incidents_2025_26": 669,
+      "change_percent": -10,
+      "saps_2025_26": 658,
+      "mps_2025_26": 11,
+      "inmates_or_civilians_2025_26": 0,
+      "self_inflicted_2025_26": 0,
+      "natural_causes_2025_26": 0
+    },
+    {
+      "code": "s28-1-d",
+      "statutory_section": "Section 28(1)(d)",
+      "classification": "Rape by police officer",
+      "incidents_2024_25": 95,
+      "incidents_2025_26": 116,
+      "change_percent": 22,
+      "saps_2025_26": 111,
+      "mps_2025_26": 5,
+      "inmates_or_civilians_2025_26": 0,
+      "self_inflicted_2025_26": 0,
+      "natural_causes_2025_26": 0
+    },
+    {
+      "code": "s28-1-e",
+      "statutory_section": "Section 28(1)(e)",
+      "classification": "Rape in police custody",
+      "incidents_2024_25": 2,
+      "incidents_2025_26": 6,
+      "change_percent": 200,
+      "saps_2025_26": 0,
+      "mps_2025_26": 0,
+      "inmates_or_civilians_2025_26": 6,
+      "self_inflicted_2025_26": 0,
+      "natural_causes_2025_26": 0
+    },
+    {
+      "code": "s28-1-f-torture",
+      "statutory_section": "Section 28(1)(f)",
+      "classification": "Torture",
+      "incidents_2024_25": 290,
+      "incidents_2025_26": 321,
+      "change_percent": 11,
+      "saps_2025_26": 319,
+      "mps_2025_26": 2,
+      "inmates_or_civilians_2025_26": 0,
+      "self_inflicted_2025_26": 0,
+      "natural_causes_2025_26": 0
+    },
+    {
+      "code": "s28-1-f-assault",
+      "statutory_section": "Section 28(1)(f)",
+      "classification": "Assault",
+      "incidents_2024_25": 3320,
+      "incidents_2025_26": 3147,
+      "change_percent": -5,
+      "saps_2025_26": 3085,
+      "mps_2025_26": 62,
+      "inmates_or_civilians_2025_26": 0,
+      "self_inflicted_2025_26": 0,
+      "natural_causes_2025_26": 0
+    },
+    {
+      "code": "s28-1-g",
+      "statutory_section": "Section 28(1)(g)",
+      "classification": "Corruption",
+      "incidents_2024_25": 80,
+      "incidents_2025_26": 78,
+      "change_percent": -3,
+      "saps_2025_26": 71,
+      "mps_2025_26": 7,
+      "inmates_or_civilians_2025_26": 0,
+      "self_inflicted_2025_26": 0,
+      "natural_causes_2025_26": 0
+    },
+    {
+      "code": "s28-1-h",
+      "statutory_section": "Section 28(1)(h)",
+      "classification": "Other criminal matter and misconduct",
+      "incidents_2024_25": 217,
+      "incidents_2025_26": 240,
+      "change_percent": 11,
+      "saps_2025_26": 234,
+      "mps_2025_26": 6,
+      "inmates_or_civilians_2025_26": 0,
+      "self_inflicted_2025_26": 0,
+      "natural_causes_2025_26": 0
+    },
+    {
+      "code": "s28-2",
+      "statutory_section": "Section 28(2)",
+      "classification": "Systemic corruption",
+      "incidents_2024_25": 0,
+      "incidents_2025_26": 0,
+      "change_percent": null,
+      "saps_2025_26": 0,
+      "mps_2025_26": 0,
+      "inmates_or_civilians_2025_26": 0,
+      "self_inflicted_2025_26": 0,
+      "natural_causes_2025_26": 0
+    },
+    {
+      "code": "s29-non-compliance",
+      "statutory_section": "Section 33(3) / Section 29",
+      "classification": "Non-compliance with Section 29 of IPID Act",
+      "incidents_2024_25": 26,
+      "incidents_2025_26": 32,
+      "change_percent": 23,
+      "saps_2025_26": 31,
+      "mps_2025_26": 1,
+      "inmates_or_civilians_2025_26": 0,
+      "self_inflicted_2025_26": 0,
+      "natural_causes_2025_26": 0
+    }
+  ],
+  "intake_by_province": [
+    {
+      "province": "Eastern Cape",
+      "province_code": "EC",
+      "incidents_2024_25": 647,
+      "incidents_2025_26": 717,
+      "change_percent": 11
+    },
+    {
+      "province": "Free State",
+      "province_code": "FS",
+      "incidents_2024_25": 689,
+      "incidents_2025_26": 529,
+      "change_percent": -23
+    },
+    {
+      "province": "Gauteng",
+      "province_code": "GP",
+      "incidents_2024_25": 930,
+      "incidents_2025_26": 898,
+      "change_percent": -3
+    },
+    {
+      "province": "KwaZulu-Natal",
+      "province_code": "KZN",
+      "incidents_2024_25": 687,
+      "incidents_2025_26": 722,
+      "change_percent": 5
+    },
+    {
+      "province": "Limpopo",
+      "province_code": "LP",
+      "incidents_2024_25": 330,
+      "incidents_2025_26": 303,
+      "change_percent": -8
+    },
+    {
+      "province": "Mpumalanga",
+      "province_code": "MP",
+      "incidents_2024_25": 589,
+      "incidents_2025_26": 512,
+      "change_percent": -13
+    },
+    {
+      "province": "North West",
+      "province_code": "NW",
+      "incidents_2024_25": 400,
+      "incidents_2025_26": 339,
+      "change_percent": -15
+    },
+    {
+      "province": "Northern Cape",
+      "province_code": "NC",
+      "incidents_2024_25": 322,
+      "incidents_2025_26": 334,
+      "change_percent": 4
+    },
+    {
+      "province": "Western Cape",
+      "province_code": "WC",
+      "incidents_2024_25": 903,
+      "incidents_2025_26": 905,
+      "change_percent": 0
+    }
+  ],
+  "disciplinary_outcomes": {
+    "saps_recommendations_total": 2336,
+    "saps_recommendations_positive": 1509,
+    "saps_recommendations_negative": 827,
+    "saps_negative_feedback": {
+      "disciplinary_initiated": 370,
+      "awaiting_feedback": 138,
+      "guilty": 170,
+      "not_guilty": 35,
+      "no_steps": 88,
+      "withdrawn": 26,
+      "resigned_from_service": 0
+    },
+    "disciplinary_convictions_total": 277,
+    "disciplinary_acquittals_total": 85,
+    "note": "Disciplinary convictions (277, Table 23) and acquittals (85, Table 25) cover both SAPS and MPS and include outcomes arising from recommendations made in prior financial years."
+  },
+  "criminal_outcomes": {
+    "npa_referrals_total": 2081,
+    "npa_outcomes": {
+      "awaiting_response": 1196,
+      "declined_to_prosecute": 799,
+      "mediation": 1,
+      "prosecute": 74,
+      "withdrawn": 11
+    },
+    "criminal_convictions_total": 84,
+    "criminal_acquittals_total": 72,
+    "note": "Criminal convictions (84, Table 28) and acquittals (72, Table 30) include outcomes from criminal referrals submitted in prior financial years."
+  },
+  "reconciliation": {
+    "intake_2024_25_total": 5497,
+    "intake_2025_26_total": 5259,
+    "intake_change_percent": -4,
+    "intake_2025_26_saps": 4992,
+    "intake_2025_26_mps": 104,
+    "intake_2025_26_inmates_or_civilians": 10,
+    "intake_2025_26_self_inflicted": 87,
+    "intake_2025_26_natural_causes": 66
+  },
+  "notes": [
+    "All figures are extracted directly from the IPID Annual Report for 2025/26 Financial Year (Vote 24), signed by the Acting Accounting Officer on 21 August 2026: Tables 1(a)-(c) (pp. 45-46), Table 15(b) (p. 66), Tables 22(a) and 22(e) (pp. 85, 89), Tables 23 and 25 (pp. 91, 108), and Tables 27(a)-(b), 28 and 30 (pp. 115-126).",
+    "Total intake (5 259 cases) covers both SAPS (4 992) and Municipal Police Services (104), plus 163 custody/police-action deaths and custody rapes attributed to inmates/civilians (10), self-inflicted causes (87) or natural causes (66) in Table 1(c).",
+    "Provincial intake uses Table 15(b) (p. 66), whose rows reconcile exactly to the printed totals of 5 497 (2024/25) and 5 259 (2025/26). Table 2(a) (p. 48) in the source PDF mislabels North West as a second Mpumalanga row and contains two cell print discrepancies, and Table 15(a) (p. 66) prints Gauteng as 901 (summing to 5 262 rather than 5 259).",
+    "Intake counts are reported incidents registered by IPID, not court findings of guilt."
+  ]
+}

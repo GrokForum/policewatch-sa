@@ -1,6 +1,7 @@
 """RFC-004: Wave 2 shared groundwork (geo pin, sitemap, llms.txt, manifest,
 uppercase province codes) and the review follow-ups (B-series plates, script tags)."""
 import json
+import os
 import shutil
 from pathlib import Path
 
@@ -13,7 +14,7 @@ import site_gate
 from pw_common import DATA_DIR, ROOT
 from station_keys import KEY_RE, station_key
 
-CW_KEYS = ROOT.parent / "crimewatch-sa-wt-trends-stations" / "data" / "station_keys.json"
+CW_KEYS = Path(os.environ.get("CRIMEWATCH_STATION_KEYS", str(ROOT.parent / "crimewatch-sa" / "data" / "station_keys.json")))
 PROV_FILES = ("stations.json", "satellites.json", "firearm_losses.json", "fleet_provinces.json", "performance.json")
 CANON = {"EC", "FS", "GP", "KZN", "LP", "MP", "NC", "NW", "WC"}
 
@@ -182,7 +183,7 @@ def test_sitemap(site):
     assert groundwork.check_sitemap(text) == []
     for p in groundwork.SITEMAP_PATHS:
         assert f"<loc>https://policewatch.grokforum.site{p}</loc>" in text
-    assert text.count("<loc>") == 9
+    assert text.count("<loc>") == len(groundwork.SITEMAP_PATHS)
     for bad in ("404", "changes", "data/"):
         assert bad not in text
 
@@ -203,7 +204,7 @@ def test_llms(site):
 def test_manifest(site):
     doc = json.loads((site / "manifest.json").read_text(encoding="utf-8"))
     assert doc["site_id"] == "policewatch-sa"
-    assert doc["data_as_of"] == "2026-12-19"
+    assert doc["data_as_of"] == groundwork.DATA_AS_OF
     assert isinstance(doc["cadence_days"], int) and doc["cadence_days"] > 0
     assert doc["indexable"] is False
     assert doc["methodology_url"] == "https://policewatch.grokforum.site/method/"
@@ -246,7 +247,7 @@ def test_groundwork_file_missing_fails(site, rel):
     lambda t: t.replace("</urlset>", "  <url><loc>https://policewatch.grokforum.site/404.html</loc><lastmod>2026-12-20</lastmod></url>\n</urlset>"),
     lambda t: t.replace("</urlset>", "  <url><loc>https://policewatch.grokforum.site/changes/</loc><lastmod>2026-12-20</lastmod></url>\n</urlset>"),
     lambda t: t.replace("</urlset>", "  <url><loc>https://policewatch.grokforum.site/data/stations.json</loc><lastmod>2026-12-20</lastmod></url>\n</urlset>"),
-    lambda t: t.replace("  <url>\n    <loc>https://policewatch.grokforum.site/fleet/</loc>\n    <lastmod>2026-12-20</lastmod>\n  </url>\n", ""),
+    lambda t: t.replace(f"  <url>\n    <loc>https://policewatch.grokforum.site/fleet/</loc>\n    <lastmod>{groundwork.LASTMOD}</lastmod>\n  </url>\n", ""),
 ])
 def test_sitemap_mutations_fail(site, fn):
     rewrite(site, "sitemap.xml", fn)

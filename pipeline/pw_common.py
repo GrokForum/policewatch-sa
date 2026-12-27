@@ -60,8 +60,10 @@ PLATE_RES = (
     re.compile(r"\b[A-Z]{1,3}\s?\d{3}[\s-]?\d{3}\b"),
     re.compile(r"\b[A-Z]{2}\s?\d{2}\s?[A-Z]{2}\s?" + _PROVINCE_SUFFIX + r"\b"),
     re.compile(r"\b[A-Z]{3}\s?\d{3}\s?L\b"),
-    # SAPS B-series plates: B followed by digits and a closing B (e.g. B 123456 B).
+    # SAPS B-series plates: B followed by digits and a closing B (e.g. B 123456 B),
+    # and lettered B-series plates (e.g. BBD 123 B, BB 1234 B).
     re.compile(r"\bB\s?\d{2,7}\s?B\b"),
+    re.compile(r"\bB[A-Z]{1,2}\s?\d{2,6}\s?B\b"),
 )
 # Local file-system paths and file URLs must never appear in data or on pages.
 INTERNAL_PATH_RE = re.compile(

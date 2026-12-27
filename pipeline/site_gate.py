@@ -51,7 +51,8 @@ from pw_common import (
 
 DEFAULT_SITE = ROOT / "build" / "site"
 REQUIRED_PAGES = ("index.html", "privacy/index.html", "method/index.html", "stations/index.html", "firearms/index.html", "fleet/index.html",
-                  "performance/index.html", "oversight/index.html", "leadership/index.html", "robots.txt", "assets/site.css")
+                  "performance/index.html", "scorecard/index.html", "ipid/index.html", "oversight/index.html", "leadership/index.html",
+                  "robots.txt", "assets/site.css")
 # Pages whose external source links must use '<outlet>, <YYYY-MM-DD>' (or 'undated') as link text.
 LINK_TEXT_PAGES = ("oversight/index.html", "leadership/index.html")
 LINK_TEXT_RE = re.compile(r"^[^,]+, (\d{4}-\d{2}-\d{2}|undated)$")
@@ -287,7 +288,7 @@ def check_site(site: Path = DEFAULT_SITE, changes_dir: Path = CHANGES_DIR) -> li
                 for h, x in external:
                     if not LINK_TEXT_RE.match(x):
                         failures.append(f"{rel}: source link text is not '<outlet>, <date>'")
-            if rel in LINK_TEXT_PAGES or rel in ("performance/index.html", "index.html"):
+            if rel in LINK_TEXT_PAGES or rel in ("performance/index.html", "ipid/index.html", "index.html"):
                 visible = "\n".join(p.text_parts)
                 if privacy_names.hits(visible):
                     failures.append(f"{rel}: names a private person who must be referred to by initials")

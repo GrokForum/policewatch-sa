@@ -18,7 +18,7 @@ PRIVATE_NAME_HASHES = frozenset({
     "a4dca694ce44dd09a2975d1d95087a6f0fb68624023615eb4d0cb53e69db5c5a",
 })
 
-CHECKED_FILES = ("oversight_timeline.json", "leadership.json")
+CHECKED_FILES = ("oversight_timeline.json", "leadership.json", "politician_links.json")
 URL_RE = re.compile(r"https?://[^\s\"'<>]+", re.I)
 WORD_RE = re.compile(r"[a-z]+(?:'[a-z]+)?")
 

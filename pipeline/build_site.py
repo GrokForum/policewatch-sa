@@ -37,6 +37,8 @@ PAGES = (
     ("/firearms/", "Firearms"),
     ("/fleet/", "Fleet"),
     ("/performance/", "Performance"),
+    ("/scorecard/", "Scorecard"),
+    ("/ipid/", "IPID oversight"),
     ("/oversight/", "Oversight"),
     ("/leadership/", "Leadership"),
     ("/method/", "Method and labels"),
@@ -44,7 +46,8 @@ PAGES = (
 )
 CRIMEWATCH_BASE = SIBLINGS[0][1].rstrip("/")
 DATA_FILES = ("stations.json", "satellites.json", "firearm_losses.json", "fleet_provinces.json",
-              "performance.json", "oversight_timeline.json", "leadership.json")
+              "performance.json", "oversight_timeline.json", "leadership.json",
+              "ipid_oversight.json", "station_scorecard.json", "politician_links.json")
 
 MATCH_TEXT = {
     "exact": "Matched exactly",
@@ -185,6 +188,8 @@ def home_page(register: dict) -> str:
 <li><a href="/firearms/">Firearms</a>: official SAPS firearms stolen or lost.</li>
 <li><a href="/fleet/">Fleet</a>: SAPS vehicle fleet by province.</li>
 <li><a href="/performance/">Performance</a>: murders, detection rate and targets.</li>
+<li><a href="/scorecard/">Station scorecard</a>: pilot joining top-30 murder stations with firearm losses and satellites.</li>
+<li><a href="/ipid/">IPID oversight</a>: IPID 2025/26 case intake, disciplinary and NPA outcomes.</li>
 <li><a href="/oversight/">Oversight</a>: Madlanga Commission and Parliament ad hoc committee timeline.</li>
 <li><a href="/leadership/">Leadership</a>: SAPS and police ministry leadership status.</li>
 <li><a href="/method/">Method and labels</a>: the five fact labels and source rules.</li>
@@ -673,7 +678,120 @@ def performance_page(pf: dict) -> str:
     return page("/performance/", "Performance", body)
 
 
-def oversight_page(ov: dict) -> str:
+
+def ipid_page(ip: dict) -> str:
+    rec = ip["reconciliation"]
+    disc = ip["disciplinary_outcomes"]
+    fb = disc["saps_negative_feedback"]
+    crim = ip["criminal_outcomes"]
+    npa = crim["npa_outcomes"]
+    cls_rows = []
+    for r in ip["intake_by_classification"]:
+        chg = "&mdash;" if r["change_percent"] is None else f"{_signed(r['change_percent'])}%"
+        cls_rows.append(
+            f"<tr><td>{e(r['statutory_section'])}</td><td>{e(r['classification'])}</td>"
+            f"<td>{n(r['incidents_2024_25'])}</td><td>{n(r['incidents_2025_26'])}</td><td>{chg}</td>"
+            f"<td>{n(r['saps_2025_26'])}</td><td>{n(r['mps_2025_26'])}</td></tr>"
+        )
+    prov_rows = []
+    for r in ip["intake_by_province"]:
+        prov_rows.append(
+            f"<tr><td>{e(r['province'])} (<code>{e(r['province_code'])}</code>)</td>"
+            f"<td>{n(r['incidents_2024_25'])}</td><td>{n(r['incidents_2025_26'])}</td><td>{_signed(r['change_percent'])}%</td></tr>"
+        )
+    body = f"""<h1>IPID oversight (2025/26)</h1>
+<p>Label: <strong>{e(ip['label'])}</strong>. Reporting period: {e(ip['reporting_period'])}. Signed by the Acting Accounting Officer on {e(ip['signed_date'])}. Intake figures are reported incidents registered by IPID, not court findings of guilt.</p>
+<h2>Sources</h2>
+{_sources(ip)}
+<h2>Annual intake by statutory classification (Tables 1(a)-(c))</h2>
+<p>IPID registered {n(rec['intake_2025_26_total'])} cases in 2025/26, down from {n(rec['intake_2024_25_total'])} in 2024/25 ({_signed(rec['intake_change_percent'])}%). Of the 2025/26 total, {n(rec['intake_2025_26_saps'])} involved SAPS members and {n(rec['intake_2025_26_mps'])} involved Municipal Police Services (MPS); the remaining {n(rec['intake_2025_26_inmates_or_civilians'] + rec['intake_2025_26_self_inflicted'] + rec['intake_2025_26_natural_causes'])} custody/police-action cases were classified under inmates/civilians ({n(rec['intake_2025_26_inmates_or_civilians'])}), self-inflicted causes ({n(rec['intake_2025_26_self_inflicted'])}) or natural causes ({n(rec['intake_2025_26_natural_causes'])}).</p>
+<table>
+<thead><tr><th>Section</th><th>Classification</th><th>2024/25</th><th>2025/26</th><th>Change</th><th>SAPS (2025/26)</th><th>MPS (2025/26)</th></tr></thead>
+<tbody>
+{chr(10).join(cls_rows)}
+<tr><th>Total</th><th>All classifications</th><td>{n(rec['intake_2024_25_total'])}</td><td>{n(rec['intake_2025_26_total'])}</td><td>{_signed(rec['intake_change_percent'])}%</td><td>{n(rec['intake_2025_26_saps'])}</td><td>{n(rec['intake_2025_26_mps'])}</td></tr>
+</tbody>
+</table>
+<h2>Annual intake by province (Table 15(b))</h2>
+<table>
+<thead><tr><th>Province</th><th>2024/25</th><th>2025/26</th><th>Change</th></tr></thead>
+<tbody>
+{chr(10).join(prov_rows)}
+<tr><th>South Africa</th><td>{n(rec['intake_2024_25_total'])}</td><td>{n(rec['intake_2025_26_total'])}</td><td>{_signed(rec['intake_change_percent'])}%</td></tr>
+</tbody>
+</table>
+<h2>Disciplinary recommendations and outcomes (Tables 22(a), 22(e), 23, 25)</h2>
+<p>{e(disc['note'])}</p>
+<table>
+<tbody>
+<tr><th>Recommendations referred to SAPS (2025/26)</th><td>{n(disc['saps_recommendations_total'])} ({n(disc['saps_recommendations_positive'])} positive, {n(disc['saps_recommendations_negative'])} negative advising disciplinary action)</td></tr>
+<tr><th>SAPS feedback on negative recommendations (Section 30)</th><td>{n(fb['disciplinary_initiated'])} initiated; {n(fb['awaiting_feedback'])} awaiting feedback; {n(fb['guilty'])} guilty; {n(fb['not_guilty'])} not guilty; {n(fb['no_steps'])} no steps; {n(fb['withdrawn'])} withdrawn; {n(fb['resigned_from_service'])} resigned</td></tr>
+<tr><th>Disciplinary convictions reported (SAPS + MPS, incl. prior years)</th><td>{n(disc['disciplinary_convictions_total'])}</td></tr>
+<tr><th>Disciplinary acquittals reported (SAPS + MPS, incl. prior years)</th><td>{n(disc['disciplinary_acquittals_total'])}</td></tr>
+</tbody>
+</table>
+<h2>Criminal referrals to the NPA and outcomes (Tables 27(a)-(b), 28, 30)</h2>
+<p>{e(crim['note'])}</p>
+<table>
+<tbody>
+<tr><th>Criminal referrals submitted to NPA (2025/26)</th><td>{n(crim['npa_referrals_total'])}</td></tr>
+<tr><th>NPA decision status on 2025/26 referrals</th><td>{n(npa['awaiting_response'])} awaiting response; {n(npa['declined_to_prosecute'])} declined to prosecute; {n(npa['prosecute'])} prosecute; {n(npa['withdrawn'])} withdrawn; {n(npa['mediation'])} mediation</td></tr>
+<tr><th>Criminal convictions reported (incl. prior years)</th><td>{n(crim['criminal_convictions_total'])}</td></tr>
+<tr><th>Criminal acquittals reported (incl. prior years)</th><td>{n(crim['criminal_acquittals_total'])}</td></tr>
+</tbody>
+</table>
+<h2>Notes</h2>
+{_notes(ip)}
+"""
+    return page("/ipid/", "IPID oversight", body)
+
+
+def scorecard_page(sc: dict) -> str:
+    rec = sc["reconciliation"]
+    rows = []
+    for r in sc["stations"]:
+        rows.append(
+            "<tr>"
+            f"<td>{n(r['rank'])}</td>"
+            f"<td>{_cw_link(r['crimewatch_profile_path'], r['station'])}</td>"
+            f"<td>{e(r['district'])}</td>"
+            f"<td>{e(r['province'])} (<code>{e(r['province_code'])}</code>)</td>"
+            f"<td><code>{e(r['station_key'])}</code></td>"
+            f"<td>{n(r['q2_2026_27_murders'])}</td>"
+            f"<td>{n(r['nw2490_firearms_total'])} ({n(r['nw2490_firearms_stolen'])} stolen / {n(r['nw2490_firearms_lost'])} lost)</td>"
+            f"<td>{n(r['satellite_count'])}</td>"
+            f"<td>{n(r['ideal_posts'])}</td>"
+            "</tr>"
+        )
+    body = f"""<h1>Station scorecard pilot (top 30 murder stations)</h1>
+<p>Label: <strong>{e(sc['label'])}</strong>. Period: {e(sc['period'])}. Joins SAPS Q2 2026/27 top-30 murder stations with NW2490 Annexure A official firearm losses (2022/23 to 2026/27 YTD) and RNW4070 Annexure B designated satellite counts on canonical <code>&lt;prov&gt;-&lt;station-slug&gt;</code> station keys.</p>
+<p><strong>Fleet scope note:</strong> {e(sc['fleet_scope_note'])}</p>
+<h2>Sources</h2>
+{_sources(sc)}
+<h2>Pilot summary</h2>
+<table>
+<tbody>
+<tr><th>Stations in pilot</th><td>{n(rec['stations_count'])}</td></tr>
+<tr><th>Combined Q2 2026/27 murders</th><td>{n(rec['q2_2026_27_murders_sum'])}</td></tr>
+<tr><th>Combined NW2490A official firearm losses</th><td>{n(rec['nw2490_firearms_total_sum'])} across {n(rec['stations_with_firearm_losses'])} stations ({n(rec['nw2490_firearms_stolen_sum'])} stolen, {n(rec['nw2490_firearms_lost_sum'])} lost)</td></tr>
+<tr><th>Linked designated satellites</th><td>{n(rec['satellites_sum'])} across {n(rec['stations_with_satellites'])} stations</td></tr>
+</tbody>
+</table>
+<h2>Joined station table</h2>
+<p>Station names link to their CrimeWatch SA station profiles.</p>
+<table>
+<thead><tr><th>Rank</th><th>Station</th><th>District</th><th>Province</th><th>Station key</th><th>Jul-Sep 2026 murders</th><th>NW2490A firearms (total / split)</th><th>Satellites</th><th>Ideal posts</th></tr></thead>
+<tbody>
+{chr(10).join(rows)}
+</tbody>
+</table>
+<h2>Notes</h2>
+{_notes(sc)}
+"""
+    return page("/scorecard/", "Station scorecard", body)
+
+
+def oversight_page(ov: dict, pl: dict) -> str:
     dl_rows = "\n".join(
         f"<tr><td>{e(d['body'])}</td><td>{e(d['deadline'])}</td><td>{e(d['what'])}</td><td>{e(d['status_as_of_refresh'])}</td><td>{e(d['label'])}</td></tr>"
         for d in ov["deadlines"]
@@ -700,6 +818,18 @@ def oversight_page(ov: dict) -> str:
 <thead><tr><th>Event date</th><th>Body</th><th>What happened</th><th>Response</th><th>Label</th><th>Sources</th></tr></thead>
 <tbody>
 {chr(10).join(ev_rows)}
+</tbody>
+</table>
+<h2>Police-politician link feed (for PoliticianWatch SA)</h2>
+<p>Structured feed for {_link(SIBLINGS[1][1], SIBLINGS[1][0])} profiles (dataset <code>data/politician_links.json</code>, listed in <a href="/manifest.json">manifest.json</a>, refreshed {e(pl['refreshed'])}). Private individuals are masked by initials and description per privacy rule 3.</p>
+<table>
+<thead><tr><th>ID</th><th>Date</th><th>Public official</th><th>Role</th><th>Link summary</th><th>Response</th><th>Label</th><th>Sources</th></tr></thead>
+<tbody>
+{chr(10).join(
+    f"<tr><td><code>{e(x['link_id'])}</code></td><td>{e(x['event_date'])}</td><td>{e(x['person'])}</td><td>{e(x['role'])}</td>"
+    f"<td>{e(x['link_summary'])}</td><td>{e(x['response'])}</td><td>{e(x['label'])}</td><td>{_links_html(x['sources'])}</td></tr>"
+    for x in pl["links"]
+)}
 </tbody>
 </table>
 <h2>Sources</h2>
@@ -750,7 +880,9 @@ def build(out: Path = DEFAULT_OUT, sources_path: Path = SOURCES_PATH) -> Path:
         "firearms/index.html": firearms_page(docs["firearm_losses.json"], docs["stations.json"]),
         "fleet/index.html": fleet_page(docs["fleet_provinces.json"]),
         "performance/index.html": performance_page(docs["performance.json"]),
-        "oversight/index.html": oversight_page(docs["oversight_timeline.json"]),
+        "scorecard/index.html": scorecard_page(docs["station_scorecard.json"]),
+        "ipid/index.html": ipid_page(docs["ipid_oversight.json"]),
+        "oversight/index.html": oversight_page(docs["oversight_timeline.json"], docs["politician_links.json"]),
         "leadership/index.html": leadership_page(docs["leadership.json"]),
         "assets/site.css": CSS,
         "robots.txt": ROBOTS_TXT,

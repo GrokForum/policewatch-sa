@@ -29,6 +29,7 @@ import oversight_schemas as ovs
 import privacy_names
 import groundwork
 import sources_schema as ss
+import wave3_schemas as w3s
 from pw_common import (
     DATA_DIR,
     banned_hits,
@@ -38,7 +39,8 @@ from pw_common import (
 
 # Reviewed JSON data files and their validators. Anything else fails closed.
 JSON_FILES = ("sources.json", "stations.json", "satellites.json", "firearm_losses.json", "fleet_provinces.json",
-              "performance.json", "oversight_timeline.json", "leadership.json")
+              "performance.json", "oversight_timeline.json", "leadership.json",
+              "ipid_oversight.json", "station_scorecard.json", "politician_links.json")
 # Reviewed CSV column allowlists (none yet).
 CSV_ALLOWLIST: dict = {}
 ALLOWED_SUFFIXES = {".json", ".csv"}
@@ -116,6 +118,12 @@ def check_json(path: Path, banned: set, stations_doc=None) -> tuple:
         failures = ovs.validate_oversight(doc)
     elif name == "leadership.json":
         failures = ovs.validate_leadership(doc)
+    elif name == "ipid_oversight.json":
+        failures = w3s.validate_ipid(doc)
+    elif name == "station_scorecard.json":
+        failures = w3s.validate_scorecard(doc, stations_doc)
+    elif name == "politician_links.json":
+        failures = w3s.validate_politician_links(doc)
     else:
         failures = [f"{name}: JSON file has no reviewed rule (fails closed)"]
     failures = list(failures) + scan_strings(_walk_strings(doc, name), banned)

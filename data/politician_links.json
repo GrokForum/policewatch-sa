@@ -1,0 +1,147 @@
+{
+  "dataset": "politician_links",
+  "title": "Police-politician link feed for PoliticianWatch SA",
+  "label": "Established",
+  "refreshed": "2026-12-27",
+  "consumer": "PoliticianWatch SA (https://politicianwatch.grokforum.site/)",
+  "sources": [
+    {
+      "name": "TimesLIVE: Senzo Mchunu's ties to B.M. in Parliament's ad hoc committee (15 Dec 2026)",
+      "url": "https://www.timeslive.co.za/politics/2026-12-15-senzo-mchunus-ties-to-fixer-brown-mogotsi-frowned-on-by-mps-in-ad-hoc-committee/",
+      "published": "2026-12-15"
+    },
+    {
+      "name": "TimesLIVE: Mchunu pushes back against ad hoc committee provisional report (9 Dec 2026)",
+      "url": "https://www.timeslive.co.za/politics/2026-12-09-no-crime-specified-mchunu-pushes-back-against-flawed-ad-hoc-committee-provisional-report/",
+      "published": "2026-12-09"
+    },
+    {
+      "name": "Briefly: Mchunu on special leave and Madlanga Commission final report (18 Dec 2026)",
+      "url": "https://briefly.co.za/south-africa/262262-police-minister-mchunu-organised-crime-allegations-emotional-toll-special-leave/",
+      "published": "2026-12-18"
+    },
+    {
+      "name": "IOL: Cachalia explains appointment of Lt-Gen Nhlanhla Mkhwanazi (3 Dec 2026)",
+      "url": "https://iol.co.za/news/crime-and-courts/2026-12-03-cachalia-explains-why-he-appointed-general-nhlanhla-mkhwanazi/",
+      "published": "2026-12-03"
+    },
+    {
+      "name": "Daily Maverick: Cachalia warns criminal infiltration of SA policing may soon be beyond remedy (15 Dec 2026)",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-15-cachalia-warns-criminal-infiltration-of-sa-policing-may-soon-be-beyond-remedy/",
+      "published": "2026-12-15"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 206 hearing (11 Dec 2026)",
+      "url": "https://madlangacommission.co.za/hearings/day-206",
+      "published": "2026-12-11"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 208 hearing (15 Dec 2026)",
+      "url": "https://madlangacommission.co.za/hearings/day-208",
+      "published": "2026-12-15"
+    }
+  ],
+  "links": [
+    {
+      "link_id": "pw-link-01",
+      "person": "Senzo Mchunu",
+      "role": "Minister of Police (on special leave since 13 Jul 2025)",
+      "link_summary": "Parliament's ad hoc committee final report (adopted 14 Dec 2026) found that suspended Police Minister Senzo Mchunu shared a longstanding association and repeated direct communication with B.M. (described as a political fixer), who in turn had direct contact with V.M. (a businessman), and recommended referring Mchunu's relationship with B.M. to Parliament's ethics committee. The committee stated its mandate is not to determine criminal guilt or innocence.",
+      "response": "Mchunu rejected the committee's provisional findings on 9 Dec 2026 as contradictory and without a rational link to the evidence; on 17 Dec 2026 he denied the allegations and said he would not comment on the committee's work while awaiting the Madlanga Commission's final report.",
+      "label": "Disputed",
+      "event_date": "2026-12-14",
+      "sources": [
+        {
+          "link_text": "TimesLIVE, 2026-12-15",
+          "url": "https://www.timeslive.co.za/politics/2026-12-15-senzo-mchunus-ties-to-fixer-brown-mogotsi-frowned-on-by-mps-in-ad-hoc-committee/"
+        },
+        {
+          "link_text": "TimesLIVE, 2026-12-09",
+          "url": "https://www.timeslive.co.za/politics/2026-12-09-no-crime-specified-mchunu-pushes-back-against-flawed-ad-hoc-committee-provisional-report/"
+        },
+        {
+          "link_text": "Briefly, 2026-12-18",
+          "url": "https://briefly.co.za/south-africa/262262-police-minister-mchunu-organised-crime-allegations-emotional-toll-special-leave/"
+        }
+      ]
+    },
+    {
+      "link_id": "pw-link-02",
+      "person": "Senzo Mchunu",
+      "role": "Minister of Police (on special leave since 13 Jul 2025)",
+      "link_summary": "Parliament's ad hoc committee provisionally found on 8 Dec 2026 that the process leading to the directive to disband the Political Killings Task Team was materially deficient, following allegations of political interference made by Lt-Gen Nhlanhla Mkhwanazi on 6 Jul 2025.",
+      "response": "Mchunu disputed the provisional findings on 9 Dec 2026 and asked for findings about the directive to be withdrawn.",
+      "label": "Disputed",
+      "event_date": "2026-12-08",
+      "sources": [
+        {
+          "link_text": "TimesLIVE, 2026-12-09",
+          "url": "https://www.timeslive.co.za/politics/2026-12-09-no-crime-specified-mchunu-pushes-back-against-flawed-ad-hoc-committee-provisional-report/"
+        },
+        {
+          "link_text": "TimesLIVE, 2026-12-15",
+          "url": "https://www.timeslive.co.za/politics/2026-12-15-senzo-mchunus-ties-to-fixer-brown-mogotsi-frowned-on-by-mps-in-ad-hoc-committee/"
+        }
+      ]
+    },
+    {
+      "link_id": "pw-link-03",
+      "person": "Dianne Kohler-Barnard",
+      "role": "Member of Parliament (Democratic Alliance)",
+      "link_summary": "In its final report adopted on 14 Dec 2026, Parliament's ad hoc committee revised its earlier recommendation on DA MP Dianne Kohler-Barnard so that the Joint Standing Committee on Intelligence must first determine the classification status of the information before investigating any potential leaks.",
+      "response": "No separate response recorded in the cited 15 Dec 2026 report.",
+      "label": "Alleged",
+      "event_date": "2026-12-14",
+      "sources": [
+        {
+          "link_text": "TimesLIVE, 2026-12-15",
+          "url": "https://www.timeslive.co.za/politics/2026-12-15-senzo-mchunus-ties-to-fixer-brown-mogotsi-frowned-on-by-mps-in-ad-hoc-committee/"
+        }
+      ]
+    },
+    {
+      "link_id": "pw-link-04",
+      "person": "Khumbudzo Ntshavheni",
+      "role": "Minister in the Presidency",
+      "link_summary": "Gave evidence before the Madlanga Commission on Day 206 (11 Dec 2026) during its inquiry into criminal infiltration and political interference in policing.",
+      "response": "Testified directly before the commission on 11 Dec 2026.",
+      "label": "Established",
+      "event_date": "2026-12-11",
+      "sources": [
+        {
+          "link_text": "Madlanga Commission archive (independent) Day 206, 2026-12-11",
+          "url": "https://madlangacommission.co.za/hearings/day-206"
+        }
+      ]
+    },
+    {
+      "link_id": "pw-link-05",
+      "person": "Firoz Cachalia",
+      "role": "Acting Minister of Police",
+      "link_summary": "Gave evidence before the Madlanga Commission on Day 208 (15 Dec 2026) on the SAPS Reset and warned that criminal infiltration of South African policing may soon be beyond remedy; earlier explained his appointment of Lt-Gen Nhlanhla Mkhwanazi.",
+      "response": "Testified directly before the commission on 15 Dec 2026.",
+      "label": "Established",
+      "event_date": "2026-12-15",
+      "sources": [
+        {
+          "link_text": "Daily Maverick, 2026-12-15",
+          "url": "https://www.dailymaverick.co.za/article/2026-12-15-cachalia-warns-criminal-infiltration-of-sa-policing-may-soon-be-beyond-remedy/"
+        },
+        {
+          "link_text": "IOL, 2026-12-03",
+          "url": "https://iol.co.za/news/crime-and-courts/2026-12-03-cachalia-explains-why-he-appointed-general-nhlanhla-mkhwanazi/"
+        },
+        {
+          "link_text": "Madlanga Commission archive (independent) Day 208, 2026-12-15",
+          "url": "https://madlangacommission.co.za/hearings/day-208"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Structured feed for PoliticianWatch SA profiles, drawn from verified entries in data/oversight_timeline.json and data/leadership.json.",
+    "Public officials are named in their public role with sources (privacy rule 1). Private individuals referred to in the ad hoc committee report are masked by initials and description (B.M., V.M.) per privacy rule 3.",
+    "Committee and commission findings are not court findings. Disputed or unproven allegations stay labelled Disputed or Alleged per privacy rule 9.",
+    "Source URLs are kept unchanged; link text uses '<outlet>, <YYYY-MM-DD>' per privacy rule 8."
+  ]
+}

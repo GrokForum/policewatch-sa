@@ -10,10 +10,10 @@ from xml.etree import ElementTree
 
 SITE_BASE = "https://policewatch.grokforum.site"
 SITE_ID = "policewatch-sa"
-DATA_AS_OF = "2026-12-19"
+DATA_AS_OF = "2026-12-27"
 # SAPS quarterly crime statistics are released about every three months.
 CADENCE_DAYS = 92
-LASTMOD = "2026-12-20"
+LASTMOD = "2026-12-27"
 
 GEO_TAG = "geo-v1.0.0"
 GEO_COMMIT = "5174759ec5e18638d671f523521a4ebffddc5503"
@@ -24,8 +24,8 @@ CANONICAL_PROVINCE_CODES = ["EC", "FS", "GP", "KZN", "LP", "MP", "NC", "NW", "WC
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 SHA1_RE = re.compile(r"^[0-9a-f]{40}$")
 
-SITEMAP_PATHS = ("/", "/stations/", "/firearms/", "/fleet/", "/performance/",
-                 "/oversight/", "/leadership/", "/method/", "/privacy/")
+SITEMAP_PATHS = ("/", "/stations/", "/firearms/", "/fleet/", "/performance/", "/scorecard/",
+                 "/ipid/", "/oversight/", "/leadership/", "/method/", "/privacy/")
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 
 LLMS_STATUS = "Status: DRAFT (not indexed; robots.txt Disallow: /; noindex, nofollow)"
@@ -47,6 +47,9 @@ DATASETS = (
     ("performance", "performance.json", "Murders, detection rate and targets"),
     ("oversight_timeline", "oversight_timeline.json", "Madlanga Commission and Parliament ad hoc committee timeline"),
     ("leadership", "leadership.json", "SAPS and police ministry leadership status"),
+    ("ipid_oversight", "ipid_oversight.json", "IPID 2025/26 oversight statistics (Annual Report, Vote 24)"),
+    ("station_scorecard", "station_scorecard.json", "Station scorecard pilot: top-30 murder stations joined with firearm losses and satellites"),
+    ("politician_links", "politician_links.json", "Police-politician link feed for PoliticianWatch SA"),
 )
 
 
@@ -76,6 +79,8 @@ def llms_txt() -> str:
         f"- [Firearms]({SITE_BASE}/firearms/)",
         f"- [Fleet]({SITE_BASE}/fleet/)",
         f"- [Performance]({SITE_BASE}/performance/)",
+        f"- [Station scorecard]({SITE_BASE}/scorecard/)",
+        f"- [IPID oversight]({SITE_BASE}/ipid/)",
         f"- [Oversight]({SITE_BASE}/oversight/)",
         f"- [Leadership]({SITE_BASE}/leadership/)",
         f"- [Method and labels]({SITE_BASE}/method/)",

@@ -149,7 +149,7 @@ def page(path: str, title: str, body: str) -> str:
 <footer><p>Fact labels: Proven, Established, Alleged, Disputed, Not established (<a href="/method/">Method and labels</a>). <a href="/privacy/">Privacy notice</a>.</p>
 <p>Privacy contact: <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>.</p>
 <p>Sister sites: {siblings}</p>
-<p>E&amp;OE. Findings are subject to the source data. Report errors to <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>; confirmed errors will be corrected.</p></footer>
+<p>E&amp;OE. Findings are subject to the source data. Report errors to <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>; confirmed errors will be retracted.</p></footer>
 </body>
 </html>
 """

@@ -324,6 +324,23 @@ def check_footer(rel: str, text: str) -> list:
     return failures
 
 
+
+def check_shared_privacy(site: Path) -> list:
+    import hashlib
+    shared_path = ROOT / "shared" / "watch-privacy-shared-section.html"
+    if not shared_path.is_file():
+        return ["shared/watch-privacy-shared-section.html: missing"]
+    raw = shared_path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != "53ed3da8555d18ea0f6153fb1f8546fcf74399561517f2995045c2c502a0896b":
+        return ["shared/watch-privacy-shared-section.html: sha256 mismatch"]
+    text = (site / "privacy" / "index.html").read_text(encoding="utf-8")
+    shared_text = raw.decode("utf-8")
+    if text.count(shared_text) != 1 or '<section id="about-this-site">' not in text:
+        return ["privacy/index.html: shared privacy section missing or duplicated"]
+    if text.index(shared_text) > text.index('<section id="about-this-site">'):
+        return ["privacy/index.html: shared privacy section must precede about-this-site"]
+    return []
+
 def check_privacy_rules(rel: str, p: PageParser) -> list:
     want = [normalise(r) for r in PRIVACY_RULES]
     for ol in p.ordered_lists:
@@ -396,6 +413,7 @@ def check_site(site: Path = DEFAULT_SITE, changes_dir: Path = CHANGES_DIR) -> li
             failures.extend(check_footer(rel, text))
             if rel == "privacy/index.html":
                 failures.extend(check_privacy_rules(rel, p))
+                failures.extend(check_shared_privacy(site))
             # Scan rendered text and attribute values (decoded), plus raw source.
             scan = text + "\n" + "\n".join(p.text_parts) + "\n" + "\n".join(p.attrs_values)
             for href in p.hrefs:

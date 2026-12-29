@@ -87,7 +87,7 @@ BLOCK_KIND_TEXT = {
     "p_comm": "P COMM block",
 }
 ROBOTS_TXT = "User-agent: *\nDisallow: /\n"
-CSP = "default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+CSP = "default-src 'none'; style-src 'self'; img-src 'self' https://grokforum.goatcounter.com; base-uri 'none'; form-action 'none'"
 
 STATUS_TEXT = {
     "ok": "Readable by bots",
@@ -121,6 +121,17 @@ def e(text) -> str:
     return html.escape(str(text), quote=True)
 
 
+
+SHARED_PRIVACY_PATH = ROOT / "shared" / "watch-privacy-shared-section.html"
+
+def gc_pixel(path: str) -> str:
+    norm = "/404/" if path == "/404.html" else path
+    if not norm.startswith("/"):
+        norm = "/" + norm
+    if not norm.endswith("/"):
+        norm = norm + "/"
+    return f'<img src="https://grokforum.goatcounter.com/count?p=/policewatch{norm}" alt="" width="1" height="1">'
+
 def page(path: str, title: str, body: str) -> str:
     nav = "".join(
         f'<li><a href="{href}"{" aria-current=\"page\"" if href == path else ""}>{e(name)}</a></li>'
@@ -152,6 +163,7 @@ def page(path: str, title: str, body: str) -> str:
 <p><a href="https://watch.grokforum.site/" rel="noopener noreferrer">Part of the Watch network — watch.grokforum.site</a></p>
 <p>Software: AGPL-3.0. Data and text: CC BY-SA 4.0.</p>
 <p><abbr title="Errors and omissions excepted">E&amp;OE</abbr>. Findings are subject to the source data. Our methodology is published on the <a href="/method/">Method</a> page. Report errors to <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>; confirmed errors will be retracted.</p></footer>
+{gc_pixel(path)}
 </body>
 </html>
 """
@@ -218,18 +230,48 @@ def home_page(register: dict) -> str:
 
 
 def privacy_page() -> str:
-    rules = "\n".join(f"<li>{e(r)}</li>" for r in PRIVACY_RULES)
-    body = f"""<h1>Privacy notice</h1>
-<p>{e(SITE_NAME)} is a draft site about the police service as an institution. It does not ask visitors for personal information, set cookies or run scripts.</p>
-<h2>Privacy rules</h2>
-<p>These ten rules apply on every watch site.</p>
-<ol>
-{rules}
-</ol>
-<h2>Contact</h2>
-<p>Corrections, privacy questions and removal requests go to <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>.</p>
+    shared_html = SHARED_PRIVACY_PATH.read_text(encoding="utf-8")
+    per_site_html = """<section id="about-this-site">
+<h2>About this site</h2>
+
+<h3>What this site is</h3>
+<p>PoliceWatch SA is a draft site about the police service as an institution. Our methodology and labels are published on the <a href="/method/">Method and labels</a> page.</p>
+
+<h3>Sources</h3>
+<ul>
+<li>Official records, such as parliamentary replies, SAPS statistics and Presidency statements, come first. Where a speech or media report conflicts with the official table, the official table figure is used and the difference is noted.</li>
+<li>IPID figures, for the IPID oversight page.</li>
+<li>Social-media posts are leads only and are corroborated before use.</li>
+</ul>
+
+<h3>What this site publishes and holds</h3>
+<p>Stations, firearms, fleet, performance, a scorecard, IPID oversight, oversight and leadership of the police service. Derived figures, such as province totals summed from a station annexure, are labelled as derived.</p>
+
+<h3>Names and masking on this site</h3>
+<ul>
+<li>Junior police officers count as private people.</li>
+<li>Where an item is about a private person, an accused person, a child or a child who has died, and a link's address or headline would identify them, only our link text changes, to the outlet and date. The link itself stays.</li>
+<li>Allegations made before a commission or committee are reported as allegations, with the person's response where there is one.</li>
+</ul>
+
+<h3>Scores, ratings and replies</h3>
+<p>This site does not publish scores or ratings of people. Its scorecard page ranks police stations, starting with the top 30 murder stations, using SAPS station counts and parliamentary replies.</p>
+
+<h3>Visitor counter on this site</h3>
+<p>This site uses the GoatCounter visitor counter on every page. No view count is shown on the pages.</p>
+
+<h3>How long information stays</h3>
+<p>Each build replaces the published pages. Earlier versions stay in the site's public repository history. E-mail sent to <a href="mailto:privacy@grokforum.site">privacy@grokforum.site</a> is kept in that mailbox while the request is handled.</p>
+
+<h3>Corrections on this site</h3>
+<p>Requests to correct or remove content, and privacy questions, go to <a href="mailto:privacy@grokforum.site">privacy@grokforum.site</a>.</p>
+</section>
 """
+    body = f"""<h1>Privacy notice</h1>
+{shared_html}
+{per_site_html}"""
     return page("/privacy/", "Privacy notice", body)
+
 
 
 def method_page() -> str:

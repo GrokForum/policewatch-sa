@@ -1,6 +1,6 @@
 # RFC-005: Wave 3 expansion (IPID 2025/26, station scorecard pilot, PoliticianWatch link feed)
 
-**Status:** DRAFT PR, DEV. Pending review; merge and publish require the owner's explicit named GO.
+**Status:** DRAFT PR, DEV. Pending review; merge and publish require the owner's explicit approval.
 **Environment:** DEV (branch `rfc/005-wave3-expansion`).
 **Rollback base:** `e1b7af933fcc9fc9904441fc411a236ef1dfa2f5` (RFC-004 on `main`).
 **Date:** 27 Dec 2026 (Africa/Johannesburg).

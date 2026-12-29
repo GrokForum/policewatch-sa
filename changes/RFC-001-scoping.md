@@ -14,14 +14,14 @@ Create the local PoliceWatch SA repository and its first two build units from th
 
 ## Decisions recorded
 
-- **Home (owner GO t1358u):** PoliceWatch SA is its own repository and draft site (`policewatch.grokforum.site`), alongside CrimeWatch SA, and links to CrimeWatch SA and PoliticianWatch SA.
+- **Home:** PoliceWatch SA is its own repository and draft site (`policewatch.grokforum.site`), alongside CrimeWatch SA, and links to CrimeWatch SA and PoliticianWatch SA.
 - **Label set:** the five CrimeWatch SA labels, **Proven / Established / Alleged / Disputed / Not established** (MediaWatch SA methodology), so the sister sites match and rule 9 is met. In the scoping research, "Reported" maps to Alleged and "Unconfirmed" maps to Not established.
-- **Privacy:** the ten shared watch-site privacy rules (owner GO 15 Dec 2026) are published word for word on the privacy page. Junior police officers count as private people (rule 3). Contact is privacy@grokforum.site.
+- **Privacy:** the ten shared watch-site privacy rules (owner decision, 15 Dec 2026) are published word for word on the privacy page. Junior police officers count as private people (rule 3). Contact is privacy@grokforum.site.
 - **Directorship disclosure:** no director name, registration number or physical address is published anywhere; contact goes through the published site address. The site gate fails on director or registration wording and on registration-number patterns.
 - **Defaults adopted for U1/U2 (for later units):**
   - Mkhwanazi is described neutrally as "the officer whose July 2025 allegations led to the Madlanga Commission", and his Hawks post as an appointment.
   - NW2490 firearm losses are reported as SAPS classifies them (official SAPS firearms stolen or lost, recorded against police stations), with an explicit note that the data does not split firearms taken from station safes from those lost by members on duty, and does not cover exhibits.
-  - Vehicle data stays at province level, plus sourced station reports; no PAIA request without a separate GO.
+  - Vehicle data stays at province level, plus sourced station reports; no PAIA request without separate approval.
   - The murder comparison uses the SAPS table figure (204 fewer, Jul-Sep 2026 against Jul-Sep 2025), with a note that the minister's speech says "over 1 600 fewer".
   - The Zuurbekom satellite-station lead stays Alleged (Reported in the research wording) until SAPS confirms the refusal.
 

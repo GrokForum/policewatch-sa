@@ -27,6 +27,7 @@ from pathlib import Path
 import data_schemas as ds
 import oversight_schemas as ovs
 import privacy_names
+import madlanga_schema
 import groundwork
 import sources_schema as ss
 import wave3_schemas as w3s
@@ -40,7 +41,8 @@ from pw_common import (
 # Reviewed JSON data files and their validators. Anything else fails closed.
 JSON_FILES = ("sources.json", "stations.json", "satellites.json", "firearm_losses.json", "fleet_provinces.json",
               "performance.json", "oversight_timeline.json", "leadership.json",
-              "ipid_oversight.json", "station_scorecard.json", "politician_links.json")
+              "ipid_oversight.json", "station_scorecard.json", "politician_links.json",
+              "madlanga.json")
 # Reviewed CSV column allowlists (none yet).
 CSV_ALLOWLIST: dict = {}
 ALLOWED_SUFFIXES = {".json", ".csv"}
@@ -124,6 +126,8 @@ def check_json(path: Path, banned: set, stations_doc=None) -> tuple:
         failures = w3s.validate_scorecard(doc, stations_doc)
     elif name == "politician_links.json":
         failures = w3s.validate_politician_links(doc)
+    elif name == "madlanga.json":
+        failures = madlanga_schema.validate_madlanga(doc)
     else:
         failures = [f"{name}: JSON file has no reviewed rule (fails closed)"]
     failures = list(failures) + scan_strings(_walk_strings(doc, name), banned)

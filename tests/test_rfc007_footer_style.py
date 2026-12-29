@@ -22,7 +22,7 @@ def footer_of(text):
 
 def test_every_page_has_shared_footer_in_order(site):
     pages = sorted(site.rglob("*.html"))
-    assert len(pages) == 11
+    assert len(pages) == 12
     for page in pages:
         text = page.read_text(encoding="utf-8")
         footer = footer_of(text)

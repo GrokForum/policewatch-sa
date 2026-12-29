@@ -18,6 +18,8 @@ from pathlib import Path
 
 import popia_gate
 import groundwork
+import madlanga_page
+import madlanga_schema
 import sources_schema as ss
 from pw_common import (
     DATA_DIR,
@@ -40,6 +42,7 @@ PAGES = (
     ("/scorecard/", "Scorecard"),
     ("/ipid/", "IPID oversight"),
     ("/oversight/", "Oversight"),
+    ("/madlanga/", "Madlanga Commission"),
     ("/leadership/", "Leadership"),
     ("/method/", "Method and labels"),
     ("/privacy/", "Privacy"),
@@ -47,7 +50,8 @@ PAGES = (
 CRIMEWATCH_BASE = SIBLINGS[0][1].rstrip("/")
 DATA_FILES = ("stations.json", "satellites.json", "firearm_losses.json", "fleet_provinces.json",
               "performance.json", "oversight_timeline.json", "leadership.json",
-              "ipid_oversight.json", "station_scorecard.json", "politician_links.json")
+              "ipid_oversight.json", "station_scorecard.json", "politician_links.json",
+              "madlanga.json")
 
 MATCH_TEXT = {
     "exact": "Matched exactly",
@@ -114,7 +118,7 @@ table{border-collapse:collapse;width:100%;margin:1rem 0}
 th,td{border:1px solid #ccc;padding:.35rem .5rem;text-align:left;vertical-align:top}
 th{background:#f3f3f3}
 footer{border-top:1px solid #ccc;margin-top:2rem;padding-top:1rem;font-size:.9rem}
-"""
+""" + madlanga_page.CSS
 
 
 def e(text) -> str:
@@ -193,6 +197,7 @@ def home_page(register: dict) -> str:
 <li><a href="/scorecard/">Station scorecard</a>: pilot joining top-30 murder stations with firearm losses and satellites.</li>
 <li><a href="/ipid/">IPID oversight</a>: IPID 2025/26 case intake, disciplinary and NPA outcomes.</li>
 <li><a href="/oversight/">Oversight</a>: Madlanga Commission and Parliament ad hoc committee timeline.</li>
+<li><a href="/madlanga/">Madlanga Commission</a>: who polices the police? Follow the latest sitting day, highlights reel, witness board and reporting chains.</li>
 <li><a href="/leadership/">Leadership</a>: SAPS and police ministry leadership status.</li>
 <li><a href="/method/">Method and labels</a>: the five fact labels and source rules.</li>
 <li><a href="/privacy/">Privacy</a>: privacy notice and the ten shared privacy rules.</li>
@@ -822,6 +827,7 @@ def oversight_page(ov: dict, pl: dict) -> str:
 {chr(10).join(ev_rows)}
 </tbody>
 </table>
+<p>Follow the commission sitting by sitting, with a live-style thread, a highlights reel, a witness board and diagrams of the reporting chains, on the <a href="/madlanga/">Madlanga Commission</a> page.</p>
 <h2>Police-politician link feed (for PoliticianWatch SA)</h2>
 <p>Structured feed for {_link(SIBLINGS[1][1], SIBLINGS[1][0])} profiles (dataset <code>data/politician_links.json</code>, listed in <a href="/manifest.json">manifest.json</a>, refreshed {e(pl['refreshed'])}). Private individuals are masked by initials and description per privacy rule 3.</p>
 <table>
@@ -866,10 +872,20 @@ def leadership_page(ld: dict) -> str:
     return page("/leadership/", "Leadership", body)
 
 
+def madlanga_schema_failures(data_dir) -> list:
+    """Schema check for data/madlanga.json; unreadable or invalid fails closed."""
+    mf = Path(data_dir) / "madlanga.json"
+    try:
+        return madlanga_schema.validate_madlanga(json.loads(mf.read_text(encoding="utf-8")))
+    except (OSError, ValueError) as exc:
+        return [f"madlanga.json: unreadable ({exc.__class__.__name__}) (fails closed)"]
+
+
 def build(out: Path = DEFAULT_OUT, sources_path: Path = SOURCES_PATH) -> Path:
     out = Path(out)
     data_dir = Path(sources_path).parent
     failures = popia_gate.check_tree(data_dir)
+    failures = list(failures) + madlanga_schema_failures(data_dir)
     if failures:
         raise SystemExit("FAIL build refused: data gate failed\n" + "\n".join("FAIL " + f for f in failures))
     register = ss.load_register(sources_path)
@@ -886,6 +902,7 @@ def build(out: Path = DEFAULT_OUT, sources_path: Path = SOURCES_PATH) -> Path:
         "ipid/index.html": ipid_page(docs["ipid_oversight.json"]),
         "oversight/index.html": oversight_page(docs["oversight_timeline.json"], docs["politician_links.json"]),
         "leadership/index.html": leadership_page(docs["leadership.json"]),
+        "madlanga/index.html": page("/madlanga/", "Madlanga Commission", madlanga_page.body(docs["madlanga.json"])),
         "assets/site.css": CSS,
         "robots.txt": ROBOTS_TXT,
         "sitemap.xml": groundwork.sitemap_xml(),

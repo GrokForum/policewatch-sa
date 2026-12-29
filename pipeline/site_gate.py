@@ -35,6 +35,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 import privacy_names
+import internal_markers
 import groundwork
 from pw_common import (
     SIBLINGS,
@@ -52,10 +53,10 @@ from pw_common import (
 
 DEFAULT_SITE = ROOT / "build" / "site"
 REQUIRED_PAGES = ("index.html", "privacy/index.html", "method/index.html", "stations/index.html", "firearms/index.html", "fleet/index.html",
-                  "performance/index.html", "scorecard/index.html", "ipid/index.html", "oversight/index.html", "leadership/index.html",
+                  "performance/index.html", "scorecard/index.html", "ipid/index.html", "oversight/index.html", "leadership/index.html", "madlanga/index.html",
                   "robots.txt", "assets/site.css")
 # Pages whose external source links must use '<outlet>, <YYYY-MM-DD>' (or 'undated') as link text.
-LINK_TEXT_PAGES = ("oversight/index.html", "leadership/index.html")
+LINK_TEXT_PAGES = ("oversight/index.html", "leadership/index.html", "madlanga/index.html")
 LINK_TEXT_RE = re.compile(r"^[^,]+, (\d{4}-\d{2}-\d{2}|undated)$")
 TEXT_SUFFIXES = {".html", ".css", ".txt", ".json", ".js", ".xml", ".yml", ".svg"}
 SCRIPT_TAG_RE = re.compile(r"<\s*/?\s*script\b", re.I)
@@ -383,8 +384,11 @@ def check_site(site: Path = DEFAULT_SITE, changes_dir: Path = CHANGES_DIR) -> li
             failures.append(f"{fname}: required groundwork file missing")
         else:
             failures.extend(checker(fp.read_text(encoding="utf-8", errors="replace")))
+    failures.extend(check_repo_docs(Path(changes_dir).parent))
     for path in files:
         rel = path.relative_to(site).as_posix()
+        if path.suffix.lower() in TEXT_SUFFIXES:
+            failures.extend(internal_markers.findings(path.read_text(encoding="utf-8", errors="replace"), rel))
         if path.suffix.lower() not in TEXT_SUFFIXES:
             failures.append(f"{rel}: unexpected file type in site")
             continue
@@ -424,6 +428,24 @@ def check_site(site: Path = DEFAULT_SITE, changes_dir: Path = CHANGES_DIR) -> li
     return failures
 
 
+REPO_DOC_GLOBS = ("README.md", "STATUS.md", "COMMERCIAL.md", "changes/*.md", "docs/**/*.md",
+                  "pipeline/*.py")
+
+
+def check_repo_docs(repo_root: Path) -> list:
+    """Public repository documents must carry no internal dialogue."""
+    repo_root = Path(repo_root)
+    failures = []
+    seen = set()
+    for pattern in REPO_DOC_GLOBS:
+        for path in sorted(repo_root.glob(pattern)):
+            if path.is_file() and path not in seen:
+                seen.add(path)
+                rel = path.relative_to(repo_root).as_posix()
+                failures.extend(internal_markers.findings(path.read_text(encoding="utf-8", errors="replace"), rel))
+    return failures
+
+
 def main(argv) -> int:
     site = Path(argv[1]) if len(argv) > 1 else DEFAULT_SITE
     failures = check_site(site)
@@ -437,3 +459,4 @@ def main(argv) -> int:
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv))
+

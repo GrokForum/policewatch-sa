@@ -374,6 +374,30 @@ def check_changes(changes_dir: Path = CHANGES_DIR) -> list:
     return []
 
 
+def check_visitor_counter(rel: str, text: str) -> list:
+    if rel == "index.html":
+        canon = "/"
+    elif rel == "404.html":
+        canon = "/404/"
+    elif rel.endswith("/index.html"):
+        canon = "/" + rel[: -len("index.html")]
+    else:
+        canon = "/" + rel
+    expected = f'<img src="https://grokforum.goatcounter.com/count?p=/policewatch{canon}" alt="" width="1" height="1">'
+    visible = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    if expected not in visible:
+        return [f"{rel}: must have exactly one GoatCounter count pixel for {canon}"]
+    images = [m.group(0) for m in re.finditer(r"<img\b[^>]*>", text, re.I)]
+    if text.count(expected) != 1 or images != [expected] or text.count("/count?p=") != 1:
+        return [f"{rel}: must have exactly one GoatCounter count pixel for {canon}"]
+    failures = []
+    if "count.js" in text or "gc.zgo.at" in text:
+        failures.append(f"{rel}: has a GoatCounter script")
+    if "goatcounter.com/counter" in text:
+        failures.append(f"{rel}: must not have a GoatCounter SVG badge")
+    return failures
+
+
 def check_site(site: Path = DEFAULT_SITE, changes_dir: Path = CHANGES_DIR) -> list:
     site = Path(site)
     failures = check_changes(changes_dir)
@@ -410,6 +434,7 @@ def check_site(site: Path = DEFAULT_SITE, changes_dir: Path = CHANGES_DIR) -> li
         if path.suffix.lower() == ".html":
             page_failures, p = check_html(rel, text)
             failures.extend(page_failures)
+            failures.extend(check_visitor_counter(rel, text))
             failures.extend(check_footer(rel, text))
             if rel == "privacy/index.html":
                 failures.extend(check_privacy_rules(rel, p))

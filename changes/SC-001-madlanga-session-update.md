@@ -1,9 +1,9 @@
 # SC-001: Madlanga Commission session update (standard change)
 
 **Type:** Standard change (pre-approved routine content update).
-**Status:** Proposed with RFC-008. It takes effect only after RFC-008 and this standard change are approved through the change advisory board (CAB).
+**Status:** Proposed with the Madlanga Commission section change. It takes effect only after the Madlanga Commission section change and this standard change are approved through the change advisory board (CAB).
 **Date:** 29 Dec 2026 (Africa/Johannesburg).
-**Related change:** RFC-008 (Madlanga Commission section).
+**Related change:** the Madlanga Commission section change (Madlanga Commission section).
 
 ## Purpose
 

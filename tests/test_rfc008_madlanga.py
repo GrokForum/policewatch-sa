@@ -1,4 +1,4 @@
-"""RFC-008: Madlanga Commission section (/madlanga/), schema, diagrams, animation and internal-dialogue gate."""
+"""Madlanga Commission section: Madlanga Commission section (/madlanga/), schema, diagrams, animation and internal-dialogue gate."""
 import copy
 import json
 import shutil

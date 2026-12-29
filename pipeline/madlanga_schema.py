@@ -1,4 +1,4 @@
-"""Allowlisted fail-closed schema for data/madlanga.json (RFC-008).
+"""Allowlisted fail-closed schema for data/madlanga.json (Madlanga Commission section).
 
 The Madlanga Commission section: commission basics, status and dates, milestones,
 a session log of sitting days with sourced highlights (a flagged subset are

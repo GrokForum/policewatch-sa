@@ -33,7 +33,7 @@ PATTERNS = (
     ("chat message id", re.compile(r"(?<![\w-])t\d{1,5}u\b", re.I)),
     ("internal approval short-hand", re.compile(r"\bowner(?:'s|\u2019s)?\s+(?:explicit\s+|named\s+)?GO\b")),
     ("internal approval short-hand", re.compile(r"\b(?:merge|named|explicit)\s+GO\b")),
-    ("review chatter", re.compile(r"\b(?:review[e]r\s+[A-Z]\b|review\s+round|re-review\s+verdict)", re.I)),
+    ("review chatter", re.compile(r"\b(?:review[e]r\s+[A-Z]\b|review\s+round|re-revie[w]\s+verdict)", re.I)),
     ("drafting-note wording", re.compile(r"\b(?:TOD[O]|FIXM[E]|XX[X])\b|\bdraftin[g] note", re.I)),
 )
 WORD_RE = re.compile(r"[a-z]+")

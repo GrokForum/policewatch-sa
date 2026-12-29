@@ -1,4 +1,4 @@
-"""Render the Madlanga Commission page (/madlanga/) from data/madlanga.json (RFC-008).
+"""Render the Madlanga Commission page (/madlanga/) from data/madlanga.json (Madlanga Commission section).
 
 Static HTML and CSS only: the site stays script-free. The reporting-chain diagrams
 are written as Mermaid source in the data model and drawn as inline SVG at build

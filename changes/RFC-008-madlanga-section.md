@@ -19,7 +19,7 @@ Add a Madlanga Commission section, "Who polices the police?", that readers who d
 - `pipeline/privacy_names.py`: checks `data/madlanga.json` for private people who must be referred to by initials.
 - `pipeline/groundwork.py`: adds `/madlanga/` to `sitemap.xml` and `llms.txt`, and the dataset to `manifest.json`.
 - `pipeline/internal_markers.py` (new) and `pipeline/site_gate.py`: fail on internal dialogue in built files and in public repository documents (README, STATUS, COMMERCIAL, `changes/*.md`, `docs/`). `/madlanga/` is a required page, and its source links use the `<outlet>, <date>` link text.
-- `README.md`, `changes/RFC-001-scoping.md`, `changes/RFC-004-shared-groundwork.md`, `changes/RFC-005-wave3-expansion.md`, `changes/RFC-006-footer-retraction-wording.md`, `changes/RFC-007-footer-style-continuity.md`: internal approval short-hand and a chat message id replaced with neutral wording.
+- `README.md`, `changes/RFC-001-scoping.md`, `changes/RFC-004-shared-groundwork.md`, [RFC-005](RFC-005-wave3-expansion.md), `changes/RFC-006-footer-retraction-wording.md`, `changes/RFC-007-footer-style-continuity.md`: internal approval short-hand and a chat message id replaced with neutral wording.
 - `pipeline/madlanga_update.py` (new), `changes/SC-001-madlanga-session-update.md` (new), `changes/SC-001-log.md` (new), `tests/test_sc001_madlanga_update.py` (new).
 - `pipeline/pw_common.py`: internal approval short-hand removed from a comment.
 - `tests/test_rfc008_madlanga.py` (new); expected page, sitemap and dataset counts updated in `tests/test_site_gate.py`, `tests/test_rfc005_wave3.py` and `tests/test_rfc007_footer_style.py`.
@@ -77,7 +77,7 @@ This change also proposes SC-001 (`changes/SC-001-madlanga-session-update.md`): 
 
 ## Internal wording
 
-Internal approval short-hand and a chat message id were replaced with neutral wording in `README.md`, `changes/RFC-001-scoping.md`, `changes/RFC-004-shared-groundwork.md`, `changes/RFC-005-wave3-expansion.md`, `changes/RFC-006-footer-retraction-wording.md`, `changes/RFC-007-footer-style-continuity.md` and a comment in `pipeline/pw_common.py`. The site gate now scans public repository documents and `pipeline/*.py` for internal dialogue.
+Internal approval short-hand and a chat message id were replaced with neutral wording in `README.md`, `changes/RFC-001-scoping.md`, `changes/RFC-004-shared-groundwork.md`, [RFC-005](RFC-005-wave3-expansion.md), `changes/RFC-006-footer-retraction-wording.md`, `changes/RFC-007-footer-style-continuity.md` and a comment in `pipeline/pw_common.py`. The site gate now scans public repository documents and `pipeline/*.py` for internal dialogue.
 
 ## Success checks
 

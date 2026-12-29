@@ -15,7 +15,7 @@
       "published": null
     },
     {
-      "name": "Madlanga Commission (official): Media statements, including the 2026 wrap (15 Dec 2026), second interim report submitted (29 May 2026), first interim report delivered (17 Dec 2025) and start of Phase Two (17 Nov 2025)",
+      "name": "Madlanga Commission (official): Media statements, including the 2026 wrap (15 Dec 2026), second interim report submitted (29 May 2026), first interim report delivered (17 Dec 2025) and start of the commission's second hearing phase (17 Nov 2025)",
       "url": "https://criminaljusticecommission.org.za/media",
       "published": null
     },
@@ -288,7 +288,7 @@
     ],
     "phases": [
       {
-        "name": "Phase One",
+        "name": "First hearing phase",
         "text": "Placing the untested allegations under oath and corroborating and substantiating Lt-Gen Mkhwanazi's allegations, without testing them.",
         "sources": [
           {
@@ -298,8 +298,8 @@
         ]
       },
       {
-        "name": "Phase Two",
-        "text": "From 18 November 2025: people implicated in Phase One give their version or response, and the Phase One evidence is tested.",
+        "name": "Second hearing phase",
+        "text": "From 18 November 2025: people implicated in the first hearing phase give their version or response, and the evidence from the first hearing phase is tested.",
         "sources": [
           {
             "link_text": "Madlanga Commission (official), 2025-11-17",
@@ -308,8 +308,8 @@
         ]
       },
       {
-        "name": "Phase Three",
-        "text": "Planned to see Lt-Gen Nhlanhla Mkhwanazi return to the witness stand, after Phase Two.",
+        "name": "Third hearing phase",
+        "text": "Planned to see Lt-Gen Nhlanhla Mkhwanazi return to the witness stand, after the second hearing phase.",
         "sources": [
           {
             "link_text": "Madlanga Commission (official), 2026-05-29",
@@ -454,8 +454,8 @@
     },
     {
       "date": "2025-11-18",
-      "title": "Phase Two begins",
-      "text": "People implicated in Phase One began giving their responses.",
+      "title": "Second hearing phase begins",
+      "text": "People implicated in the first hearing phase began giving their responses.",
       "kind": "hearings",
       "label": "Proven",
       "sources": [
@@ -1593,11 +1593,11 @@
         }
       ],
       "in_camera": false,
-      "summary": "Phase Two began: people implicated in Phase One started giving their responses.",
+      "summary": "The commission's second hearing phase began: people implicated in the first hearing phase started giving their responses.",
       "highlights": [
         {
           "id": "d35-h1",
-          "text": "Phase Two started on Day 35 with B.M. (described as a political fixer), whom earlier witnesses had described as a middleman between Police Minister Senzo Mchunu and V.M. (a businessman).",
+          "text": "The commission's second hearing phase started on Day 35 with B.M. (described as a political fixer), whom earlier witnesses had described as a middleman between Police Minister Senzo Mchunu and V.M. (a businessman).",
           "label": "Established",
           "bombshell": false,
           "sources": [

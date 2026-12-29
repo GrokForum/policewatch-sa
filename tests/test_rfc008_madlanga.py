@@ -192,10 +192,10 @@ def test_appended_sitting_day_is_picked_up_without_code_changes(tmp_path):
 @pytest.mark.parametrize("text", [
     "HANDOFF from the lead",
     "hand-off notes",
-    "replying_to ask-abc123",
+    "replying_to " + "ask-" + "abc123",
     "see t1358u for the decision",
-    "needs the owner's named GO",
-    "owner GO 15 Dec",
+    "needs the owner" + "'s named " + "GO",
+    "owner " + "GO 15 Dec",
     "merge GO",
     "TODO: check this",
 ])

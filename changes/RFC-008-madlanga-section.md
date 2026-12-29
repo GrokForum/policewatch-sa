@@ -91,5 +91,5 @@ Revert the merge commit, or reset the branch to `2ef0f96592989fb4c0d7c0a6ee45b55
 
 ## Seen, not touched
 
-- The body of merged pull request #4 ends with a review-status line that names reviewers. It is not changed here.
+- The body of merged pull request #4 ends with a closing review-status line that names the people who reviewed it. It is not changed here.
 - `pipeline/privacy_names.py` checks the narrative datasets only, because a police station shares a surname with one masked person.

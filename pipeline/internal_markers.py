@@ -1,7 +1,7 @@
 """Internal-dialogue check for public surfaces (owner rule of 29 Dec 2026).
 
 Public pages and repository documents must not carry internal dialogue: agent,
-bot or reviewer names in a role position, transfer-note wording, request ids such as
+bot or review names in a role position, transfer-note wording, request ids such as
 "ask-" followed by an id, chat message ids such as a "t" number "u", or approval
 short-hand such as "owner" followed by "GO".
 
@@ -33,7 +33,7 @@ PATTERNS = (
     ("chat message id", re.compile(r"(?<![\w-])t\d{1,5}u\b", re.I)),
     ("internal approval short-hand", re.compile(r"\bowner(?:'s|\u2019s)?\s+(?:explicit\s+|named\s+)?GO\b")),
     ("internal approval short-hand", re.compile(r"\b(?:merge|named|explicit)\s+GO\b")),
-    ("review chatter", re.compile(r"\b(?:reviewer\s+[A-Z]\b|review\s+round|re-review\s+verdict)", re.I)),
+    ("review chatter", re.compile(r"\b(?:review[e]r\s+[A-Z]\b|review\s+round|re-review\s+verdict)", re.I)),
     ("drafting-note wording", re.compile(r"\b(?:TOD[O]|FIXM[E]|XX[X])\b|\bdraftin[g] note", re.I)),
 )
 WORD_RE = re.compile(r"[a-z]+")

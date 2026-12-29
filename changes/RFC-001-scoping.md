@@ -16,7 +16,7 @@ Create the local PoliceWatch SA repository and its first two build units from th
 
 - **Home:** PoliceWatch SA is its own repository and draft site (`policewatch.grokforum.site`), alongside CrimeWatch SA, and links to CrimeWatch SA and PoliticianWatch SA.
 - **Label set:** the five CrimeWatch SA labels, **Proven / Established / Alleged / Disputed / Not established** (MediaWatch SA methodology), so the sister sites match and rule 9 is met. In the scoping research, "Reported" maps to Alleged and "Unconfirmed" maps to Not established.
-- **Privacy:** the ten shared watch-site privacy rules (owner decision, 15 Dec 2026) are published word for word on the privacy page. Junior police officers count as private people (rule 3). Contact is privacy@grokforum.site.
+- **Privacy:** the ten shared watch-site privacy rules (adopted 15 Dec 2026) are published word for word on the privacy page. Junior police officers count as private people (rule 3). Contact is privacy@grokforum.site.
 - **Directorship disclosure:** no director name, registration number or physical address is published anywhere; contact goes through the published site address. The site gate fails on director or registration wording and on registration-number patterns.
 - **Defaults adopted for U1/U2 (for later units):**
   - Mkhwanazi is described neutrally as "the officer whose July 2025 allegations led to the Madlanga Commission", and his Hawks post as an appointment.

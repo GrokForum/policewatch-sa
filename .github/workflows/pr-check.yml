@@ -1,4 +1,4 @@
-# RFC-009: check pull requests from a fresh checkout.
+# Check pull requests from a fresh checkout.
 # This workflow only reads repository contents and never deploys.
 name: Pull request check
 

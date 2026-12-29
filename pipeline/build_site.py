@@ -146,10 +146,12 @@ def page(path: str, title: str, body: str) -> str:
 <main id="main">
 {body}
 </main>
-<footer><p>Fact labels: Proven, Established, Alleged, Disputed, Not established (<a href="/method/">Method and labels</a>). <a href="/privacy/">Privacy notice</a>.</p>
+<footer><p>Fact labels: Proven, Established, Alleged, Disputed, Not established (<a href="/method/">Method</a>). <a href="/privacy/">Privacy notice</a>.</p>
 <p>Privacy contact: <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>.</p>
 <p>Sister sites: {siblings}</p>
-<p>E&amp;OE. Findings are subject to the source data. Report errors to <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>; confirmed errors will be retracted.</p></footer>
+<p><a href="https://watch.grokforum.site/" rel="noopener noreferrer">Part of the Watch network — watch.grokforum.site</a></p>
+<p>Software: AGPL-3.0. Data and text: CC BY-SA 4.0.</p>
+<p><abbr title="Errors and omissions excepted">E&amp;OE</abbr>. Findings are subject to the source data. Our methodology is published on the <a href="/method/">Method</a> page. Report errors to <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>; confirmed errors will be retracted.</p></footer>
 </body>
 </html>
 """

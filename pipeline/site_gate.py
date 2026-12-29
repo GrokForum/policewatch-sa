@@ -11,6 +11,7 @@ Fails closed (exit 1) if:
     robots meta (for example "index, follow") fails;
   - an HTML page lacks a visible DRAFT banner (an element with class "draft"
     outside comments and hidden containers whose text starts with "DRAFT");
+  - an HTML page lacks the standard visible footer lines, links or order;
   - the privacy page does not list all ten shared privacy rules word for word,
     in order, as the items of one ordered list;
   - robots.txt is missing or does not disallow all crawling;
@@ -204,6 +205,125 @@ def check_html(rel: str, text: str) -> tuple:
     return failures, p
 
 
+
+class FooterParser(HTMLParser):
+    """Collect visible footer paragraphs and their links in document order."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack = []
+        self.paragraphs = []
+        self.current = None
+
+    def _hidden(self):
+        return any(tag in HIDDEN_TAGS or hidden for tag, hidden in self.stack)
+
+    def handle_starttag(self, tag, attrs):
+        a = {k.lower(): (v or "") for k, v in attrs}
+        style = re.sub(r"\s+", "", a.get("style", "").lower())
+        hidden = "hidden" in a or "display:none" in style or "visibility:hidden" in style
+        if tag not in VOID_TAGS:
+            self.stack.append((tag, hidden))
+        if self._hidden() or not any(t == "footer" for t, _ in self.stack):
+            return
+        if tag == "p":
+            self.current = {"text": [], "links": []}
+            self.paragraphs.append(self.current)
+        elif tag == "a" and self.current is not None:
+            self.current["links"].append({"href": a.get("href"), "rel": a.get("rel"), "text": []})
+
+    def handle_endtag(self, tag):
+        if tag in VOID_TAGS:
+            return
+        tags = [t for t, _ in self.stack]
+        if tag in tags:
+            while self.stack:
+                t, _ = self.stack.pop()
+                if t in ("p", "footer"):
+                    self.current = None
+                if t == tag:
+                    break
+
+    def handle_data(self, data):
+        if self.current is not None and not self._hidden():
+            self.current["text"].append(data)
+            if self.stack and self.stack[-1][0] == "a" and self.current["links"]:
+                self.current["links"][-1]["text"].append(data)
+
+
+class ExternalFooterLinks(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.in_footer = 0
+        self.bad = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "footer":
+            self.in_footer += 1
+        elif tag == "a" and self.in_footer:
+            a = {k.lower(): (v or "") for k, v in attrs}
+            href = a.get("href", "").strip()
+            if re.match(r"(?i)(?:https?:)?//", href):
+                if not {"noopener", "noreferrer"} <= set(a.get("rel", "").lower().split()):
+                    self.bad = True
+
+    def handle_endtag(self, tag):
+        if tag == "footer" and self.in_footer:
+            self.in_footer -= 1
+
+
+WATCH_NETWORK_TEXT = "Part of the Watch network — watch.grokforum.site"
+LICENCE_LINE = "Software: AGPL-3.0. Data and text: CC BY-SA 4.0."
+FOOTER_NOTICE = (
+    "E&OE. Findings are subject to the source data. Our methodology is published on the Method page. "
+    "Report errors to privacy@grokforum.site; confirmed errors will be retracted."
+)
+
+
+def check_footer(rel: str, text: str) -> list:
+    p = FooterParser()
+    p.feed(text)
+    p.close()
+    paragraphs = []
+    for item in p.paragraphs:
+        links = [(l["href"], l["rel"], normalise("".join(l["text"]))) for l in item["links"]]
+        paragraphs.append((normalise("".join(item["text"])), links))
+    expected = [
+        ("watch network link", WATCH_NETWORK_TEXT,
+         [("https://watch.grokforum.site/", "noopener noreferrer", WATCH_NETWORK_TEXT)]),
+        ("licence line", LICENCE_LINE, []),
+        ("standard footer notice", FOOTER_NOTICE,
+         [("/method/", None, "Method"),
+          ("mailto:privacy@grokforum.site", None, "privacy@grokforum.site")]),
+    ]
+    failures = []
+    positions = []
+    for name, want, links in expected:
+        found = [i for i, para in enumerate(paragraphs) if para == (want, links)]
+        if len(found) != 1:
+            failures.append(f"{rel}: footer {name} missing, changed or duplicated")
+        else:
+            positions.append(found[0])
+    context = [
+        i for i, (shown, links) in enumerate(paragraphs)
+        if i == 0
+        and any(h == "/method/" and t == "Method" for h, _, t in links)
+        and any(h == "/privacy/" and t == "Privacy notice" for h, _, t in links)
+    ]
+    if not context:
+        failures.append(f"{rel}: footer site context with Method and Privacy notice links missing")
+    if len(positions) == len(expected) and positions != list(range(len(paragraphs) - 3, len(paragraphs))):
+        failures.append(f"{rel}: footer lines are not in the standard order")
+    external = ExternalFooterLinks()
+    external.feed(text)
+    external.close()
+    if external.bad:
+        failures.append(f"{rel}: footer external link lacks rel noopener noreferrer")
+    if re.search(r"confirmed errors will be corrected", text, re.I):
+        failures.append(f"{rel}: footer uses the old wording 'confirmed errors will be corrected'")
+    return failures
+
+
 def check_privacy_rules(rel: str, p: PageParser) -> list:
     want = [normalise(r) for r in PRIVACY_RULES]
     for ol in p.ordered_lists:
@@ -273,6 +393,7 @@ def check_site(site: Path = DEFAULT_SITE, changes_dir: Path = CHANGES_DIR) -> li
         if path.suffix.lower() == ".html":
             page_failures, p = check_html(rel, text)
             failures.extend(page_failures)
+            failures.extend(check_footer(rel, text))
             if rel == "privacy/index.html":
                 failures.extend(check_privacy_rules(rel, p))
             # Scan rendered text and attribute values (decoded), plus raw source.

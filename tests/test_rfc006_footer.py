@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 
 EXPECTED = (
     "E&OE. Findings are subject to the source data. "
+    "Our methodology is published on the Method page. "
     "Report errors to privacy@grokforum.site; confirmed errors will be retracted."
 )
 

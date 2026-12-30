@@ -463,7 +463,7 @@ def check_text(text: str, where: str) -> list:
         if rp:
             _, ln, kind = rp
             j = i + ln
-            # skip "of Intelligence" style role words: a rank followed by lower-case role words is not a name
+            # skip "of Intelligence" style role words: a rank followed by lower-case job-title terms is not a name
             if j < n:
                 words, k = _name_run(toks, j, allow_lower=True)
                 if words:

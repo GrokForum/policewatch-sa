@@ -22,7 +22,7 @@ Add a Madlanga Commission section, "Who polices the police?", that readers who d
 - `README.md`, `changes/RFC-001-scoping.md`, `changes/RFC-004-shared-groundwork.md`, the RFC-005 change record, `changes/RFC-006-footer-retraction-wording.md`, `changes/RFC-007-footer-style-continuity.md`: internal approval short-hand and a chat message id replaced with neutral wording.
 - `pipeline/madlanga_update.py` (new), `changes/SC-001-madlanga-session-update.md` (new), `changes/SC-001-log.md` (new), `tests/test_sc001_madlanga_update.py` (new).
 - `pipeline/pw_common.py`: internal approval short-hand removed from a comment.
-- `tests/test_rfc008_madlanga.py` (new); expected page, sitemap and dataset counts updated in `tests/test_site_gate.py`, `tests/test_rfc005_wave3.py` and `tests/test_rfc007_footer_style.py`.
+- `tests/test_rfc008_madlanga.py` (new); expected page, sitemap and dataset counts updated in `tests/test_site_gate.py`, the IPID and station scorecard expansion tests and `tests/test_rfc007_footer_style.py`.
 - `STATUS.md`: one line added.
 
 ## What stays

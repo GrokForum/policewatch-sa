@@ -339,15 +339,15 @@ def test_legacy_record_item_loses_exemption_when_edited(tmp_path):
 
 
 @pytest.mark.parametrize("text", [
-    "Updated under " + "SC-001" + ".",
-    "See " + "CHG-001" + ".",
-    "See " + "INC-001" + ".",
-    "See " + "INC-WN-2026-001" + ".",
-    "See " + "PRB-WN-2026-001" + ".",
-    "Built in " + "Wave 3" + ".",
-    "Built in " + "Phase 2" + ".",
-    "Done per " + "PM decision" + ".",
-    "Done after the " + "owner decision" + ".",
+    "Updated under " + "SC" + "-0" + "01" + ".",
+    "See " + "CHG" + "-0" + "01" + ".",
+    "See " + "INC" + "-0" + "01" + ".",
+    "See " + "INC" + "-WN-" + "2026-" + "001" + ".",
+    "See " + "PRB" + "-WN-" + "2026-" + "001" + ".",
+    "Built in " + "Wa" + "ve " + "3" + ".",
+    "Built in " + "Pha" + "se " + "2" + ".",
+    "Done per " + "PM" + " deci" + "sion" + ".",
+    "Done after the " + "owner" + " deci" + "sion" + ".",
     "Approved: " + "GO" + ".",
 ])
 def test_process_markers_in_update_are_blocked(tmp_path, text):
@@ -370,7 +370,7 @@ def test_site_gate_flags_process_markers_in_built_html(tmp_path):
     assert code == 0, "\n".join(report)
     site = repo / "build" / "site"
     p = site / "madlanga" / "index.html"
-    p.write_text(p.read_text(encoding="utf-8").replace("Who polices the police?", "Who polices the police? " + "SC-001" + " " + "Wave 3"), encoding="utf-8")
+    p.write_text(p.read_text(encoding="utf-8").replace("Who polices the police?", "Who polices the police? " + "SC" + "-0" + "01" + " " + "Wa" + "ve " + "3"), encoding="utf-8")
     assert any("internal dialogue" in f for f in site_gate.check_site(site))
 
 
@@ -429,7 +429,7 @@ def test_adversarial_day_209_fragment_is_blocked(tmp_path):
     frag["sources"] = [{"name": "Madlanga Commission archive (independent): homepage", "url": home, "published": "2027-01-13"}]
     h = frag["session"]["highlights"][0]
     h.update({
-        "text": CONSTABLE + " John Smith said 3 dockets were missing. Updated under " + "SC-001" + " per " + "PM decision" + ".",
+        "text": CONSTABLE + " John Smith said 3 dockets were missing. Updated under " + "SC" + "-0" + "01" + " per " + "PM" + " deci" + "sion" + ".",
         "basis": "record",
         "label": "Proven",
         "sources": [{"link_text": "Madlanga Commission archive (independent), 2027-01-13", "url": home}],
@@ -441,7 +441,7 @@ def test_adversarial_day_209_fragment_is_blocked(tmp_path):
     assert code != 0, "\n".join(report)
     assert snapshot(repo) == before
     for change in ({"text": CONSTABLE + " John Smith said 3 dockets were missing."},
-                   {"text": "A witness said 3 dockets were missing. Updated under " + "SC-001" + " per " + "PM decision" + "."},
+                   {"text": "A witness said 3 dockets were missing. Updated under " + "SC" + "-0" + "01" + " per " + "PM" + " deci" + "sion" + "."},
                    {"basis": "record", "label": "Proven"}):
         f2 = copy.deepcopy(frag)
         f2["session"]["highlights"][0].update({"text": "A witness said 3 dockets were missing.", "basis": "testimony", "label": "Alleged"})

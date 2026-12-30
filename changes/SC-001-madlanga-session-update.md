@@ -7,7 +7,7 @@
 
 ## Purpose
 
-Keep the Madlanga Commission page (`/madlanga/`) current while the commission is sitting. Once this standard change is approved, a session update is published by `pipeline/madlanga_update.py` after every automated gate passes. It does not need a separate approval for each update. The gates are therefore the whole safety net, and every gate fails closed.
+Keep the Madlanga Commission page (`/madlanga/`) current while the commission is sitting. Once this standard change is approved, a session update is published by `pipeline/madlanga_update.py` after every automated gate passes. It does not need a separate approval for each update. Each gate below stops the update when its own check fails or cannot run. The "Known limits" section lists what the gates cannot guarantee.
 
 ## What may change
 
@@ -25,25 +25,36 @@ Any change to code, schema, method, the label set, privacy rules or page templat
 
 ## Gates (all must pass)
 
-`pipeline/madlanga_update.py` runs these gates in order and stops at the first failure:
+`pipeline/madlanga_update.py` runs these gates in order and stops at the first failure. On any failure it exits non-zero and restores every file it touched.
 
 1. **Fragment shape:** the input fragment matches the documented shape; unknown fields are rejected.
-2. **Schema validation:** `pipeline/madlanga_schema.py` rejects unknown fields, missing fields, bad labels, dangling references, duplicate days and other drift in the merged dataset.
-3. **POPIA gate:** `python3 pipeline/popia_gate.py data`.
-4. **Privacy masking:** `pipeline/privacy_names.py` finds no unmasked private person in `data/madlanga.json`.
-5. **Label check:** testimony is never labelled Proven or Established unless a court or official finding is cited in the item's `finding` field.
-6. **Numbers check:** every number in a highlight or witness claim appears in its `source_note` (or `quote`).
-7. **Sources check:** every source of the changed entries is an https link that answers HTTP 200. A 403 response or a timeout passes only when `source_exceptions` in `data/madlanga.json` records that URL, that result, a reason and the date recorded. Any other failure (for example 404) blocks the update.
-8. **Internal-wording check:** the merged dataset carries no internal dialogue.
-9. **Build and site gate:** `python3 pipeline/build_site.py`, then `python3 pipeline/site_gate.py build/site`, which includes the internal-wording check and confirms `noindex, nofollow`, `robots.txt` `Disallow: /` and the DRAFT banner.
+2. **Schema validation:** `pipeline/madlanga_schema.py` rejects unknown fields, missing fields, bad labels, dangling references, duplicate day numbers, a sitting date that already belongs to another day, and the label rules in gate 5.
+3. **POPIA gate:** `python3 pipeline/popia_gate.py data`, which also runs the person-name allowlist on `data/madlanga.json`.
+4. **Privacy masking and person-name allowlist:** `pipeline/privacy_names.py` finds no known unmasked private person. `pipeline/madlanga_names.py` then checks the fragment and the merged dataset: every person-like name must be a public figure on the allowlist in `pipeline/madlanga_names.py`, or a masked form (initials such as "B.M.", initials with a description, a commissioned rank with initials, or a protected-witness label). Places, organisations and outlets are accepted only from the non-person list in the same file. Both lists are kept in code, so a fragment cannot add to them. Anything unknown is rejected.
+5. **Label check:** an item labelled Proven or Established, whatever its basis, must carry a `finding` that cites a court or official record by https URL on an official-record domain, with a dated link text. An item with `basis` "record" must cite an official-record source (gov.za, parliament.gov.za, criminaljusticecommission.org.za, judiciary.org.za or saflii.org, including subdomains) or a finding. Status, milestone, report and reporting-link entries labelled Proven or Established must cite an official-record source. Under Alleged or Disputed, fact-asserting wording ("confirmed", "established fact", "proved", "it is a fact", "was found to") is rejected unless it sits inside a direct quote attributed to testimony. Fourteen record-based highlights already on the page before these rules were added are exempt only while their content is unchanged; the exemption is a list of content hashes in `pipeline/madlanga_schema.py`.
+6. **Numbers check:** every number in a highlight or witness claim appears in its `source_note` (or `quote`); every number in a session summary appears in that day's highlights, dates or day number, or the totals; every number in the status summary, the status notes and the dataset notes appears in the status sources, dates, totals or source notes.
+7. **Sources check:** every source of the changed entries is an https link that answers HTTP 200, and the fetched page must mention "Madlanga", "commission" or a witness name from the citing sitting day. A 403 response or a timeout passes only when `source_exceptions` in `data/madlanga.json` records that URL, that result, a reason and the date recorded; a recorded exception has no page content, so relevance is not checked for it. Any other failure (for example 404) blocks the update.
+8. **Internal-wording check:** the merged dataset carries no internal dialogue, including change, incident and problem ids, build stage words, decision wording and the approval short-hand.
+9. **Build and site gate:** `python3 pipeline/build_site.py`, then `python3 pipeline/site_gate.py build/site`, which includes the same internal-wording check on built files and confirms `noindex, nofollow`, `robots.txt` `Disallow: /` and the DRAFT banner.
 10. **Full pytest.**
 11. **gitleaks** on the repository history and on `build/site`.
 
 If a gate cannot run (for example gitleaks is missing), the update fails.
 
+## Known limits
+
+- The person-name check is pattern-based. A lower-case name whose words are all ordinary vocabulary words, with no naming cue before it, may not be recognised as a name. A private person who shares a surname with a listed public figure is not distinguished from that public figure. A new place, organisation or outlet that is not yet on the non-person list blocks the update until that list is changed through CAB.
+- The label check reads fields and wording. It cannot tell whether a cited official record actually supports the claim, and it cannot catch every way of stating an allegation as fact.
+- The relevance check is heuristic: a page that mentions "commission" for an unrelated reason passes, and a relevant page that uses other wording is blocked.
+- A source page can change or be removed after the check. The check records only what the page showed at the time.
+- The numbers check confirms that a number appears in the supporting text; it does not confirm that the number is used correctly.
+- The legacy exemption keeps fourteen earlier record-based highlights valid only while they are unchanged.
+- Three earlier reporting links labelled Established from the hearing archive or news are kept valid the same way, only while they are unchanged.
+- Status, milestone, report and reporting-link entries have no `finding` field, so for them an official-record source stands in for a cited finding.
+
 ## Review
 
-Each update gets an automated second pass: the gates are re-run on the committed update before it is deployed. The process matures toward fully automated publishing as the gates prove reliable.
+Each update gets an automated second pass: the gates are re-run on the committed update before it is deployed. The process matures toward fully automated publishing as the gates prove reliable. Updates are not held for a person to read each one.
 
 ## Incidents
 

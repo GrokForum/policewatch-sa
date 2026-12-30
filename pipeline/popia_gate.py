@@ -27,6 +27,7 @@ from pathlib import Path
 import data_schemas as ds
 import oversight_schemas as ovs
 import privacy_names
+import madlanga_names
 import madlanga_schema
 import groundwork
 import sources_schema as ss
@@ -135,6 +136,8 @@ def check_json(path: Path, banned: set, stations_doc=None) -> tuple:
         failures += groundwork.province_code_findings(doc, name)
     if name in privacy_names.CHECKED_FILES:
         failures += [f"{name}: {x}" for x in privacy_names.findings_in_json(doc)]
+    if name == "madlanga.json":
+        failures += [f"{name}{x}" for x in madlanga_names.findings_in_json(doc)]
     return failures, doc
 
 

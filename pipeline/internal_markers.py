@@ -36,6 +36,19 @@ PATTERNS = (
     ("review chatter", re.compile(r"\b(?:review[e]r\s+[A-Z]\b|review\s+round|re-revie[w]\s+verdict)", re.I)),
     ("drafting-note wording", re.compile(r"\b(?:TOD[O]|FIXM[E]|XX[X])\b|\bdraftin[g] note", re.I)),
 )
+
+# Process words that must not reach public pages or session-update data.
+# These are applied to built site files and to update data, but not to the
+# change records in changes/, which name themselves (for example SC-001).
+PUBLIC_PATTERNS = (
+    ("change, incident or problem id", re.compile(r"\b[A-Z]{2,5}-\d{3}\b")),
+    ("change, incident or problem id", re.compile(r"\b(?:INC|PRB|CHG|RFC|SC)-[A-Z]{2,4}-\d{4}-\d{2,4}\b")),
+    ("change, incident or problem id", re.compile(r"\b(?:INC|PRB)[-_][A-Z0-9][A-Z0-9-]{1,30}\b")),
+    ("build stage word", re.compile(r"\bwave\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|n)\b", re.I)),
+    ("build stage word", re.compile(r"\bphase\s+(?:\d+|one|two|three|four|five|n)\b", re.I)),
+    ("internal decision wording", re.compile(r"\b(?:PM|owner|per)\s+decision\b", re.I)),
+    ("internal approval short-hand", re.compile(r"\bGO\b")),
+)
 WORD_RE = re.compile(r"[a-z]+")
 
 
@@ -43,9 +56,11 @@ def _h(word: str) -> str:
     return hashlib.sha256(word.encode("utf-8")).hexdigest()
 
 
-def findings(text: str, where: str) -> list:
+def findings(text: str, where: str, public: bool = False) -> list:
+    """Internal-dialogue findings. With public=True, also flag process ids,
+    build stage words, decision wording and the approval short-hand "GO"."""
     out = []
-    for name, rx in PATTERNS:
+    for name, rx in PATTERNS + (PUBLIC_PATTERNS if public else ()):
         if rx.search(text):
             out.append(f"{where}: internal dialogue ({name})")
     words = WORD_RE.findall(text.lower())

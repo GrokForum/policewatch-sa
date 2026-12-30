@@ -37,6 +37,9 @@ from pathlib import Path
 import privacy_names
 import internal_markers
 import groundwork
+
+# JSON "sha256" digest fields, blanked before the personal-information scan.
+SHA256_FIELD_RE = re.compile(r'"sha256"\s*:\s*"[0-9a-f]{64}"')
 from pw_common import (
     SIBLINGS,
     CHANGES_DIR,
@@ -388,7 +391,7 @@ def check_site(site: Path = DEFAULT_SITE, changes_dir: Path = CHANGES_DIR) -> li
     for path in files:
         rel = path.relative_to(site).as_posix()
         if path.suffix.lower() in TEXT_SUFFIXES:
-            failures.extend(internal_markers.findings(path.read_text(encoding="utf-8", errors="replace"), rel))
+            failures.extend(internal_markers.findings(path.read_text(encoding="utf-8", errors="replace"), rel, public=True))
         if path.suffix.lower() not in TEXT_SUFFIXES:
             failures.append(f"{rel}: unexpected file type in site")
             continue
@@ -418,7 +421,9 @@ def check_site(site: Path = DEFAULT_SITE, changes_dir: Path = CHANGES_DIR) -> li
                 if privacy_names.hits(visible):
                     failures.append(f"{rel}: names a private person who must be referred to by initials")
         decoded = decode_text(scan)
-        failures.extend(personal_info_findings(scan, rel))
+        # A 64-hex SHA-256 digest in a "sha256" field can contain a 13-digit run;
+        # digests are checked by format instead (as the data gate already does).
+        failures.extend(personal_info_findings(SHA256_FIELD_RE.sub('"sha256": ""', scan), rel))
         if REG_NUMBER_RE.search(decoded):
             failures.append(f"{rel}: registration-number pattern")
         if DIRECTOR_RE.search(decoded):

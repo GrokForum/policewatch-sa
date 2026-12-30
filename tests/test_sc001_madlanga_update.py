@@ -20,7 +20,7 @@ import madlanga_schema  # noqa: E402
 import madlanga_update as mu  # noqa: E402
 
 ARCHIVE = "https://madlangacommission.co.za/hearings/day-209"
-OK = lambda url, timeout: "200"  # noqa: E731
+OK = lambda url, timeout: ("200", "Madlanga Commission hearing archive")  # noqa: E731
 
 
 def make_repo(tmp_path: Path) -> Path:
@@ -211,3 +211,280 @@ def test_dry_run_leaves_tree_unchanged(tmp_path):
     code, report, _ = mu.run_update(fp, repo, dry_run=True, fetcher=OK, skip_slow=True)
     assert code == 0, "\n".join(report)
     assert snapshot(repo) == before
+
+
+# ---------------------------------------------------------------- review follow-up: gates fail closed
+
+PAGE = lambda body: (lambda url, timeout: ("200", body))  # noqa: E731
+CONSTABLE = "Const" + "able"
+
+
+def with_highlight(**changes):
+    frag = fragment()
+    frag["session"]["highlights"][0].update(changes)
+    return frag
+
+
+@pytest.mark.parametrize("text", [
+    "A witness named John Smith gave evidence.",
+    "A witness named john smith gave evidence.",
+    "A witness named John Smith-Jones gave evidence.",
+    "A witness named J. Smith gave evidence.",
+    "The witness said \"John Smith was there\".",
+    "The witness said 'john smith was there'.",
+    CONSTABLE + " John Smith gave evidence.",
+    "Sergeant Thabo Nkosi gave evidence.",
+    "Warrant Officer Sipho Dlamini gave evidence.",
+    CONSTABLE.lower() + " john smith gave evidence.",
+])
+def test_new_unmasked_person_is_blocked(tmp_path, text):
+    repo = make_repo(tmp_path)
+    assert_rejected_unchanged(repo, with_highlight(text=text), needle="person-name allowlist")
+
+
+def test_new_name_in_source_note_is_blocked(tmp_path):
+    repo = make_repo(tmp_path)
+    assert_rejected_unchanged(repo, with_highlight(source_note="The witness said 3 dockets were missing, according to John Smith."),
+                              needle="person-name allowlist")
+
+
+def test_new_name_in_summary_and_witness_is_blocked(tmp_path):
+    repo = make_repo(tmp_path)
+    frag = fragment()
+    frag["session"]["summary"] = "Public hearings resumed with John Smith."
+    assert_rejected_unchanged(repo, frag, needle="person-name allowlist")
+    frag = fragment()
+    frag["session"]["witnesses"] = [{"name": "John Smith", "role": "Witness"}]
+    assert_rejected_unchanged(repo, frag, needle="person-name allowlist")
+
+
+def test_masked_and_public_names_pass(tmp_path):
+    repo = make_repo(tmp_path)
+    frag = with_highlight(text="B.M. (a businessman) and Lt-Gen Nhlanhla Mkhwanazi said 3 dockets were missing.")
+    code, report, _ = apply(repo, frag)
+    assert code == 0, "\n".join(report)
+
+
+def test_fragment_cannot_extend_allowlist(tmp_path):
+    repo = make_repo(tmp_path)
+    frag = fragment()
+    frag["public_figures"] = ["John Smith"]
+    assert_rejected_unchanged(repo, frag, needle="allowlist")
+
+
+OFFICIAL = "https://criminaljusticecommission.org.za/media"
+
+
+def official_finding():
+    return {"sources": [{"link_text": "Madlanga Commission (official), 2026-12-15", "url": OFFICIAL}]}
+
+
+def test_record_basis_proven_without_finding_is_blocked(tmp_path):
+    repo = make_repo(tmp_path)
+    frag = with_highlight(basis="record", label="Proven")
+    frag["sources"].append({"name": "Madlanga Commission (official): Media statements, including the 2026 wrap (15 Dec 2026), second interim report submitted (29 May 2026), first interim report delivered (17 Dec 2025) and start of the commission's second hearing phase (17 Nov 2025)", "url": OFFICIAL, "published": None})
+    frag["session"]["highlights"][0]["sources"].append({"link_text": "Madlanga Commission (official), 2026-12-15", "url": OFFICIAL})
+    assert_rejected_unchanged(repo, frag, needle="finding")
+
+
+def test_record_basis_on_unofficial_source_is_blocked(tmp_path):
+    repo = make_repo(tmp_path)
+    assert_rejected_unchanged(repo, with_highlight(basis="record", label="Alleged"), needle="official-record")
+
+
+def test_proven_with_official_finding_passes(tmp_path):
+    repo = make_repo(tmp_path)
+    frag = with_highlight(label="Proven", finding=official_finding())
+    frag["sources"].append({"name": "Madlanga Commission (official): Media statements, including the 2026 wrap (15 Dec 2026), second interim report submitted (29 May 2026), first interim report delivered (17 Dec 2025) and start of the commission's second hearing phase (17 Nov 2025)", "url": OFFICIAL, "published": None})
+    code, report, _ = apply(repo, frag)
+    assert code == 0, "\n".join(report)
+
+
+def test_finding_without_date_is_blocked(tmp_path):
+    repo = make_repo(tmp_path)
+    fd = {"sources": [{"link_text": "Madlanga Commission (official), undated", "url": OFFICIAL}]}
+    frag = with_highlight(label="Proven", finding=fd)
+    frag["sources"].append({"name": "Madlanga Commission (official): Media statements, including the 2026 wrap (15 Dec 2026), second interim report submitted (29 May 2026), first interim report delivered (17 Dec 2025) and start of the commission's second hearing phase (17 Nov 2025)", "url": OFFICIAL, "published": None})
+    assert_rejected_unchanged(repo, frag, needle="date")
+
+
+@pytest.mark.parametrize("text", [
+    "The payment was confirmed as established fact.",
+    "The witness confirmed that 3 dockets were missing.",
+    "It was proved that 3 dockets were missing.",
+    "It is a fact that 3 dockets were missing.",
+    "The minister was found to have hidden 3 dockets.",
+])
+def test_fact_wording_under_alleged_is_blocked(tmp_path, text):
+    repo = make_repo(tmp_path)
+    assert_rejected_unchanged(repo, with_highlight(text=text, source_note=text), needle="as fact")
+
+
+def test_fact_wording_inside_attributed_quote_passes(tmp_path):
+    repo = make_repo(tmp_path)
+    text = "The witness testified: 'I confirmed that 3 dockets were missing.'"
+    code, report, _ = apply(repo, with_highlight(text=text, source_note=text))
+    assert code == 0, "\n".join(report)
+
+
+def test_legacy_record_item_loses_exemption_when_edited(tmp_path):
+    repo = make_repo(tmp_path)
+    doc = json.loads((repo / "data" / "madlanga.json").read_text(encoding="utf-8"))
+    day = copy.deepcopy([s for s in doc["sessions"] if s["day"] == 204][0])
+    frag = {"kind": "session", "mode": "correct", "refreshed": "2026-12-30", "session": day}
+    code, report, _ = apply(repo, frag)
+    assert code == 0, "\n".join(report)
+    day["highlights"][0]["text"] += " Edited."
+    assert_rejected_unchanged(repo, frag, needle="finding")
+
+
+@pytest.mark.parametrize("text", [
+    "Updated under " + "SC-001" + ".",
+    "See " + "CHG-001" + ".",
+    "See " + "INC-001" + ".",
+    "See " + "INC-WN-2026-001" + ".",
+    "See " + "PRB-WN-2026-001" + ".",
+    "Built in " + "Wave 3" + ".",
+    "Built in " + "Phase 2" + ".",
+    "Done per " + "PM decision" + ".",
+    "Done after the " + "owner decision" + ".",
+    "Approved: " + "GO" + ".",
+])
+def test_process_markers_in_update_are_blocked(tmp_path, text):
+    repo = make_repo(tmp_path)
+    frag = fragment()
+    frag["session"]["summary"] = "Public hearings resumed. " + text
+    assert_rejected_unchanged(repo, frag, needle="internal dialogue")
+
+
+def test_hearing_phase_wording_is_allowed():
+    import internal_markers
+    assert internal_markers.findings("The commission's second hearing phase began.", "x", public=True) == []
+    assert internal_markers.findings("Let it go.", "x", public=True) == []
+
+
+def test_site_gate_flags_process_markers_in_built_html(tmp_path):
+    import site_gate
+    repo = make_repo(tmp_path)
+    code, report, _ = apply(repo, fragment())
+    assert code == 0, "\n".join(report)
+    site = repo / "build" / "site"
+    p = site / "madlanga" / "index.html"
+    p.write_text(p.read_text(encoding="utf-8").replace("Who polices the police?", "Who polices the police? " + "SC-001" + " " + "Wave 3"), encoding="utf-8")
+    assert any("internal dialogue" in f for f in site_gate.check_site(site))
+
+
+def test_unsourced_number_in_session_summary_is_blocked(tmp_path):
+    repo = make_repo(tmp_path)
+    frag = fragment()
+    frag["session"]["summary"] = "Public hearings resumed with 99 witnesses."
+    assert_rejected_unchanged(repo, frag, needle="numbers check")
+
+
+def test_unsourced_number_in_status_and_notes_is_blocked():
+    doc = json.loads((ROOT / "data" / "madlanga.json").read_text(encoding="utf-8"))
+    assert mu.numbers_check(doc) == []
+    bad = copy.deepcopy(doc)
+    bad["commission"]["status"]["summary"] += " 99 witnesses."
+    assert any("status summary" in x for x in mu.numbers_check(bad))
+    bad = copy.deepcopy(doc)
+    bad["commission"]["status"]["next_sitting_note"] += " 99 witnesses."
+    assert any("next_sitting_note" in x for x in mu.numbers_check(bad))
+    bad = copy.deepcopy(doc)
+    bad["notes"].append("There were 99 sittings.")
+    assert any("notes[" in x for x in mu.numbers_check(bad))
+
+
+def test_same_date_with_new_day_number_is_blocked(tmp_path):
+    repo = make_repo(tmp_path)
+    doc = json.loads((repo / "data" / "madlanga.json").read_text(encoding="utf-8"))
+    last = [s for s in doc["sessions"] if s["day"] == 208][0]
+    frag = fragment()
+    frag["session"]["date"] = last["date"]
+    assert_rejected_unchanged(repo, frag, needle="duplicate date")
+
+
+def test_unrelated_page_returning_200_is_blocked(tmp_path):
+    repo = make_repo(tmp_path)
+    assert_rejected_unchanged(repo, fragment(), fetcher=PAGE("<html><title>Home</title><body>Welcome to our homepage</body></html>"),
+                              needle="does not mention")
+
+
+def test_relevant_page_passes(tmp_path):
+    repo = make_repo(tmp_path)
+    code, report, _ = apply(repo, fragment(), fetcher=PAGE("<html><title>Day 209</title><body>The Madlanga Commission sat.</body></html>"))
+    assert code == 0, "\n".join(report)
+
+
+def test_status_only_fetch_result_fails_closed(tmp_path):
+    repo = make_repo(tmp_path)
+    assert_rejected_unchanged(repo, fragment(), fetcher=lambda u, t: "200", needle="relevance")
+
+
+def test_adversarial_day_209_fragment_is_blocked(tmp_path):
+    """New unmasked constable, process wording, record + Proven, homepage URL answering 200."""
+    repo = make_repo(tmp_path)
+    home = "https://example.org/"
+    frag = fragment()
+    frag["sources"] = [{"name": "Madlanga Commission archive (independent): homepage", "url": home, "published": "2027-01-13"}]
+    h = frag["session"]["highlights"][0]
+    h.update({
+        "text": CONSTABLE + " John Smith said 3 dockets were missing. Updated under " + "SC-001" + " per " + "PM decision" + ".",
+        "basis": "record",
+        "label": "Proven",
+        "sources": [{"link_text": "Madlanga Commission archive (independent), 2027-01-13", "url": home}],
+    })
+    fp = repo.parent / "fragment.json"
+    fp.write_text(json.dumps(frag), encoding="utf-8")
+    before = snapshot(repo)
+    code, report, _ = mu.run_update(fp, repo, fetcher=PAGE("<html><title>Home</title></html>"), skip_slow=True)
+    assert code != 0, "\n".join(report)
+    assert snapshot(repo) == before
+    for change in ({"text": CONSTABLE + " John Smith said 3 dockets were missing."},
+                   {"text": "A witness said 3 dockets were missing. Updated under " + "SC-001" + " per " + "PM decision" + "."},
+                   {"basis": "record", "label": "Proven"}):
+        f2 = copy.deepcopy(frag)
+        f2["session"]["highlights"][0].update({"text": "A witness said 3 dockets were missing.", "basis": "testimony", "label": "Alleged"})
+        f2["session"]["highlights"][0].update(change)
+        assert_rejected_unchanged(repo, f2, fetcher=PAGE("<html><title>Home</title></html>"))
+    f3 = copy.deepcopy(frag)
+    f3["session"]["highlights"][0].update({"text": "A witness said 3 dockets were missing.", "basis": "testimony", "label": "Alleged"})
+    assert_rejected_unchanged(repo, f3, fetcher=PAGE("<html><title>Home</title></html>"), needle="does not mention")
+
+
+@pytest.mark.parametrize("text", [
+    "B.M. (John Smith, a businessman) said 3 dockets were missing.",
+    "Witness D (John Smith) said 3 dockets were missing.",
+    "The witness said pieter van wyk-smith took 3 dockets.",
+    "The witness said pieter van wyk took 3 dockets.",
+])
+def test_name_hidden_in_description_or_lower_case_particles_is_blocked(tmp_path, text):
+    repo = make_repo(tmp_path)
+    assert_rejected_unchanged(repo, with_highlight(text=text), needle="person-name allowlist")
+
+
+def test_masked_descriptions_still_pass(tmp_path):
+    repo = make_repo(tmp_path)
+    frag = with_highlight(text="B.M. (described as a political fixer) and Witness D (protected witness) said 3 dockets were missing.")
+    code, report, _ = apply(repo, frag)
+    assert code == 0, "\n".join(report)
+
+
+def test_status_proven_without_official_source_is_blocked(tmp_path):
+    repo = make_repo(tmp_path)
+    doc = json.loads((repo / "data" / "madlanga.json").read_text(encoding="utf-8"))
+    st = copy.deepcopy(doc["commission"]["status"])
+    st["label"] = "Proven"
+    st["sources"] = [x for x in st["sources"] if "businesslive" in x["url"]] or st["sources"][:1]
+    assert st["sources"], "expected a news source on the status"
+    frag = {"kind": "status", "date": "2026-12-30", "refreshed": "2026-12-30", "status": st}
+    assert_rejected_unchanged(repo, frag, needle="official-record source")
+
+
+def test_new_milestone_established_from_news_is_blocked(tmp_path):
+    repo = make_repo(tmp_path)
+    frag = fragment()
+    frag["milestones"] = [{"date": "2027-01-13", "title": "Hearings resumed", "text": "Public hearings resumed.",
+                          "kind": "hearings", "label": "Established",
+                          "sources": [{"link_text": "News outlet, 2027-01-13", "url": "https://example.org/news"}]}]
+    assert_rejected_unchanged(repo, frag)

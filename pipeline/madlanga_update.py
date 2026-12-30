@@ -48,6 +48,7 @@ sys.path.insert(0, str(HERE))
 import internal_markers  # noqa: E402
 import madlanga_schema as ms  # noqa: E402
 import privacy_names  # noqa: E402
+import madlanga_names  # noqa: E402
 
 DATA_REL = "data/madlanga.json"
 LOG_REL = "changes/SC-001-log.md"
@@ -209,26 +210,74 @@ def _norm(text: str) -> str:
     return re.sub(r"(?<=\d)[ ,](?=\d)", "", text or "")
 
 
+def _support_numbers(*texts) -> str:
+    return _norm(" | ".join(str(t) for t in texts if t is not None))
+
+
+def _missing_numbers(text, support) -> list:
+    return [n for n in _numbers(str(text or ""))
+            if not re.search(r"(?<!\d)" + re.escape(n) + r"(?!\d)", support)]
+
+
 def numbers_check(doc: dict) -> list:
+    """Every number in a highlight, witness claim, session summary, status text or note
+    must appear in supporting text (its source_note, or for summaries the day's own
+    highlights, dates, day number and totals)."""
     f = []
-    items = []
+    all_notes = []
     for s in doc.get("sessions", []):
-        for h in s.get("highlights", []) if isinstance(s, dict) else []:
-            items.append((h.get("id", "?"), h))
-    for w in doc.get("witnesses", []):
-        for i, c in enumerate(w.get("claims", []) if isinstance(w, dict) else []):
-            items.append((f"{w.get('id', '?')}.claims[{i}]", c))
-    for hid, h in items:
-        if not isinstance(h, dict):
+        if not isinstance(s, dict):
             continue
-        support = _norm(str(h.get("source_note", "")) + " " + str(h.get("quote", "")))
-        for n in _numbers(str(h.get("text", ""))):
-            if not re.search(r"(?<!\d)" + re.escape(n) + r"(?!\d)", support):
-                f.append(f"{hid}: number {n} does not appear in its source_note or quote")
+        hs = [h for h in s.get("highlights", []) if isinstance(h, dict)] if isinstance(s.get("highlights"), list) else []
+        for h in hs:
+            all_notes.append(str(h.get("source_note", "")))
+            support = _support_numbers(h.get("source_note", ""), h.get("quote", ""))
+            for n in _missing_numbers(h.get("text", ""), support):
+                f.append(f"{h.get('id', '?')}: number {n} does not appear in its source_note or quote")
+        day_support = _support_numbers(
+            s.get("date", ""), s.get("day", ""),
+            *[h.get("source_note", "") for h in hs], *[h.get("text", "") for h in hs],
+            json.dumps(doc.get("totals", {}), ensure_ascii=False))
+        for n in _missing_numbers(s.get("summary", ""), day_support):
+            f.append(f"day {s.get('day', '?')} summary: number {n} does not appear in the day's sources or dates")
+    for w in doc.get("witnesses", []):
+        if not isinstance(w, dict):
+            continue
+        for i, c in enumerate(w.get("claims", []) if isinstance(w.get("claims"), list) else []):
+            if not isinstance(c, dict):
+                continue
+            all_notes.append(str(c.get("source_note", "")))
+            support = _support_numbers(c.get("source_note", ""), c.get("quote", ""))
+            for n in _missing_numbers(c.get("text", ""), support):
+                f.append(f"{w.get('id', '?')}.claims[{i}]: number {n} does not appear in its source_note or quote")
+        if isinstance(w.get("response"), str):
+            pass
+    status = doc.get("commission", {}).get("status", {}) if isinstance(doc.get("commission"), dict) else {}
+    totals = doc.get("totals", {}) if isinstance(doc.get("totals"), dict) else {}
+    base = [json.dumps(totals, ensure_ascii=False), doc.get("refreshed", "")]
+    if isinstance(status, dict):
+        base += [status.get(k, "") for k in ("as_of", "next_sitting", "report_due")]
+        base += [x.get("link_text", "") + " " + x.get("url", "") for x in status.get("sources", []) if isinstance(x, dict)]
+    base += all_notes
+    for s in doc.get("sessions", []):
+        if isinstance(s, dict):
+            base += [s.get("date", ""), s.get("day", "")]
+    for m in doc.get("milestones", []) if isinstance(doc.get("milestones"), list) else []:
+        if isinstance(m, dict):
+            base.append(m.get("date", ""))
+    support = _support_numbers(*base)
+    if isinstance(status, dict):
+        for k in ("summary", "next_sitting_note", "report_due_note"):
+            for n in _missing_numbers(status.get(k, ""), support):
+                f.append(f"status {k}: number {n} does not appear in the status sources, dates or totals")
+    for i, note in enumerate(doc.get("notes", []) if isinstance(doc.get("notes"), list) else []):
+        for n in _missing_numbers(note, support):
+            f.append(f"notes[{i}]: number {n} does not appear in the dataset's sources, dates or totals")
     return f
 
 
 def label_check(doc: dict) -> list:
+    """Proven or Established, whatever the basis, needs a cited court or official finding."""
     f = []
     items = []
     for s in doc.get("sessions", []):
@@ -238,28 +287,77 @@ def label_check(doc: dict) -> list:
         for i, c in enumerate(w.get("claims", []) if isinstance(w, dict) else []):
             items.append((f"{w.get('id', '?')}.claims[{i}]", c))
     for hid, h in items:
-        if isinstance(h, dict) and h.get("basis") == "testimony" and h.get("label") in ms.ABOVE_ALLEGED:
-            fd = h.get("finding")
-            if not (isinstance(fd, dict) and isinstance(fd.get("sources"), list) and fd["sources"]):
-                f.append(f"{hid}: testimony labelled {h.get('label')} without a cited court or official finding")
+        if not isinstance(h, dict) or h.get("label") not in ms.ABOVE_ALLEGED:
+            continue
+        if ms.is_legacy_record(h):
+            continue
+        fd = h.get("finding")
+        if not (isinstance(fd, dict) and isinstance(fd.get("sources"), list) and fd["sources"]):
+            f.append(f"{hid}: {h.get('label')} without a cited court or official finding")
     return f
 
 
-def fetch_status(url: str, timeout: float) -> str:
-    """Return '200', an HTTP status such as '403' or '404', or 'timeout'."""
+MAX_BODY = 2_000_000
+
+
+def fetch_status(url: str, timeout: float):
+    """Return (status, body). status is '200', an HTTP status such as '403' or '404',
+    'timeout' or 'error'. body is the decoded page text for a 200 response."""
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT}, method="GET")
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return str(resp.status)
+            raw = resp.read(MAX_BODY)
+            charset = resp.headers.get_content_charset() or "utf-8"
+            return str(resp.status), raw.decode(charset, errors="replace")
     except urllib.error.HTTPError as exc:
-        return str(exc.code)
+        return str(exc.code), ""
     except (TimeoutError, urllib.error.URLError) as exc:
         reason = getattr(exc, "reason", exc)
         if isinstance(exc, TimeoutError) or isinstance(reason, TimeoutError) or "timed out" in str(reason):
-            return "timeout"
-        return "error"
+            return "timeout", ""
+        return "error", ""
     except Exception:
-        return "error"
+        return "error", ""
+
+
+def _split_fetch(result):
+    if isinstance(result, tuple):
+        return str(result[0]), str(result[1] or "")
+    return str(result), None
+
+
+GENERIC_TERMS = ("madlanga", "commission")
+TERM_STOP = frozenset({"the", "and", "witness", "protected", "commission", "madlanga", "public", "role",
+                       "businessman", "described", "political", "fixer", "suspended", "organised-crime",
+                       "detective", "officer", "retired", "hawks", "colonel", "second", "construction",
+                       "testified", "procedural", "sitting", "north", "west"})
+
+
+def key_terms(doc: dict, url: str) -> set:
+    """Terms a cited page should contain: 'madlanga', 'commission', plus name words of the
+    witnesses of every changed item that cites the URL."""
+    terms = set(GENERIC_TERMS)
+    sessions = list(doc.get("sessions", []))
+    for s in sessions:
+        if not isinstance(s, dict):
+            continue
+        cites = False
+        for h in s.get("highlights", []) if isinstance(s.get("highlights"), list) else []:
+            if isinstance(h, dict) and any(isinstance(x, dict) and x.get("url") == url for x in h.get("sources", [])):
+                cites = True
+        if not cites:
+            continue
+        for w in s.get("witnesses", []) if isinstance(s.get("witnesses"), list) else []:
+            if isinstance(w, dict):
+                for word in re.findall(r"[^\W\d_]+", str(w.get("name", ""))):
+                    if len(word) > 3 and word.lower() not in TERM_STOP:
+                        terms.add(word.lower())
+    return terms
+
+
+def relevant(body: str, terms: set) -> bool:
+    text = re.sub(r"<[^>]+>", " ", body or "").lower()
+    return any(t in text for t in terms)
 
 
 def sources_check(doc: dict, urls: list, timeout: float, fetcher=fetch_status) -> tuple:
@@ -271,8 +369,12 @@ def sources_check(doc: dict, urls: list, timeout: float, fetcher=fetch_status) -
         if not url.startswith("https://"):
             f.append(f"source is not https: {url}")
             continue
-        result = fetcher(url, timeout)
+        result, body = _split_fetch(fetcher(url, timeout))
         if result == "200":
+            if body is None:
+                f.append(f"source check returned no page content, so relevance cannot be checked: {url}")
+            elif not relevant(body, key_terms(doc, url)):
+                f.append(f"source page does not mention the commission or the day's witnesses: {url}")
             continue
         exc = exceptions.get(url)
         if result in ("403", "timeout") and exc and exc.get("result") == result:
@@ -349,10 +451,11 @@ def run_update(fragment_path: Path, repo: Path, dry_run=False, timeout=20.0, wri
 
         gates = [
             ("schema", lambda: ms.validate_madlanga(merged)),
+            ("internal dialogue", lambda: internal_markers.findings(dump(merged), DATA_REL, public=True)),
+            ("person-name allowlist", lambda: madlanga_names.findings_in_json(frag) + madlanga_names.findings_in_json(merged)),
             ("privacy_names", lambda: privacy_names.findings_in_json(merged)),
             ("label check", lambda: label_check(merged)),
             ("numbers check", lambda: numbers_check(merged)),
-            ("internal dialogue", lambda: internal_markers.findings(dump(merged), DATA_REL)),
         ]
         for name, fn in gates:
             fails = fn()

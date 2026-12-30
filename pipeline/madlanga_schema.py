@@ -10,6 +10,8 @@ without code changes. Any unknown field, bad label, missing source or dangling
 reference fails the gate.
 """
 import datetime as dt
+import hashlib
+import json
 import re
 
 from data_schemas import DATE_RE, LABELS, _fields
@@ -64,22 +66,146 @@ def _str(v) -> bool:
     return isinstance(v, str) and bool(v.strip())
 
 
+from urllib.parse import urlparse
+
+# Official-record domains (CAB-controlled; changing them is a normal change).
+OFFICIAL_RECORD_DOMAINS = ("gov.za", "parliament.gov.za", "criminaljusticecommission.org.za",
+                           "judiciary.org.za", "saflii.org")
+DATED_LINK_RE = re.compile(r", \d{4}-\d{2}-\d{2}$")
+FACT_WORDING_RE = re.compile(
+    r"\b(?:confirm(?:s|ed|ing)?|established fact|proved|proven|it is a fact|was found to|were found to)\b", re.I)
+QUOTE_RE = re.compile(r"[\"“‘][^\"“”‘’]+[\"”’]|(?<![A-Za-z])'[^']+'(?![A-Za-z])")
+ATTRIBUTION_RE = re.compile(r"\b(?:said|says|testified|told|stated|quoted|testimony|evidence)\b", re.I)
+LOWER_ALLEGED = ("Alleged", "Disputed")
+
+
+def is_official_record(url) -> bool:
+    if not isinstance(url, str) or not url.startswith("https://"):
+        return False
+    host = (urlparse(url).hostname or "").lower()
+    return any(host == d or host.endswith("." + d) for d in OFFICIAL_RECORD_DOMAINS)
+
+
+def finding_ok(fd, w, f, links) -> bool:
+    """A finding cites a court or official finding by source URL and date."""
+    if not _fields(fd, ("sources",), (), f"{w}.finding", f):
+        return False
+    links(fd, f"{w}.finding")
+    srcs = fd.get("sources")
+    if not isinstance(srcs, list) or not srcs:
+        f.append(f"{w}.finding: a finding must cite a source URL and date")
+        return False
+    ok = True
+    for s in srcs:
+        if not isinstance(s, dict):
+            ok = False
+            continue
+        if not is_official_record(s.get("url")):
+            f.append(f"{w}.finding: a finding must cite a court or official record")
+            ok = False
+        if not (isinstance(s.get("link_text"), str) and DATED_LINK_RE.search(s["link_text"])):
+            f.append(f"{w}.finding: a finding must carry the date of the finding")
+            ok = False
+    return ok
+
+
+def unquoted_fact_wording(text: str) -> bool:
+    """Fact-asserting wording outside a direct quote attributed to testimony."""
+    if not isinstance(text, str):
+        return False
+    spans = [(m.start(), m.end()) for m in QUOTE_RE.finditer(text)]
+    attributed = bool(ATTRIBUTION_RE.search(QUOTE_RE.sub(" ", text)))
+    for m in FACT_WORDING_RE.finditer(text):
+        inside = any(a < m.start() and m.end() <= b for a, b in spans)
+        if inside and attributed:
+            continue
+        return True
+    return False
+
+
+# Record-based highlights already on the page when the stricter label rules were
+# added. They describe procedural events recorded by the hearing archive, which is
+# not an official-record domain. An item is exempt only while its content is
+# byte-for-byte the reviewed content (SHA-256 of its canonical JSON). Any edit,
+# and every new item, must meet the current rules.
+LEGACY_RECORD_HASHES = frozenset({
+    "7b3df0b12ef7a59b8576f93ab68d80036ea72852c907f633c1df68bf188942c2",
+    "cfe870268dd92f7637e794179795421f6d194138cf9d6f7e77fc5dbf87506c91",
+    "9fff521be7a1e74cdd338af20dfc091964ff1d7fb98c74d1f030ae8e8b52eaa9",
+    "d23d0bae4d413e11d26fe6cea54c14bfd819fa855ff5105ac27cac39e5efac73",
+    "2e23da394e930988da10bc6d984a65dc53d1b546fbd0f286322d89abcfaa02a4",
+    "58111833f8eae5a1935ff654bf8ed850920980ae8db70bff85dff191dfe75cdc",
+    "4c77ba1169ac0e999bc4bb8001462a1c759811c0a087971c0f252154934253ed",
+    "25385a1b40f07a775b02ef43b9bda9128cc8227a94d8057fb7823705d4969937",
+    "201773d3e28e56a8ccdef239cb713292d176b8350aac095f855d2665e9fab04a",
+    "579167318c13574466b6eb2d589f531e75f2ab48f5226d97f94c6027cb13b70d",
+    "1ef6bc3d4f5e6fa966916d3fbdfcdf21c66541b53b6b1d9b8b3f38e67fb24fa4",
+    "21cf4b28b70c790c138753359f044c62cfa44101285cd6dceb107faba7b0fe23",
+    "41732b3813e8d8321e7b8f588bfca566f1ebeb6452eee80ecb4cc25c75b2ff75",
+    "0eb398c04f3aa4b94f265019ebfc195295c3016841bbf2e79faccdabb3b6f5c8",
+})
+
+
+def is_legacy_record(obj) -> bool:
+    blob = json.dumps(obj, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    return hashlib.sha256(blob).hexdigest() in LEGACY_RECORD_HASHES
+
+
 def basis_ok(obj, w, f, links):
-    """Testimony stays Alleged (or Disputed / Not established) unless a court or official finding is cited."""
+    """Labels above Alleged need a cited court or official finding; basis 'record' needs an
+    official record or a finding; Alleged and Disputed prose must not assert the claim as fact."""
     basis = obj.get("basis")
+    label = obj.get("label")
     if basis not in BASES:
         f.append(f"{w}: basis must be one of {list(BASES)}")
     if not _str(obj.get("source_note")):
         f.append(f"{w}: source_note must be a non-empty excerpt or note from the cited source")
+    legacy = is_legacy_record(obj)
+    has_finding = False
     if "finding" in obj:
-        fd = obj["finding"]
-        if not _fields(fd, ("sources",), (), f"{w}.finding", f):
-            return
-        links(fd, f"{w}.finding")
-        if basis != "testimony" or obj.get("label") not in ABOVE_ALLEGED:
-            f.append(f"{w}: finding is only used for testimony labelled Proven or Established")
-    elif basis == "testimony" and obj.get("label") in ABOVE_ALLEGED:
-        f.append(f"{w}: testimony labelled {obj.get('label')} needs a cited court or official finding")
+        has_finding = finding_ok(obj["finding"], w, f, links)
+        if label not in ABOVE_ALLEGED:
+            f.append(f"{w}: finding is only used for an item labelled Proven or Established")
+    if label in ABOVE_ALLEGED and "finding" not in obj and not legacy:
+        f.append(f"{w}: {label} needs a cited court or official finding with source URL and date")
+    if basis == "record" and not legacy:
+        srcs = obj.get("sources") if isinstance(obj.get("sources"), list) else []
+        official = any(isinstance(s, dict) and is_official_record(s.get("url")) for s in srcs)
+        if not (official or has_finding):
+            f.append(f"{w}: basis 'record' needs an official-record source or a cited finding")
+    if label in LOWER_ALLEGED:
+        for k in ("text", "source_note"):
+            if unquoted_fact_wording(obj.get(k)):
+                f.append(f"{w}: {k} states an {label} claim as fact")
+
+
+# Reporting links, milestones, status and report entries already on the page when the
+# stricter label rules were added, labelled Established from the hearing archive or news.
+# Exempt only while unchanged (content hash), as for the legacy record highlights.
+LEGACY_RECORD_ITEM_HASHES = frozenset({
+    "03ce037e93f6b26efc832432d84034246bcf3b3819971405569d76bba1dffc6a",
+    "90df2f7c638bf30fc8e6de3772e5c09777396601867b3fdca1365f7af1e9297c",
+    "67a4ddaa7803a82f2f076556aa85fb444817d1cc3e3b85c72aa7362947f17d91",
+})
+
+
+def record_item_ok(obj, w, f):
+    """Items without a basis field (status, milestones, reports, origin, reporting links):
+    Proven or Established needs an official-record source; Alleged or Disputed prose must
+    not state the claim as fact."""
+    if not isinstance(obj, dict):
+        return
+    label = obj.get("label")
+    if label in ABOVE_ALLEGED:
+        srcs = obj.get("sources") if isinstance(obj.get("sources"), list) else []
+        official = any(isinstance(s, dict) and is_official_record(s.get("url")) for s in srcs)
+        blob = json.dumps(obj, sort_keys=True, ensure_ascii=False).encode("utf-8")
+        if not official and hashlib.sha256(blob).hexdigest() not in LEGACY_RECORD_ITEM_HASHES:
+            f.append(f"{w}: {label} needs a court or official-record source")
+    if label in LOWER_ALLEGED:
+        for k in ("text", "summary", "title", "next_sitting_note", "report_due_note"):
+            if unquoted_fact_wording(obj.get(k)):
+                f.append(f"{w}: {k} states an {label} claim as fact")
 
 
 def validate_madlanga(doc) -> list:
@@ -152,6 +278,7 @@ def validate_madlanga(doc) -> list:
         if _fields(o, ORIGIN, (), f"{NAME}.commission.origin", f):
             text_item(o, ("text",), f"{NAME}.commission.origin")
             label_ok(o, f"{NAME}.commission.origin")
+            record_item_ok(o, f"{NAME}.commission.origin", f)
             links(o, f"{NAME}.commission.origin")
         tor = c["terms_of_reference"]
         if not isinstance(tor, list) or not tor or not all(_str(x) for x in tor):
@@ -175,6 +302,7 @@ def validate_madlanga(doc) -> list:
                     if not _date(r["date"]):
                         f.append(f"{w}: date must be a date")
                     label_ok(r, w)
+                    record_item_ok(r, w, f)
                     links(r, w)
         s = c["status"]
         if _fields(s, STATUS, (), f"{NAME}.commission.status", f):
@@ -190,6 +318,7 @@ def validate_madlanga(doc) -> list:
                 f.append(f"{w}: an adjourned commission needs next_sitting")
             text_item(s, ("next_sitting_note", "report_due_note", "summary"), w)
             label_ok(s, w)
+            record_item_ok(s, w, f)
             links(s, w)
 
     # milestones
@@ -207,12 +336,14 @@ def validate_madlanga(doc) -> list:
         if m["kind"] not in KINDS:
             f.append(f"{w}: kind must be one of {list(KINDS)}")
         label_ok(m, w)
+        record_item_ok(m, w, f)
         links(m, w)
 
     # sessions
     sessions = doc["sessions"]
     highlight_ids = set()
     days_seen = set()
+    dates_seen = set()
     if not isinstance(sessions, list) or not sessions:
         f.append(f"{NAME}: sessions must be a non-empty list")
         sessions = []
@@ -229,6 +360,10 @@ def validate_madlanga(doc) -> list:
             f.append(f"{w}: duplicate day {day}")
         else:
             days_seen.add(day)
+        if _date(s["date"]):
+            if s["date"] in dates_seen:
+                f.append(f"{w}: duplicate date {s['date']} (a sitting date already has a day)")
+            dates_seen.add(s["date"])
         if s["id"] != f"day-{day}":
             f.append(f"{w}: id must be 'day-<day>'")
         if not _date(s["date"]):
@@ -345,6 +480,7 @@ def validate_madlanga(doc) -> list:
             if not _str(ed["text"]):
                 f.append(f"{ew}: text must be non-empty text")
             label_ok(ed, ew)
+            record_item_ok(ed, ew, f)
             links(ed, ew)
 
     tot = doc["totals"]

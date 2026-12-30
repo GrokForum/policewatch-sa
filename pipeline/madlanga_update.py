@@ -16,7 +16,8 @@ data/madlanga.json, then runs every SC-001 gate:
      court or official finding
   6. numbers check: every number in a highlight or witness claim appears in
      its source_note (or quote)
-  7. sources check: every source of the changed entries is https and answers
+  7. sources check: every source of the changed entries, including findings and
+     other nested entries, is https and answers
      HTTP 200; a 403 or timeout passes only with a recorded exception in
      data/madlanga.json "source_exceptions"
   8. internal-dialogue check on the merged dataset
@@ -145,8 +146,25 @@ def _upsert(lst, items, key):
             lst.append(item)
 
 
+def collect_source_urls(value) -> list:
+    """Every source URL in a value, at any depth, including findings."""
+    found = []
+    if isinstance(value, dict):
+        for k, child in value.items():
+            if k == "url":
+                if isinstance(child, str):
+                    found.append(child)
+            else:
+                found.extend(collect_source_urls(child))
+    elif isinstance(value, list):
+        for child in value:
+            found.extend(collect_source_urls(child))
+    return found
+
+
 def merge(doc: dict, frag: dict) -> tuple:
     """Return (merged_doc, subject, changed_urls). Raises UpdateError on duplicates."""
+    before = doc
     doc = copy.deepcopy(doc)
     _add_sources(doc, frag.get("sources"))
     if "source_exceptions" in frag:
@@ -157,7 +175,6 @@ def merge(doc: dict, frag: dict) -> tuple:
         doc["commission"]["status"] = frag["status"]
     _upsert(doc["milestones"], frag.get("milestones"), "date")
     doc["milestones"].sort(key=lambda m: m.get("date", "") if isinstance(m, dict) else "")
-    changed = []
     if frag["kind"] == "session":
         s = frag["session"]
         day = s.get("day") if isinstance(s, dict) else None
@@ -175,17 +192,23 @@ def merge(doc: dict, frag: dict) -> tuple:
         _upsert(doc["witnesses"], frag.get("witnesses"), "id")
         _upsert(doc["chains"], frag.get("chains"), "id")
         subject = f"madlanga: session {s.get('date')} (day {day})"
-        if isinstance(s, dict):
-            for h in s.get("highlights", []) if isinstance(s.get("highlights"), list) else []:
-                if isinstance(h, dict):
-                    changed += [x.get("url") for x in h.get("sources", []) if isinstance(x, dict)]
     else:
         subject = f"madlanga: status {frag['date']}"
-        st = doc["commission"]["status"]
-        if isinstance(st, dict):
-            changed += [x.get("url") for x in st.get("sources", []) if isinstance(x, dict)]
+    changed = []
+    for key, value in frag.items():
+        if key not in ("sources", "source_exceptions"):
+            changed += collect_source_urls(value)
+    # New catalogue entries and new or changed exceptions are changed entries too.
+    known = set(collect_source_urls(before.get("sources", [])))
+    changed += [u for u in collect_source_urls(frag.get("sources", [])) if u not in known]
+    old_exceptions = before.get("source_exceptions", [])
+    new_exceptions = frag.get("source_exceptions", [])
+    if isinstance(new_exceptions, list):
+        for exc in new_exceptions:
+            if not isinstance(old_exceptions, list) or exc not in old_exceptions:
+                changed += collect_source_urls(exc)
     doc["refreshed"] = frag["refreshed"]
-    return doc, subject, sorted({u for u in changed if isinstance(u, str)})
+    return doc, subject, sorted(set(changed))
 
 
 def dump(doc: dict) -> str:
@@ -337,21 +360,17 @@ def key_terms(doc: dict, url: str) -> set:
     """Terms a cited page should contain: 'madlanga', 'commission', plus name words of the
     witnesses of every changed item that cites the URL."""
     terms = set(GENERIC_TERMS)
-    sessions = list(doc.get("sessions", []))
-    for s in sessions:
-        if not isinstance(s, dict):
-            continue
-        cites = False
-        for h in s.get("highlights", []) if isinstance(s.get("highlights"), list) else []:
-            if isinstance(h, dict) and any(isinstance(x, dict) and x.get("url") == url for x in h.get("sources", [])):
-                cites = True
-        if not cites:
-            continue
-        for w in s.get("witnesses", []) if isinstance(s.get("witnesses"), list) else []:
-            if isinstance(w, dict):
-                for word in re.findall(r"[^\W\d_]+", str(w.get("name", ""))):
-                    if len(word) > 3 and word.lower() not in TERM_STOP:
-                        terms.add(word.lower())
+    names = []
+    for s in doc.get("sessions", []):
+        if isinstance(s, dict) and url in collect_source_urls(s):
+            names += [w.get("name", "") for w in s.get("witnesses", []) if isinstance(w, dict)]
+    for w in doc.get("witnesses", []):
+        if isinstance(w, dict) and url in collect_source_urls(w):
+            names.append(w.get("name", ""))
+    for name in names:
+        for word in re.findall(r"[^\W\d_]+", str(name)):
+            if len(word) > 3 and word.lower() not in TERM_STOP:
+                terms.add(word.lower())
     return terms
 
 

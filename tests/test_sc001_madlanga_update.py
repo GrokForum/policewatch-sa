@@ -488,3 +488,219 @@ def test_new_milestone_established_from_news_is_blocked(tmp_path):
                           "kind": "hearings", "label": "Established",
                           "sources": [{"link_text": "News outlet, 2027-01-13", "url": "https://example.org/news"}]}]
     assert_rejected_unchanged(repo, frag)
+
+# ---------------------------------------------------------------- every source of every changed entry
+
+GOV_MISSING = "https://www.gov.za/missing-finding"
+ENTRY_TYPES = ("highlight", "status-in-session", "totals", "witness", "chain", "milestone", "finding", "witness-finding")
+
+
+@pytest.fixture(scope="module")
+def source_repo(tmp_path_factory):
+    """One copied repository for rejected updates; register the tested URL in advance so
+    the fragment itself does not add it to the sources list."""
+    repo = make_repo(tmp_path_factory.mktemp("sources"))
+    data = repo / "data" / "madlanga.json"
+    doc = json.loads(data.read_text(encoding="utf-8"))
+    doc["sources"].append({"name": "South African Government", "url": GOV_MISSING, "published": "2027-01-13"})
+    doc["sources"].sort(key=lambda s: s["url"])
+    data.write_text(mu.dump(doc), encoding="utf-8")
+    (repo / "build" / "site").mkdir(parents=True, exist_ok=True)
+    (repo / "build" / "site" / "existing.html").write_text("existing build", encoding="utf-8")
+    return repo
+
+
+def with_entry_source(repo, kind):
+    doc = json.loads((repo / "data" / "madlanga.json").read_text(encoding="utf-8"))
+    frag = fragment()
+    link = [{"link_text": "South African Government, 2027-01-13", "url": GOV_MISSING}]
+    h = frag["session"]["highlights"][0]
+    if kind == "highlight":
+        h["sources"].append(copy.deepcopy(link[0]))
+    elif kind == "status-in-session":
+        frag["status"] = copy.deepcopy(doc["commission"]["status"])
+        frag["status"].update(label="Proven", sources=link)
+    elif kind == "totals":
+        frag["totals"] = copy.deepcopy(doc["totals"])
+        frag["totals"]["sources"] = link
+    elif kind == "witness":
+        w = copy.deepcopy(doc["witnesses"][0])
+        w["claims"][0]["sources"] = link
+        frag["witnesses"] = [w]
+    elif kind == "chain":
+        frag["chains"] = [{
+            "id": doc["chains"][0]["id"],
+            "title": doc["chains"][0]["title"],
+            "description": doc["chains"][0]["description"],
+            "nodes": copy.deepcopy(doc["chains"][0]["nodes"][:2]),
+            "edges": [{
+                "from": doc["chains"][0]["nodes"][0]["id"],
+                "to": doc["chains"][0]["nodes"][1]["id"],
+                "text": "reported to",
+                "label": "Proven",
+                "sources": link,
+            }],
+        }]
+    elif kind == "milestone":
+        m = copy.deepcopy(doc["milestones"][-1])
+        m.update(label="Proven", sources=link)
+        frag["milestones"] = [m]
+    elif kind == "finding":
+        h.update(label="Proven", finding={"sources": link})
+    elif kind == "witness-finding":
+        w = copy.deepcopy(doc["witnesses"][0])
+        w["claims"][0].update(label="Proven", finding={"sources": link})
+        frag["witnesses"] = [w]
+    else:
+        raise AssertionError(kind)
+    return frag
+
+
+def assert_entry_rejected(repo, kind, response, needle, frag=None):
+    frag = with_entry_source(repo, kind) if frag is None else frag
+    fetched = []
+
+    def fetcher(url, timeout):
+        fetched.append(url)
+        return response if url == GOV_MISSING else OK(url, timeout)
+
+    assert_rejected_unchanged(repo, frag, fetcher=fetcher, needle=needle)
+    assert GOV_MISSING in fetched
+    assert fetched.count(GOV_MISSING) == 1
+
+
+DEAD = ("404", "")
+
+
+def test_highlight_dead_source_is_blocked(source_repo):
+    assert_entry_rejected(source_repo, "highlight", DEAD, f"source did not answer HTTP 200 (404): {GOV_MISSING}")
+
+
+def test_status_in_session_dead_source_is_blocked(source_repo):
+    assert_entry_rejected(source_repo, "status-in-session", DEAD, f"source did not answer HTTP 200 (404): {GOV_MISSING}")
+
+
+def test_totals_dead_source_is_blocked(source_repo):
+    assert_entry_rejected(source_repo, "totals", DEAD, f"source did not answer HTTP 200 (404): {GOV_MISSING}")
+
+
+def test_witness_dead_source_is_blocked(source_repo):
+    assert_entry_rejected(source_repo, "witness", DEAD, f"source did not answer HTTP 200 (404): {GOV_MISSING}")
+
+
+def test_chain_dead_source_is_blocked(source_repo):
+    assert_entry_rejected(source_repo, "chain", DEAD, f"source did not answer HTTP 200 (404): {GOV_MISSING}")
+
+
+def test_milestone_dead_source_is_blocked(source_repo):
+    assert_entry_rejected(source_repo, "milestone", DEAD, f"source did not answer HTTP 200 (404): {GOV_MISSING}")
+
+
+def test_proven_claim_with_only_a_dead_gov_finding_is_blocked(source_repo):
+    frag = with_entry_source(source_repo, "finding")
+    h = frag["session"]["highlights"][0]
+    h.update(basis="record")
+    assert h["label"] == "Proven"
+    assert [x["url"] for x in h["finding"]["sources"]] == [GOV_MISSING]
+    assert_entry_rejected(source_repo, "finding", DEAD, f"FAIL sources check\nsource did not answer HTTP 200 (404): {GOV_MISSING}", frag=frag)
+
+
+def test_witness_claim_finding_dead_source_is_blocked(source_repo):
+    assert_entry_rejected(source_repo, "witness-finding", DEAD, f"source did not answer HTTP 200 (404): {GOV_MISSING}")
+
+
+@pytest.mark.parametrize("kind", ("totals", "milestones"))
+def test_status_update_attached_dead_source_is_blocked(source_repo, kind):
+    doc = json.loads((source_repo / "data" / "madlanga.json").read_text(encoding="utf-8"))
+    if kind == "totals":
+        entry = with_entry_source(source_repo, "totals")["totals"]
+    else:
+        entry = with_entry_source(source_repo, "milestone")["milestones"]
+    status = copy.deepcopy(doc["commission"]["status"])
+    frag = {"kind": "status", "date": "2027-01-13", "refreshed": "2027-01-13", "status": status, kind: entry}
+    assert_entry_rejected(source_repo, kind, DEAD, f"source did not answer HTTP 200 (404): {GOV_MISSING}", frag=frag)
+
+
+@pytest.mark.parametrize("kind", ENTRY_TYPES)
+@pytest.mark.parametrize("response,needle", [
+    (("200", "<html>Welcome to our homepage</html>"), "does not mention"),
+    (("403", ""), "source did not answer HTTP 200 (403)"),
+    (("timeout", ""), "source did not answer HTTP 200 (timeout)"),
+])
+def test_relevance_and_exception_rules_apply_to_every_entry(source_repo, kind, response, needle):
+    assert_entry_rejected(source_repo, kind, response, needle)
+
+
+@pytest.mark.parametrize("kind", ("sources", "source_exceptions"))
+def test_new_source_list_entry_or_exception_with_dead_url_is_blocked(source_repo, kind):
+    frag = fragment()
+    if kind == "sources":
+        frag["sources"].append({"name": "South African Government", "url": "https://www.gov.za/another-missing-record", "published": None})
+        target = "https://www.gov.za/another-missing-record"
+    else:
+        frag["source_exceptions"] = [{"url": GOV_MISSING, "result": "403", "reason": "Source returned 403; checked manually.", "recorded": "2027-01-13"}]
+        target = GOV_MISSING
+    fetched = []
+
+    def fetcher(url, timeout):
+        fetched.append(url)
+        return DEAD if url == target else OK(url, timeout)
+
+    assert_rejected_unchanged(source_repo, frag, fetcher=fetcher, needle=f"source did not answer HTTP 200 (404): {target}")
+    assert target in fetched
+
+
+def test_recorded_exception_does_not_allow_a_dead_finding(source_repo):
+    frag = with_entry_source(source_repo, "finding")
+    frag["source_exceptions"] = [{"url": GOV_MISSING, "result": "403", "reason": "Source returned 403; checked manually.", "recorded": "2027-01-13"}]
+    assert_entry_rejected(source_repo, "finding", DEAD, f"source did not answer HTTP 200 (404): {GOV_MISSING}", frag=frag)
+
+
+def all_entries_fragment(repo):
+    frag = fragment()
+    for kind in ENTRY_TYPES:
+        part = with_entry_source(repo, kind)
+        for key in ("status", "totals", "witnesses", "chains", "milestones"):
+            if key in part:
+                frag[key] = copy.deepcopy(part[key])
+        if kind == "finding":
+            frag["session"]["highlights"][0].update(
+                label="Proven", finding=copy.deepcopy(part["session"]["highlights"][0]["finding"]))
+    frag["witnesses"] = with_entry_source(repo, "witness-finding")["witnesses"]
+    return frag
+
+
+@pytest.mark.parametrize("result", ("200", "403", "timeout"))
+def test_all_entry_sources_pass_with_relevant_page_or_recorded_exception(source_repo, result):
+    frag = all_entries_fragment(source_repo)
+    if result != "200":
+        frag["source_exceptions"] = [{"url": GOV_MISSING, "result": result, "reason": "Source unavailable; checked manually.", "recorded": "2027-01-13"}]
+    fetched = []
+
+    def fetcher(url, timeout):
+        fetched.append(url)
+        if url == GOV_MISSING and result != "200":
+            return result, ""
+        return OK(url, timeout)
+
+    fp = source_repo.parent / "fragment.json"
+    fp.write_text(json.dumps(frag, ensure_ascii=False), encoding="utf-8")
+    before = snapshot(source_repo)
+    code, report, _ = mu.run_update(fp, source_repo, dry_run=True, fetcher=fetcher, skip_slow=True)
+    assert code == 0, "\n".join(report)
+    assert fetched.count(GOV_MISSING) == 1
+    assert snapshot(source_repo) == before
+
+
+def test_nested_finding_and_witness_sources_use_witness_names_for_relevance(source_repo):
+    doc = json.loads((source_repo / "data" / "madlanga.json").read_text(encoding="utf-8"))
+    w = copy.deepcopy(doc["witnesses"][0])
+    w["claims"][0]["sources"] = [{"link_text": "South African Government, 2027-01-13", "url": GOV_MISSING}]
+    doc["witnesses"][0] = w
+    assert mu.relevant("Firoz Cachalia spoke.", mu.key_terms(doc, GOV_MISSING))
+
+    doc = json.loads((source_repo / "data" / "madlanga.json").read_text(encoding="utf-8"))
+    s = doc["sessions"][0]
+    s["witnesses"] = [{"name": "Firoz Cachalia", "role": "Acting Minister of Police"}]
+    s["highlights"][0]["finding"] = {"sources": [{"link_text": "South African Government, 2027-01-13", "url": GOV_MISSING}]}
+    assert mu.relevant("Firoz Cachalia spoke.", mu.key_terms(doc, GOV_MISSING))

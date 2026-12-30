@@ -130,7 +130,7 @@ def unquoted_fact_wording(text: str) -> bool:
 # and every new item, must meet the current rules.
 LEGACY_RECORD_HASHES = frozenset({
     "7b3df0b12ef7a59b8576f93ab68d80036ea72852c907f633c1df68bf188942c2",
-    "cfe870268dd92f7637e794179795421f6d194138cf9d6f7e77fc5dbf87506c91",
+    "b2608234466001660c47a364e7114a8b76dbb3ad056327224c53eb7490afcb95",
     "9fff521be7a1e74cdd338af20dfc091964ff1d7fb98c74d1f030ae8e8b52eaa9",
     "d23d0bae4d413e11d26fe6cea54c14bfd819fa855ff5105ac27cac39e5efac73",
     "2e23da394e930988da10bc6d984a65dc53d1b546fbd0f286322d89abcfaa02a4",

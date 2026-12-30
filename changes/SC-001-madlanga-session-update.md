@@ -46,6 +46,7 @@ If a gate cannot run (for example gitleaks is missing), the update fails.
 - The person-name check is pattern-based. A lower-case name whose words are all ordinary vocabulary words, with no naming cue before it, may not be recognised as a name. A private person who shares a surname with a listed public figure is not distinguished from that public figure. A new place, organisation or outlet that is not yet on the non-person list blocks the update until that list is changed through CAB.
 - The label check reads fields and wording. It cannot tell whether a cited official record actually supports the claim, and it cannot catch every way of stating an allegation as fact.
 - The relevance check is heuristic: a page that mentions "commission" for an unrelated reason passes, and a relevant page that uses other wording is blocked.
+- There is no automated second pass yet: the gates run when `pipeline/madlanga_update.py` applies the update, and they are not automatically re-run on the committed update before deployment.
 - A source page can change or be removed after the check. The check records only what the page showed at the time.
 - The numbers check confirms that a number appears in the supporting text; it does not confirm that the number is used correctly.
 - The legacy exemption keeps fourteen earlier record-based highlights valid only while they are unchanged.
@@ -54,7 +55,7 @@ If a gate cannot run (for example gitleaks is missing), the update fails.
 
 ## Review
 
-Each update gets an automated second pass: the gates are re-run on the committed update before it is deployed. The process matures toward fully automated publishing as the gates prove reliable. Updates are not held for a person to read each one.
+The process matures toward fully automated publishing as the gates prove reliable. Updates are not held for a person to read each one.
 
 ## Incidents
 

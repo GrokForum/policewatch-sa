@@ -20,6 +20,7 @@ Add a Madlanga Commission section, "Who polices the police?", that readers who d
 - `pipeline/groundwork.py`: adds `/madlanga/` to `sitemap.xml` and `llms.txt`, and the dataset to `manifest.json`.
 - `pipeline/internal_markers.py` (new) and `pipeline/site_gate.py`: fail on internal dialogue in built files and in public repository documents (README, STATUS, COMMERCIAL, `changes/*.md`, `docs/`). `/madlanga/` is a required page, and its source links use the `<outlet>, <date>` link text.
 - `README.md`, `changes/RFC-001-scoping.md`, `changes/RFC-004-shared-groundwork.md`, the RFC-005 change record, `changes/RFC-006-footer-retraction-wording.md`, `changes/RFC-007-footer-style-continuity.md`: internal approval short-hand and a chat message id replaced with neutral wording.
+- `pipeline/madlanga_names.py` (new): person-name allowlist and masking check for `data/madlanga.json`.
 - `pipeline/madlanga_update.py` (new), `changes/SC-001-madlanga-session-update.md` (new), `changes/SC-001-log.md` (new), `tests/test_sc001_madlanga_update.py` (new).
 - `pipeline/pw_common.py`: internal approval short-hand removed from a comment.
 - `tests/test_rfc008_madlanga.py` (new); expected page, sitemap and dataset counts updated in `tests/test_site_gate.py`, the IPID and station scorecard expansion tests and `tests/test_rfc007_footer_style.py`.
@@ -87,7 +88,7 @@ Internal approval short-hand and a chat message id were replaced with neutral wo
 
 ## Rollback
 
-Revert the merge commit, or reset the branch to `2ef0f96592989fb4c0d7c0a6ee45b5579544eead`.
+Forward revert: run `git revert` on the merge commit (the commit created when this change is merged into `main`), through a new pull request. This restores the previous content in a new commit without rewriting history and keeps later changes, including the required pull-request check.
 
 ## Seen, not touched
 

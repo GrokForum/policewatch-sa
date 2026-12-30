@@ -1,4 +1,4 @@
-"""Internal-dialogue check for public surfaces (owner rule of 29 Dec 2026).
+"""Check that public pages and documents use wording intended for readers.
 
 Public pages and repository documents must not carry internal dialogue: agent,
 bot or review names in a role position, transfer-note wording, request ids such as

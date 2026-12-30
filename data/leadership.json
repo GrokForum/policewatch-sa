@@ -68,6 +68,21 @@
       "name": "TimesLIVE: Mchunu pushes back against ad hoc committee provisional report",
       "url": "https://www.timeslive.co.za/politics/2026-12-09-no-crime-specified-mchunu-pushes-back-against-flawed-ad-hoc-committee-provisional-report/",
       "published": "2026-12-09"
+    },
+    {
+      "name": "Mail & Guardian: Sibiya quits SAPS during disciplinary hearing",
+      "url": "https://mg.co.za/news/south-africa/2026-10-12-sibiya-quits-saps-during-disciplinary-hearing/",
+      "published": "2026-10-12"
+    },
+    {
+      "name": "The Citizen: Shadrack Sibiya resigns from Saps",
+      "url": "https://www.citizen.co.za/news/shadrack-sibiya-resignation-saps/",
+      "published": "2026-10-12"
+    },
+    {
+      "name": "BBC News: South Africa's deputy police chief resigns",
+      "url": "https://www.bbc.co.uk/news/articles/c8wy9d940pyko",
+      "published": "2026-10-12"
     }
   ],
   "people": [
@@ -298,12 +313,16 @@
     {
       "person": "Lt-Gen Shadrack Sibiya",
       "role": "Former Deputy National Commissioner of Police (Crime Detection)",
-      "status": "Suspended in July 2025. Resigned on 12 Oct 2026 during a disciplinary hearing; SAPS said his employment was terminated with immediate effect and regarded the departure as a dishonourable discharge because a disciplinary case was pending. He faces separate criminal charges, which he denies.",
+      "status": "Placed on special leave in July 2025 and suspended in September 2025. Resigned on 12 Oct 2026 at the start of a disciplinary hearing; SAPS said his employment was terminated with immediate effect and regarded his departure as a dishonourable discharge because his disciplinary case was ongoing. He faces separate criminal charges, which he denies.",
       "status_short": "Left SAPS on 12 Oct 2026",
       "label": "Established",
       "events": [
         {
           "date": "2025-07",
+          "what": "Placed on special leave."
+        },
+        {
+          "date": "2025-09",
           "what": "Suspended."
         },
         {
@@ -312,6 +331,18 @@
         }
       ],
       "sources": [
+        {
+          "link_text": "Mail & Guardian, 2026-10-12",
+          "url": "https://mg.co.za/news/south-africa/2026-10-12-sibiya-quits-saps-during-disciplinary-hearing/"
+        },
+        {
+          "link_text": "The Citizen, 2026-10-12",
+          "url": "https://www.citizen.co.za/news/shadrack-sibiya-resignation-saps/"
+        },
+        {
+          "link_text": "BBC News, 2026-10-12",
+          "url": "https://www.bbc.co.uk/news/articles/c8wy9d940pyko"
+        },
         {
           "link_text": "Madlanga Commission archive (independent), undated",
           "url": "https://madlangacommission.co.za/witnesses/shadrack-sibiya"

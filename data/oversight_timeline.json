@@ -88,6 +88,51 @@
       "name": "allAfrica (Scrolla): Mchunu awaits commission report",
       "url": "https://allafrica.com/stories/202612180094.html",
       "published": "2026-12-18"
+    },
+    {
+      "name": "Daily Maverick: Madlanga Commission hearing disrupted on first day of Batohi's evidence",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-09-destroy-their-system-man-disrupts-madlanga-commission-forced-out-while-shouting/",
+      "published": "2026-12-09"
+    },
+    {
+      "name": "SABC News: Madlanga Commission of Inquiry Day 204 | 09 December 2026",
+      "url": "https://www.youtube.com/watch?v=HHd_pUp3yJU",
+      "published": "2026-12-09"
+    },
+    {
+      "name": "Daily Maverick: Batohi continues her evidence at the Madlanga Commission",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-10-too-drastic-for-me-to-refer-defiant-johnson-to-the-president-batohi/",
+      "published": "2026-12-10"
+    },
+    {
+      "name": "EWN: Madlanga Commission hears convicted Metro police officers continue earning salary while incarcerated",
+      "url": "https://www.ewn.co.za/madlanga-commission-hears-convicted-metro-police-officers-continue-earning-salary-while-incarcerated/",
+      "published": "2026-12-10"
+    },
+    {
+      "name": "SABC News: Madlanga Commission of Inquiry Day 205 | 10 December 2026",
+      "url": "https://www.youtube.com/watch?v=l0-9qqqA030",
+      "published": "2026-12-10"
+    },
+    {
+      "name": "Mail & Guardian: Ntshavheni testifies before the Madlanga Commission",
+      "url": "https://mg.co.za/news/south-africa/2026-12-11-inspector-general-of-intelligence-over-reached-in-probe-of-crime-intelligence-boss-ntshavheni-says/",
+      "published": "2026-12-11"
+    },
+    {
+      "name": "SABC News: Madlanga Commission of Inquiry Day 206 | 11 December 2026",
+      "url": "https://www.youtube.com/watch?v=ppxA-5E8omY",
+      "published": "2026-12-11"
+    },
+    {
+      "name": "Daily Maverick: Mothibi gives evidence to the Madlanga Commission on Idac",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-14-mothibi-details-how-idac-rogue-ness-under-johnson-sullied-sas-anti-corruption-turning-point/",
+      "published": "2026-12-14"
+    },
+    {
+      "name": "SABC News: Madlanga Commission of Inquiry Day 207 | 14 December 2026",
+      "url": "https://www.youtube.com/watch?v=rCBWd2zm8uc",
+      "published": "2026-12-14"
     }
   ],
   "deadlines": [
@@ -177,10 +222,18 @@
       "event_date": "2026-12-09",
       "date_note": null,
       "body": "Madlanga Commission",
-      "event": "Day 204: former head of the National Prosecuting Authority, Adv Shamila Batohi began her evidence. A man disrupted the hearing and the chairperson cleared the room.",
+      "event": "Day 204: former head of the National Prosecuting Authority, Adv Shamila Batohi, began her evidence. A man disrupted the hearing, bringing it to a halt.",
       "label": "Established",
       "responses": [],
       "sources": [
+        {
+          "link_text": "Daily Maverick, 2026-12-09",
+          "url": "https://www.dailymaverick.co.za/article/2026-12-09-destroy-their-system-man-disrupts-madlanga-commission-forced-out-while-shouting/"
+        },
+        {
+          "link_text": "SABC News Day 204, 2026-12-09",
+          "url": "https://www.youtube.com/watch?v=HHd_pUp3yJU"
+        },
         {
           "link_text": "Madlanga Commission archive (independent) Day 204, 2026-12-09",
           "url": "https://madlangacommission.co.za/hearings/day-204"
@@ -196,6 +249,18 @@
       "responses": [],
       "sources": [
         {
+          "link_text": "Daily Maverick, 2026-12-10",
+          "url": "https://www.dailymaverick.co.za/article/2026-12-10-too-drastic-for-me-to-refer-defiant-johnson-to-the-president-batohi/"
+        },
+        {
+          "link_text": "EWN, 2026-12-10",
+          "url": "https://www.ewn.co.za/madlanga-commission-hears-convicted-metro-police-officers-continue-earning-salary-while-incarcerated/"
+        },
+        {
+          "link_text": "SABC News Day 205, 2026-12-10",
+          "url": "https://www.youtube.com/watch?v=l0-9qqqA030"
+        },
+        {
           "link_text": "Madlanga Commission archive (independent) Day 205, 2026-12-10",
           "url": "https://madlangacommission.co.za/hearings/day-205"
         }
@@ -209,6 +274,14 @@
       "label": "Established",
       "responses": [],
       "sources": [
+        {
+          "link_text": "Mail & Guardian, 2026-12-11",
+          "url": "https://mg.co.za/news/south-africa/2026-12-11-inspector-general-of-intelligence-over-reached-in-probe-of-crime-intelligence-boss-ntshavheni-says/"
+        },
+        {
+          "link_text": "SABC News Day 206, 2026-12-11",
+          "url": "https://www.youtube.com/watch?v=ppxA-5E8omY"
+        },
         {
           "link_text": "Madlanga Commission archive (independent) Day 206, 2026-12-11",
           "url": "https://madlangacommission.co.za/hearings/day-206"
@@ -267,6 +340,14 @@
       "label": "Established",
       "responses": [],
       "sources": [
+        {
+          "link_text": "Daily Maverick, 2026-12-14",
+          "url": "https://www.dailymaverick.co.za/article/2026-12-14-mothibi-details-how-idac-rogue-ness-under-johnson-sullied-sas-anti-corruption-turning-point/"
+        },
+        {
+          "link_text": "SABC News Day 207, 2026-12-14",
+          "url": "https://www.youtube.com/watch?v=rCBWd2zm8uc"
+        },
         {
           "link_text": "Madlanga Commission archive (independent) Day 207, 2026-12-14",
           "url": "https://madlangacommission.co.za/hearings/day-207"

@@ -39,6 +39,16 @@
       "name": "Madlanga Commission archive (independent): Day 208 hearing (15 Dec 2026)",
       "url": "https://madlangacommission.co.za/hearings/day-208",
       "published": "2026-12-15"
+    },
+    {
+      "name": "Mail & Guardian: Ntshavheni testifies before the Madlanga Commission",
+      "url": "https://mg.co.za/news/south-africa/2026-12-11-inspector-general-of-intelligence-over-reached-in-probe-of-crime-intelligence-boss-ntshavheni-says/",
+      "published": "2026-12-11"
+    },
+    {
+      "name": "SABC News: Madlanga Commission of Inquiry Day 206 | 11 December 2026",
+      "url": "https://www.youtube.com/watch?v=ppxA-5E8omY",
+      "published": "2026-12-11"
     }
   ],
   "links": [
@@ -103,11 +113,19 @@
       "link_id": "pw-link-04",
       "person": "Khumbudzo Ntshavheni",
       "role": "Minister in the Presidency",
-      "link_summary": "Gave evidence before the Madlanga Commission on Day 206 (11 Dec 2026) during its inquiry into criminal infiltration and political interference in policing.",
+      "link_summary": "Testified before the Madlanga Commission on Day 206 (11 Dec 2026). The commission is investigating allegations of criminality, political interference and corruption in the criminal justice system.",
       "response": "Testified directly before the commission on 11 Dec 2026.",
       "label": "Established",
       "event_date": "2026-12-11",
       "sources": [
+        {
+          "link_text": "Mail & Guardian, 2026-12-11",
+          "url": "https://mg.co.za/news/south-africa/2026-12-11-inspector-general-of-intelligence-over-reached-in-probe-of-crime-intelligence-boss-ntshavheni-says/"
+        },
+        {
+          "link_text": "SABC News Day 206, 2026-12-11",
+          "url": "https://www.youtube.com/watch?v=ppxA-5E8omY"
+        },
         {
           "link_text": "Madlanga Commission archive (independent) Day 206, 2026-12-11",
           "url": "https://madlangacommission.co.za/hearings/day-206"

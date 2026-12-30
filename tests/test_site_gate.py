@@ -233,8 +233,8 @@ def test_empty_site_fails(tmp_path):
 def test_missing_privacy_rule_fails(site):
     rule = PRIVACY_RULES[3]
     import html
-    rewrite(site, "privacy/index.html", lambda t: t.replace(f"<li>{html.escape(rule, quote=True)}</li>\n", ""))
-    assert html.escape(rule, quote=True) not in (site / "privacy/index.html").read_text()
+    rewrite(site, "privacy/index.html", lambda t: t.replace(f"<li>{rule}</li>\n", ""))
+    assert rule not in (site / "privacy/index.html").read_text()
     assert run(site) == 1
 
 

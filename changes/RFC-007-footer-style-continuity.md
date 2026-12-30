@@ -1,6 +1,6 @@
 # RFC-007: Shared watch-site footer style continuity
 
-**Status:** PENDING REVIEW. Merge and publish require the owner's explicit named GO.
+**Status:** PENDING REVIEW. Merge and publish require the owner's explicit approval.
 **Environment:** DEV (branch `style/footer-licence-lines`, draft pull request).
 **Rollback base:** `c4828c8437372b42b996a47f17f78629a1dce31c` (RFC-006 on `main`).
 **Date:** 29 Dec 2026 (Africa/Johannesburg).

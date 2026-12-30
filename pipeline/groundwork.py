@@ -25,7 +25,7 @@ SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 SHA1_RE = re.compile(r"^[0-9a-f]{40}$")
 
 SITEMAP_PATHS = ("/", "/stations/", "/firearms/", "/fleet/", "/performance/", "/scorecard/",
-                 "/ipid/", "/oversight/", "/leadership/", "/method/", "/privacy/")
+                 "/ipid/", "/oversight/", "/madlanga/", "/leadership/", "/method/", "/privacy/")
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 
 LLMS_STATUS = "Status: DRAFT (not indexed; robots.txt Disallow: /; noindex, nofollow)"
@@ -50,6 +50,7 @@ DATASETS = (
     ("ipid_oversight", "ipid_oversight.json", "IPID 2025/26 oversight statistics (Annual Report, Vote 24)"),
     ("station_scorecard", "station_scorecard.json", "Station scorecard pilot: top-30 murder stations joined with firearm losses and satellites"),
     ("politician_links", "politician_links.json", "Police-politician link feed for PoliticianWatch SA"),
+    ("madlanga", "madlanga.json", "Madlanga Commission session log, highlights, witness board and reporting chains"),
 )
 
 
@@ -82,6 +83,7 @@ def llms_txt() -> str:
         f"- [Station scorecard]({SITE_BASE}/scorecard/)",
         f"- [IPID oversight]({SITE_BASE}/ipid/)",
         f"- [Oversight]({SITE_BASE}/oversight/)",
+        f"- [Madlanga Commission]({SITE_BASE}/madlanga/)",
         f"- [Leadership]({SITE_BASE}/leadership/)",
         f"- [Method and labels]({SITE_BASE}/method/)",
         f"- [Privacy notice]({SITE_BASE}/privacy/)",

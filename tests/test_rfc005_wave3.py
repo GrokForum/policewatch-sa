@@ -181,7 +181,7 @@ def test_wave3_site_pages_and_groundwork(tmp_path):
     assert "pw-link-01" in ov_html
 
     sitemap = (site / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<loc>") == 11
+    assert sitemap.count("<loc>") == 12
     assert "<loc>https://policewatch.grokforum.site/ipid/</loc>" in sitemap
     assert "<loc>https://policewatch.grokforum.site/scorecard/</loc>" in sitemap
 
@@ -193,7 +193,7 @@ def test_wave3_site_pages_and_groundwork(tmp_path):
     assert manifest["data_as_of"] == "2026-12-27"
     ds_ids = {d["id"] for d in manifest["datasets"]}
     assert {"ipid_oversight", "station_scorecard", "politician_links"}.issubset(ds_ids)
-    assert len(manifest["datasets"]) == 11
+    assert len(manifest["datasets"]) == 12
     for entry in manifest["datasets"]:
         want = hashlib.sha256((DATA_DIR / Path(entry["file"]).name).read_bytes()).hexdigest()
         assert entry["sha256"] == want

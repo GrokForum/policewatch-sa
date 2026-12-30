@@ -10,15 +10,22 @@ import hashlib
 import re
 
 # Hashes of the lower-case names (surname, and full name) of private people
-# accused or referred in the Madlanga Commission / ad hoc committee story.
+# accused or referred in the Madlanga Commission / ad hoc committee story,
+# including a private businessman charged by the commission and a junior officer
+# who testified. The given name of the junior officer is not hashed because a
+# senior public official shares it.
 # Only the narrative datasets are checked: a police station is also named after
 # one of these surnames, so station tables legitimately contain it.
 PRIVATE_NAME_HASHES = frozenset({
     "d26510645982daf7b0da7005a787ba1d81152939ba8e116a835a63fef766db81",
     "a4dca694ce44dd09a2975d1d95087a6f0fb68624023615eb4d0cb53e69db5c5a",
+    "d10a5f4a2bf2ad9fbac6f95d2f707e3c5cbba2ed01a1b3080724580a22f03043",
+    "a247681e6cdde53e207de4a7a39c2e4b36bcc8e794c74bcb8f841f8051639b24",
+    "d7ac977bdf92d327fe450fcb3f1981d189cf313eea0eaff718f9992de8f892f8",
+    "5e5f1f682a269944eaf14ed665b8890f2dc20375e65abf56c2de6a0d17a6b36a",
 })
 
-CHECKED_FILES = ("oversight_timeline.json", "leadership.json", "politician_links.json")
+CHECKED_FILES = ("oversight_timeline.json", "leadership.json", "politician_links.json", "madlanga.json")
 URL_RE = re.compile(r"https?://[^\s\"'<>]+", re.I)
 WORD_RE = re.compile(r"[a-z]+(?:'[a-z]+)?")
 

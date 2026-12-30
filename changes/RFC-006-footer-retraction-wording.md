@@ -1,6 +1,6 @@
 # RFC-006: Footer retraction wording
 
-**Status:** DRAFT PR, DEV. Pending review; merge and publish require the owner's explicit named GO.
+**Status:** DRAFT PR, DEV. Pending review; merge and publish require the owner's explicit approval.
 **Environment:** DEV (branch `rfc/006-footer-retraction-wording`).
 **Rollback base:** `ce332f8bd07d5f8151d5f79fbaec61b4bcc3557e` (RFC-005 on `main`).
 **Date:** 29 Dec 2026 (Africa/Johannesburg).

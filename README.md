@@ -8,7 +8,7 @@ Sister sites: [CrimeWatch SA](https://crimewatch.grokforum.site/) · [Politician
 
 ## Status
 
-**DRAFT.** This is a draft project. The generated site carries a visible DRAFT banner and a robots `noindex, nofollow` meta on every page, and `robots.txt` disallows all crawling. Nothing is pushed, merged, deployed or published without the owner's named GO, and indexing stays off.
+**DRAFT.** This is a draft project. The generated site carries a visible DRAFT banner and a robots `noindex, nofollow` meta on every page, and `robots.txt` disallows all crawling. Nothing is pushed, merged, deployed or published without the owner's approval, and indexing stays off.
 
 ## Fact labels
 
@@ -53,7 +53,7 @@ python -m venv .venv
 
 ## Change process
 
-Changes are recorded in `changes/` as RFCs, with a line in `STATUS.md`. DEV work happens on a branch. Rollback is git. Publishing stays off until the owner gives a named GO.
+Changes are recorded in `changes/` as RFCs, with a line in `STATUS.md`. DEV work happens on a branch. Rollback is git. Publishing stays off until the owner approves it.
 
 ## Privacy and contact
 

@@ -1,0 +1,2493 @@
+{
+  "dataset": "madlanga",
+  "title": "Madlanga Commission: who polices the police? Session log, highlights and reporting chains, as refreshed on 29 Dec 2026",
+  "label": "Established",
+  "refreshed": "2026-12-29",
+  "sources": [
+    {
+      "name": "Madlanga Commission (official): About and mandate",
+      "url": "https://criminaljusticecommission.org.za/about",
+      "published": null
+    },
+    {
+      "name": "Madlanga Commission (official): Commissioners and team",
+      "url": "https://criminaljusticecommission.org.za/commissioners",
+      "published": null
+    },
+    {
+      "name": "Madlanga Commission (official): Media statements, including the 2026 wrap (15 Dec 2026), second interim report submitted (29 May 2026), first interim report delivered (17 Dec 2025) and start of the commission's second hearing phase (17 Nov 2025)",
+      "url": "https://criminaljusticecommission.org.za/media",
+      "published": null
+    },
+    {
+      "name": "South African Government: President welcomes Madlanga Commission interim report",
+      "url": "https://www.gov.za/news/media-statements/president-cyril-ramaphosa-welcomes-madlanga-commission-interim-report-29-jan",
+      "published": "2026-01-29"
+    },
+    {
+      "name": "South African Government: President receives second interim report of Madlanga Commission",
+      "url": "https://www.gov.za/news/media-statements/president-cyril-ramaphosa-receives-second-interim-report-madlanga-commission",
+      "published": "2026-05-30"
+    },
+    {
+      "name": "South African Government: President grants final extension of Madlanga Commission report deadline",
+      "url": "https://www.gov.za/news/media-statements/president-cyril-ramaphosa-grants-final-extension-madlanga-commission-report",
+      "published": "2026-09-19"
+    },
+    {
+      "name": "Business Day: Madlanga commission concludes 2026 public hearings, returns January 13",
+      "url": "https://www.businesslive.co.za/news/law/2026-12-15-madlanga-commission-concludes-2026-public-hearings-returns-january-13/",
+      "published": "2026-12-15"
+    },
+    {
+      "name": "Daily Maverick: Cachalia warns criminal infiltration of SA policing may soon be beyond remedy",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-15-cachalia-warns-criminal-infiltration-of-sa-policing-may-soon-be-beyond-remedy/",
+      "published": "2026-12-15"
+    },
+    {
+      "name": "TimesLIVE: ad hoc committee adopts its final report",
+      "url": "https://www.timeslive.co.za/politics/2026-12-15-senzo-mchunus-ties-to-fixer-brown-mogotsi-frowned-on-by-mps-in-ad-hoc-committee/",
+      "published": "2026-12-15"
+    },
+    {
+      "name": "Parliament: Ad Hoc Committee on Gen Mkhwanazi's Allegations",
+      "url": "https://www.parliament.gov.za/ad-hoc-committee-gen-mkhwanazis-allegations",
+      "published": null
+    },
+    {
+      "name": "Briefly: Police Minister on special leave",
+      "url": "https://briefly.co.za/south-africa/262262-police-minister-mchunu-organised-crime-allegations-emotional-toll-special-leave/",
+      "published": "2026-12-18"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 1",
+      "url": "https://madlangacommission.co.za/hearings/day-1",
+      "published": "2025-09-17"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 3",
+      "url": "https://madlangacommission.co.za/hearings/day-3",
+      "published": "2025-09-19"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 4",
+      "url": "https://madlangacommission.co.za/hearings/day-4",
+      "published": "2025-09-22"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 8",
+      "url": "https://madlangacommission.co.za/hearings/day-8",
+      "published": "2025-09-29"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 12",
+      "url": "https://madlangacommission.co.za/hearings/day-12",
+      "published": "2025-10-14"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 33",
+      "url": "https://madlangacommission.co.za/hearings/day-33",
+      "published": "2025-11-14"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 35",
+      "url": "https://madlangacommission.co.za/hearings/day-35",
+      "published": "2025-11-18"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 40",
+      "url": "https://madlangacommission.co.za/hearings/day-40",
+      "published": "2025-11-28"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 44",
+      "url": "https://madlangacommission.co.za/hearings/day-44",
+      "published": "2025-12-04"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 45",
+      "url": "https://madlangacommission.co.za/hearings/day-45",
+      "published": "2025-12-05"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 47",
+      "url": "https://madlangacommission.co.za/hearings/day-47",
+      "published": "2026-01-27"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 54",
+      "url": "https://madlangacommission.co.za/hearings/day-54",
+      "published": "2026-02-05"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 62",
+      "url": "https://madlangacommission.co.za/hearings/day-62",
+      "published": "2026-02-18"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 64",
+      "url": "https://madlangacommission.co.za/hearings/day-64",
+      "published": "2026-02-20"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 71",
+      "url": "https://madlangacommission.co.za/hearings/day-71",
+      "published": "2026-03-04"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 79",
+      "url": "https://madlangacommission.co.za/hearings/day-79",
+      "published": "2026-03-17"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 84",
+      "url": "https://madlangacommission.co.za/hearings/day-84",
+      "published": "2026-03-24"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 102",
+      "url": "https://madlangacommission.co.za/hearings/day-102",
+      "published": "2026-05-06"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 109",
+      "url": "https://madlangacommission.co.za/hearings/day-109",
+      "published": "2026-05-15"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 129",
+      "url": "https://madlangacommission.co.za/hearings/day-129",
+      "published": "2026-06-30"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 137",
+      "url": "https://madlangacommission.co.za/hearings/day-137",
+      "published": "2026-07-10"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 144",
+      "url": "https://madlangacommission.co.za/hearings/day-144",
+      "published": "2026-07-21"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 148",
+      "url": "https://madlangacommission.co.za/hearings/day-148",
+      "published": "2026-07-27"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 159",
+      "url": "https://madlangacommission.co.za/hearings/day-159",
+      "published": "2026-08-14"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 160",
+      "url": "https://madlangacommission.co.za/hearings/day-160",
+      "published": "2026-08-17"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 164",
+      "url": "https://madlangacommission.co.za/hearings/day-164",
+      "published": "2026-08-21"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 175",
+      "url": "https://madlangacommission.co.za/hearings/day-175",
+      "published": "2026-09-17"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 192",
+      "url": "https://madlangacommission.co.za/hearings/day-192",
+      "published": "2026-11-11"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 200",
+      "url": "https://madlangacommission.co.za/hearings/day-200",
+      "published": "2026-11-25"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 202",
+      "url": "https://madlangacommission.co.za/hearings/day-202",
+      "published": "2026-11-27"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 204",
+      "url": "https://madlangacommission.co.za/hearings/day-204",
+      "published": "2026-12-09"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 205",
+      "url": "https://madlangacommission.co.za/hearings/day-205",
+      "published": "2026-12-10"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 206",
+      "url": "https://madlangacommission.co.za/hearings/day-206",
+      "published": "2026-12-11"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 207",
+      "url": "https://madlangacommission.co.za/hearings/day-207",
+      "published": "2026-12-14"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 208",
+      "url": "https://madlangacommission.co.za/hearings/day-208",
+      "published": "2026-12-15"
+    },
+    {
+      "name": "Madlanga Commission archive (independent): Day 201",
+      "url": "https://madlangacommission.co.za/hearings/day-201",
+      "published": "2026-11-26"
+    }
+  ],
+  "commission": {
+    "name": "Judicial Commission of Inquiry into Criminality, Political Interference and Corruption in the Criminal Justice System",
+    "short_name": "Madlanga Commission",
+    "appointed_by": "President Cyril Ramaphosa",
+    "announced": "2025-07-13",
+    "established": "2025-07-23",
+    "proclamation": "Proclamation Notice 269 of 2025, issued on 21 July 2025",
+    "venue": "Brigitte Mabandla Justice College, Pretoria",
+    "chair": {
+      "name": "Justice Mbuyiseli Madlanga",
+      "role": "Chairperson; retired Justice of the Constitutional Court"
+    },
+    "commissioners": [
+      {
+        "name": "Adv Sesi Baloyi SC",
+        "role": "Commissioner"
+      },
+      {
+        "name": "Adv Sandile Khumalo SC",
+        "role": "Commissioner"
+      }
+    ],
+    "chief_evidence_leader": "Adv Matthew Chaskalson SC",
+    "origin": {
+      "text": "President Ramaphosa announced the commission on 13 July 2025 after allegations made public by Lt-Gen Nhlanhla Mkhwanazi, then KwaZulu-Natal provincial commissioner, on 6 July 2025, about political interference in the police and the infiltration of the criminal justice system by criminal syndicates.",
+      "label": "Proven",
+      "sources": [
+        {
+          "link_text": "Madlanga Commission (official), undated",
+          "url": "https://criminaljusticecommission.org.za/about"
+        },
+        {
+          "link_text": "South African Government, 2026-01-29",
+          "url": "https://www.gov.za/news/media-statements/president-cyril-ramaphosa-welcomes-madlanga-commission-interim-report-29-jan"
+        }
+      ]
+    },
+    "terms_of_reference": [
+      "Whether criminal syndicates have infiltrated or exert undue influence over SAPS, the Johannesburg, Ekurhuleni and Tshwane metro police departments, the National Prosecuting Authority, the State Security Agency, members of the judiciary and the Department of Correctional Services.",
+      "The nature, extent and consequences of such infiltration, including facilitation of organised crime, suppression of investigations, corruption, intimidation of witnesses and targeted removal of officials.",
+      "The role of senior officials who may have aided, abetted, failed to act on intelligence, or benefitted from syndicate operations.",
+      "The role of any member of the national executive responsible for the criminal justice system.",
+      "The effectiveness or failure of oversight mechanisms.",
+      "The adequacy of current legislation, policies and institutional arrangements in preventing such infiltration.",
+      "Prima facie evidence relating to the involvement of individuals currently employed within law enforcement or intelligence agencies, and recommendations regarding their employment status."
+    ],
+    "phases": [
+      {
+        "name": "First hearing phase",
+        "text": "Placing the untested allegations under oath and corroborating and substantiating Lt-Gen Mkhwanazi's allegations, without testing them.",
+        "sources": [
+          {
+            "link_text": "Madlanga Commission (official), 2025-11-17",
+            "url": "https://criminaljusticecommission.org.za/media"
+          }
+        ]
+      },
+      {
+        "name": "Second hearing phase",
+        "text": "From 18 November 2025: people implicated in the first hearing phase give their version or response, and the evidence from the first hearing phase is tested.",
+        "sources": [
+          {
+            "link_text": "Madlanga Commission (official), 2025-11-17",
+            "url": "https://criminaljusticecommission.org.za/media"
+          }
+        ]
+      },
+      {
+        "name": "Third hearing phase",
+        "text": "Planned to see Lt-Gen Nhlanhla Mkhwanazi return to the witness stand, after the second hearing phase.",
+        "sources": [
+          {
+            "link_text": "Madlanga Commission (official), 2026-05-29",
+            "url": "https://criminaljusticecommission.org.za/media"
+          }
+        ]
+      }
+    ],
+    "reports": [
+      {
+        "name": "First interim report",
+        "date": "2025-12-17",
+        "text": "Delivered to the President. It referred matters for immediate criminal investigation and urgent prosecution decisions, and recommended suspensions. The Presidency said the allegations in it remained prima facie allegations only and were not findings of the commission.",
+        "label": "Proven",
+        "sources": [
+          {
+            "link_text": "Madlanga Commission (official), 2025-12-17",
+            "url": "https://criminaljusticecommission.org.za/media"
+          },
+          {
+            "link_text": "South African Government, 2026-01-29",
+            "url": "https://www.gov.za/news/media-statements/president-cyril-ramaphosa-welcomes-madlanga-commission-interim-report-29-jan"
+          }
+        ]
+      },
+      {
+        "name": "Second interim report",
+        "date": "2026-05-29",
+        "text": "Submitted to the President on 29 May 2026, as required when the commission's term was extended on 12 March 2026.",
+        "label": "Proven",
+        "sources": [
+          {
+            "link_text": "Madlanga Commission (official), 2026-05-29",
+            "url": "https://criminaljusticecommission.org.za/media"
+          },
+          {
+            "link_text": "South African Government, 2026-05-30",
+            "url": "https://www.gov.za/news/media-statements/president-cyril-ramaphosa-receives-second-interim-report-madlanga-commission"
+          }
+        ]
+      },
+      {
+        "name": "Final report",
+        "date": "2027-01-25",
+        "text": "Due to the President by Monday 25 January 2027, after the President granted what the Presidency described as the final extension.",
+        "label": "Proven",
+        "sources": [
+          {
+            "link_text": "South African Government, 2026-09-19",
+            "url": "https://www.gov.za/news/media-statements/president-cyril-ramaphosa-grants-final-extension-madlanga-commission-report"
+          }
+        ]
+      }
+    ],
+    "status": {
+      "state": "adjourned",
+      "as_of": "2026-12-29",
+      "next_sitting": "2027-01-13",
+      "next_sitting_note": "Public hearings for 2026 ended on 15 December 2026, and the chairperson adjourned the commission to resume on 13 January 2027.",
+      "report_due": "2027-01-25",
+      "report_due_note": "The final report is due to the President by Monday 25 January 2027.",
+      "summary": "Adjourned for the festive season recess. No later commission statement changing these dates was found by 29 December 2026.",
+      "label": "Proven",
+      "sources": [
+        {
+          "link_text": "Madlanga Commission (official), 2026-12-15",
+          "url": "https://criminaljusticecommission.org.za/media"
+        },
+        {
+          "link_text": "Business Day, 2026-12-15",
+          "url": "https://www.businesslive.co.za/news/law/2026-12-15-madlanga-commission-concludes-2026-public-hearings-returns-january-13/"
+        },
+        {
+          "link_text": "South African Government, 2026-09-19",
+          "url": "https://www.gov.za/news/media-statements/president-cyril-ramaphosa-grants-final-extension-madlanga-commission-report"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "link_text": "Madlanga Commission (official), undated",
+        "url": "https://criminaljusticecommission.org.za/about"
+      },
+      {
+        "link_text": "Madlanga Commission (official), undated",
+        "url": "https://criminaljusticecommission.org.za/commissioners"
+      }
+    ]
+  },
+  "milestones": [
+    {
+      "date": "2025-07-06",
+      "title": "Mkhwanazi's allegations",
+      "text": "Lt-Gen Nhlanhla Mkhwanazi made public allegations about political interference and criminal infiltration.",
+      "kind": "other",
+      "label": "Proven",
+      "sources": [
+        {
+          "link_text": "Madlanga Commission (official), undated",
+          "url": "https://criminaljusticecommission.org.za/about"
+        }
+      ]
+    },
+    {
+      "date": "2025-07-13",
+      "title": "Commission announced",
+      "text": "President Ramaphosa announced a judicial commission of inquiry headed by Justice Mbuyiseli Madlanga.",
+      "kind": "appointment",
+      "label": "Proven",
+      "sources": [
+        {
+          "link_text": "South African Government, 2026-01-29",
+          "url": "https://www.gov.za/news/media-statements/president-cyril-ramaphosa-welcomes-madlanga-commission-interim-report-29-jan"
+        }
+      ]
+    },
+    {
+      "date": "2025-07-23",
+      "title": "Commission established",
+      "text": "The commission was established, chaired by Justice Madlanga with Adv Sesi Baloyi SC and Adv Sandile Khumalo SC.",
+      "kind": "appointment",
+      "label": "Proven",
+      "sources": [
+        {
+          "link_text": "Madlanga Commission (official), undated",
+          "url": "https://criminaljusticecommission.org.za/about"
+        }
+      ]
+    },
+    {
+      "date": "2025-09-17",
+      "title": "Public hearings begin",
+      "text": "Lt-Gen Mkhwanazi testified as the first witness on Day 1.",
+      "kind": "hearings",
+      "label": "Proven",
+      "sources": [
+        {
+          "link_text": "Madlanga Commission (official), 2025-12-17",
+          "url": "https://criminaljusticecommission.org.za/media"
+        }
+      ]
+    },
+    {
+      "date": "2025-11-18",
+      "title": "Second hearing phase begins",
+      "text": "People implicated in the first hearing phase began giving their responses.",
+      "kind": "hearings",
+      "label": "Proven",
+      "sources": [
+        {
+          "link_text": "Madlanga Commission (official), 2025-11-17",
+          "url": "https://criminaljusticecommission.org.za/media"
+        }
+      ]
+    },
+    {
+      "date": "2025-12-17",
+      "title": "First interim report",
+      "text": "The commission delivered its interim report to the President.",
+      "kind": "interim_report",
+      "label": "Proven",
+      "sources": [
+        {
+          "link_text": "Madlanga Commission (official), 2025-12-17",
+          "url": "https://criminaljusticecommission.org.za/media"
+        }
+      ]
+    },
+    {
+      "date": "2026-01-26",
+      "title": "Hearings resume in 2026",
+      "text": "Public hearings resumed on Day 46.",
+      "kind": "hearings",
+      "label": "Proven",
+      "sources": [
+        {
+          "link_text": "Madlanga Commission (official), 2026-05-29",
+          "url": "https://criminaljusticecommission.org.za/media"
+        }
+      ]
+    },
+    {
+      "date": "2026-05-29",
+      "title": "Second interim report",
+      "text": "The commission submitted its second interim report to the President.",
+      "kind": "interim_report",
+      "label": "Proven",
+      "sources": [
+        {
+          "link_text": "South African Government, 2026-05-30",
+          "url": "https://www.gov.za/news/media-statements/president-cyril-ramaphosa-receives-second-interim-report-madlanga-commission"
+        }
+      ]
+    },
+    {
+      "date": "2026-09-19",
+      "title": "Final extension",
+      "text": "The President extended the final report deadline to 25 January 2027.",
+      "kind": "extension",
+      "label": "Proven",
+      "sources": [
+        {
+          "link_text": "South African Government, 2026-09-19",
+          "url": "https://www.gov.za/news/media-statements/president-cyril-ramaphosa-grants-final-extension-madlanga-commission-report"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "title": "2026 hearings end",
+      "text": "After 208 days and 128 witnesses, the commission adjourned to 13 January 2027.",
+      "kind": "hearings",
+      "label": "Proven",
+      "sources": [
+        {
+          "link_text": "Madlanga Commission (official), 2026-12-15",
+          "url": "https://criminaljusticecommission.org.za/media"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-13",
+      "title": "Hearings resume",
+      "text": "The commission is due to resume public hearings.",
+      "kind": "hearings",
+      "label": "Proven",
+      "sources": [
+        {
+          "link_text": "Madlanga Commission (official), 2026-12-15",
+          "url": "https://criminaljusticecommission.org.za/media"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-25",
+      "title": "Final report due",
+      "text": "The final report is due to the President.",
+      "kind": "final_report",
+      "label": "Proven",
+      "sources": [
+        {
+          "link_text": "South African Government, 2026-09-19",
+          "url": "https://www.gov.za/news/media-statements/president-cyril-ramaphosa-grants-final-extension-madlanga-commission-report"
+        }
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "id": "day-208",
+      "day": 208,
+      "date": "2026-12-15",
+      "witnesses": [
+        {
+          "name": "Firoz Cachalia",
+          "role": "Acting Minister of Police"
+        }
+      ],
+      "in_camera": false,
+      "summary": "Acting Police Minister Firoz Cachalia testified, and the commission ended its public hearings for 2026.",
+      "highlights": [
+        {
+          "id": "d208-h1",
+          "text": "Acting Police Minister Firoz Cachalia testified before the commission for the first time as a witness.",
+          "label": "Established",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-12-15",
+              "url": "https://madlangacommission.co.za/hearings/day-208"
+            },
+            {
+              "link_text": "Daily Maverick, 2026-12-15",
+              "url": "https://www.dailymaverick.co.za/article/2026-12-15-cachalia-warns-criminal-infiltration-of-sa-policing-may-soon-be-beyond-remedy/"
+            }
+          ],
+          "basis": "record",
+          "source_note": "Witness: Professor Firoz Cachalia. The acting police minister closed the commission's year. Daily Maverick, 15 December 2026: Cachalia warns criminal infiltration of SA policing may soon be beyond remedy."
+        },
+        {
+          "id": "d208-h2",
+          "text": "Cachalia warned that criminal networks were accumulating the power to prevent change, and said the country had perhaps the last opportunity to get things right.",
+          "label": "Alleged",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-12-15",
+              "url": "https://madlangacommission.co.za/hearings/day-208"
+            },
+            {
+              "link_text": "Daily Maverick, 2026-12-15",
+              "url": "https://www.dailymaverick.co.za/article/2026-12-15-cachalia-warns-criminal-infiltration-of-sa-policing-may-soon-be-beyond-remedy/"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "Firoz Cachalia told the hearing that criminal networks are now accumulating the power to block reform itself, that the country has 'perhaps the last opportunity to get things right'."
+        },
+        {
+          "id": "d208-h3",
+          "text": "He proposed building the Directorate for Priority Crime Investigation (the Hawks) into an FBI-type institution focused on organised crime.",
+          "label": "Alleged",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Daily Maverick, 2026-12-15",
+              "url": "https://www.dailymaverick.co.za/article/2026-12-15-cachalia-warns-criminal-infiltration-of-sa-policing-may-soon-be-beyond-remedy/"
+            },
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-12-15",
+              "url": "https://madlangacommission.co.za/hearings/day-208"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "His biggest structural ask was to split the job in two, with organised crime going to a rebuilt Directorate for Priority Crime Investigation modelled on an FBI-type institution."
+        },
+        {
+          "id": "d208-h4",
+          "text": "The chairperson adjourned the commission to resume on 13 January 2027. A commission statement said it had heard 128 witnesses over 208 days since 17 September 2025.",
+          "label": "Proven",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission (official), 2026-12-15",
+              "url": "https://criminaljusticecommission.org.za/media"
+            },
+            {
+              "link_text": "Business Day, 2026-12-15",
+              "url": "https://www.businesslive.co.za/news/law/2026-12-15-madlanga-commission-concludes-2026-public-hearings-returns-january-13/"
+            },
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-12-15",
+              "url": "https://madlangacommission.co.za/hearings/day-208"
+            }
+          ],
+          "basis": "record",
+          "source_note": "Commission statement of 15 December 2026: 'As we adjourn to resume on 13 January 2027'. The Commission has heard the testimony of 128 witnesses over 208 days since Lieutenant-General Nhlanhla Mkhwanazi first testified on 17 September 2025."
+        }
+      ]
+    },
+    {
+      "id": "day-207",
+      "day": 207,
+      "date": "2026-12-14",
+      "witnesses": [
+        {
+          "name": "Adv Andy Mothibi",
+          "role": "Head of the National Prosecuting Authority"
+        }
+      ],
+      "in_camera": false,
+      "summary": "Head of the National Prosecuting Authority Adv Andy Mothibi gave evidence on the Investigating Directorate Against Corruption (IDAC).",
+      "highlights": [
+        {
+          "id": "d207-h1",
+          "text": "Mothibi told the commission that the National Prosecuting Authority's review of IDAC found no rogue unit, and that any rogueness was limited to a few individuals, including the former IDAC head.",
+          "label": "Alleged",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-12-14",
+              "url": "https://madlangacommission.co.za/hearings/day-207"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "Advocate Andy Mothibi told the commission that the National Prosecuting Authority's own review found no rogue unit inside the Investigating Directorate Against Corruption, only 'a few individuals, including the former IDAC head'."
+        },
+        {
+          "id": "d207-h2",
+          "text": "On the collapsed charging of National Commissioner Gen Fannie Masemola over the Medicare 24 police tender, he said he was assured there was evidence but was not shown it, and that exculpatory evidence was kept from him.",
+          "label": "Alleged",
+          "bombshell": true,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-12-14",
+              "url": "https://madlangacommission.co.za/hearings/day-207"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "On the collapsed charging of the National Commissioner over the R228m Medicare 24 police tender he said he was assured there was evidence and never asked to see it, and that the exculpatory material was kept from him."
+        },
+        {
+          "id": "d207-h3",
+          "text": "He proposed a reset of IDAC and a panel that would review prosecution decisions from outside the directorate.",
+          "label": "Alleged",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-12-14",
+              "url": "https://madlangacommission.co.za/hearings/day-207"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "His remedy is structural: a reset, a head of prosecutions that does not exist yet."
+        }
+      ]
+    },
+    {
+      "id": "day-206",
+      "day": 206,
+      "date": "2026-12-11",
+      "witnesses": [
+        {
+          "name": "Khumbudzo Ntshavheni",
+          "role": "Minister in the Presidency"
+        }
+      ],
+      "in_camera": false,
+      "summary": "Minister in the Presidency Khumbudzo Ntshavheni gave evidence on intelligence oversight.",
+      "highlights": [
+        {
+          "id": "d206-h1",
+          "text": "Ntshavheni told the commission that suspended Inspector-General of Intelligence Imtiaz Fazel asked to monitor a live counter-intelligence operation and asked for the Crime Intelligence head's vetting file, and that she wrote asking him to stand down until the operation was finished.",
+          "label": "Alleged",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-12-11",
+              "url": "https://madlangacommission.co.za/hearings/day-206"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "Khumbudzo Ntshavheni told the commission that suspended Inspector-General of Intelligence Imtiaz Fazel asked to monitor a live counter-intelligence operation against the alleged Big Five cartel, and asked for the Crime Intelligence head's vetting file, and that she wrote asking him to stand down until the operation was finished."
+        },
+        {
+          "id": "d206-h2",
+          "text": "She described her letter as a deferment and not a refusal, and asked for a mechanism that would let the services lawfully decline such requests.",
+          "label": "Alleged",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-12-11",
+              "url": "https://madlangacommission.co.za/hearings/day-206"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "'It was a deferment and not a refusal.' Her ask of the commission is a lawful way for the services to say no."
+        }
+      ]
+    },
+    {
+      "id": "day-205",
+      "day": 205,
+      "date": "2026-12-10",
+      "witnesses": [
+        {
+          "name": "Adv Shamila Batohi",
+          "role": "Former head of the National Prosecuting Authority"
+        },
+        {
+          "name": "Maj-Gen Petronella van Rooyen",
+          "role": "SAPS legal official"
+        }
+      ],
+      "in_camera": false,
+      "summary": "Adv Shamila Batohi returned for questioning, and Maj-Gen Petronella van Rooyen gave evidence on metropolitan police legislation.",
+      "highlights": [
+        {
+          "id": "d205-h1",
+          "text": "Batohi conceded that her failure to follow up the Hawks investigation into the head of the anti-corruption directorate was an oversight on her part.",
+          "label": "Alleged",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-12-10",
+              "url": "https://madlangacommission.co.za/hearings/day-205"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "Advocate Shamila Batohi conceded that her failure to follow up the Hawks investigation into the head of the anti-corruption directorate was 'an oversight on my part'."
+        },
+        {
+          "id": "d205-h2",
+          "text": "Commissioner Sesi Baloyi questioned why detailed allegations against Adv Andrea Johnson led to no investigation, while an allegation about a Johannesburg prosecutor that Batohi accepted came with no facts led her to authorise an IDAC investigation.",
+          "label": "Established",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-12-10",
+              "url": "https://madlangacommission.co.za/hearings/day-205"
+            }
+          ],
+          "basis": "record",
+          "source_note": "Detailed allegations against Advocate Johnson produced no internal process, while an allegation about a Johannesburg prosecutor that came with no facts attached produced an IDAC investigation."
+        }
+      ]
+    },
+    {
+      "id": "day-204",
+      "day": 204,
+      "date": "2026-12-09",
+      "witnesses": [
+        {
+          "name": "Adv Shamila Batohi",
+          "role": "Former head of the National Prosecuting Authority"
+        }
+      ],
+      "in_camera": false,
+      "summary": "Former head of the National Prosecuting Authority Adv Shamila Batohi began her evidence.",
+      "highlights": [
+        {
+          "id": "d204-h1",
+          "text": "Adv Shamila Batohi began her evidence. A man disrupted the hearing and the chairperson cleared the room.",
+          "label": "Established",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-12-09",
+              "url": "https://madlangacommission.co.za/hearings/day-204"
+            }
+          ],
+          "basis": "record",
+          "source_note": "Then a man walked at the panel and the chairperson had to clear the room."
+        }
+      ]
+    },
+    {
+      "id": "day-202",
+      "day": 202,
+      "date": "2026-11-27",
+      "witnesses": [
+        {
+          "name": "Imtiaz Fazel",
+          "role": "Suspended Inspector-General of Intelligence"
+        },
+        {
+          "name": "Witness T (protected witness)",
+          "role": "Protected witness"
+        },
+        {
+          "name": "A construction businessman",
+          "role": "Witness"
+        }
+      ],
+      "in_camera": false,
+      "summary": "Suspended Inspector-General of Intelligence Imtiaz Fazel gave evidence, with two other witnesses.",
+      "highlights": [
+        {
+          "id": "d202-h1",
+          "text": "Suspended Inspector-General of Intelligence Imtiaz Fazel gave evidence; the archive records that he had been suspended for more than a year.",
+          "label": "Established",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-11-27",
+              "url": "https://madlangacommission.co.za/hearings/day-202"
+            }
+          ],
+          "basis": "record",
+          "source_note": "The Inspector-General of Intelligence, suspended for more than a year without a single allegation ever being put to him, answered in public for the first time."
+        }
+      ]
+    },
+    {
+      "id": "day-200",
+      "day": 200,
+      "date": "2026-11-25",
+      "witnesses": [
+        {
+          "name": "Lt-Gen Dumisani Khumalo",
+          "role": "Head of SAPS Crime Intelligence"
+        },
+        {
+          "name": "Edward Kieswetter",
+          "role": "Former Commissioner of the South African Revenue Service"
+        }
+      ],
+      "in_camera": false,
+      "summary": "The commission's 200th sitting: Lt-Gen Dumisani Khumalo gave evidence in camera in the morning, and former SARS commissioner Edward Kieswetter testified in open session.",
+      "highlights": [
+        {
+          "id": "d200-h1",
+          "text": "Lt-Gen Dumisani Khumalo gave evidence behind closed doors in the morning session.",
+          "label": "Established",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-11-25",
+              "url": "https://madlangacommission.co.za/hearings/day-200"
+            }
+          ],
+          "basis": "record",
+          "source_note": "The commission's two hundredth sitting heard Lieutenant General Dumisani Khumalo entirely behind closed doors in the morning."
+        },
+        {
+          "id": "d200-h2",
+          "text": "Former SARS commissioner Edward Kieswetter told the commission the state does not need more institutions, and later put twenty numbered recommendations to the panel.",
+          "label": "Alleged",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-11-25",
+              "url": "https://madlangacommission.co.za/hearings/day-200"
+            },
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-11-26",
+              "url": "https://madlangacommission.co.za/hearings/day-201"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "The former SARS commissioner told it the state does not need more institutions. Day 201: the former SARS commissioner put twenty numbered recommendations to the panel."
+        }
+      ]
+    },
+    {
+      "id": "day-192",
+      "day": 192,
+      "date": "2026-11-11",
+      "witnesses": [
+        {
+          "name": "V.M. (a businessman)",
+          "role": "Businessman and accused person who testified under subpoena"
+        }
+      ],
+      "in_camera": false,
+      "summary": "V.M. (a businessman) made his fifth and final appearance.",
+      "highlights": [
+        {
+          "id": "d192-h1",
+          "text": "V.M. (a businessman) testified that he paid R500,000 to former police minister Bheki Cele, whom he said was operating like a jukebox. Cele denies receiving anything from him.",
+          "label": "Alleged",
+          "bombshell": true,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-11-11",
+              "url": "https://madlangacommission.co.za/hearings/day-192"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "He testified that he paid R500,000 to a former police minister who he says was 'operating like a jukebox'. Mr Cele denies receiving anything from him and is presumed innocent."
+        },
+        {
+          "id": "d192-h2",
+          "text": "V.M. said parts of his earlier plea-deal statement had been inserted by Investigating Directorate Against Corruption investigators.",
+          "label": "Alleged",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-11-11",
+              "url": "https://madlangacommission.co.za/hearings/day-192"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "He disowns specific paragraphs of his section 204 statement as insertions by IDAC investigators."
+        }
+      ]
+    },
+    {
+      "id": "day-175",
+      "day": 175,
+      "date": "2026-09-17",
+      "witnesses": [
+        {
+          "name": "Makgothi Samuel Thobakgale",
+          "role": "National Commissioner of Correctional Services"
+        }
+      ],
+      "in_camera": false,
+      "summary": "One year after its first hearing, the commission heard evidence on correctional services.",
+      "highlights": [
+        {
+          "id": "d175-h1",
+          "text": "One year after its first witness, the chairperson said the evidence so far pointed to serious criminality inside the criminal justice system.",
+          "label": "Alleged",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-09-17",
+              "url": "https://madlangacommission.co.za/hearings/day-175"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "One year after its first witness, the chair said the evidence so far points to serious criminality inside the criminal justice system."
+        },
+        {
+          "id": "d175-h2",
+          "text": "The head of Correctional Services described gangs that groom officials, plan escapes and reach witnesses.",
+          "label": "Alleged",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-09-17",
+              "url": "https://madlangacommission.co.za/hearings/day-175"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "The head of Correctional Services described gangs that groom officials, plan escapes and reach witnesses."
+        }
+      ]
+    },
+    {
+      "id": "day-164",
+      "day": 164,
+      "date": "2026-08-21",
+      "witnesses": [
+        {
+          "name": "Fadiel Adams",
+          "role": "Member of Parliament"
+        },
+        {
+          "name": "Lt-Col Deenadayalan Govender",
+          "role": "KwaZulu-Natal police officer"
+        }
+      ],
+      "in_camera": false,
+      "summary": "MP Fadiel Adams finished his evidence, and Lt-Col Deenadayalan Govender took the stand.",
+      "highlights": [
+        {
+          "id": "d164-h1",
+          "text": "Lt-Col Deenadayalan Govender told the commission that the police minister tried to steer his evidence onto Lt-Gen Nhlanhla Mkhwanazi.",
+          "label": "Alleged",
+          "bombshell": true,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-08-21",
+              "url": "https://madlangacommission.co.za/hearings/day-164"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "Govender alleged that suspended Police Minister Senzo Mchunu tried to persuade him to tell the commission that the KwaZulu-Natal police shootings had been carried out on Lieutenant-General Nhlanhla Mkhwanazi's instructions. Untested."
+        }
+      ]
+    },
+    {
+      "id": "day-160",
+      "day": 160,
+      "date": "2026-08-17",
+      "witnesses": [
+        {
+          "name": "V.M. (a businessman)",
+          "role": "Businessman and accused person who testified under subpoena"
+        }
+      ],
+      "in_camera": false,
+      "summary": "V.M. (a businessman), described in earlier evidence as a central figure in the alleged cartel, took the stand.",
+      "highlights": [
+        {
+          "id": "d160-h1",
+          "text": "V.M. (a businessman) took the stand and invoked the privilege against self-incrimination on many of the questions put to him.",
+          "label": "Established",
+          "bombshell": true,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-08-17",
+              "url": "https://madlangacommission.co.za/hearings/day-160"
+            }
+          ],
+          "basis": "record",
+          "source_note": "V.M. (a businessman) testified before the Madlanga Commission for the first time, under subpoena. He invoked the constitutional privilege against self-incrimination on almost every question."
+        }
+      ]
+    },
+    {
+      "id": "day-159",
+      "day": 159,
+      "date": "2026-08-14",
+      "witnesses": [
+        {
+          "name": "No witness testified",
+          "role": "Procedural sitting"
+        }
+      ],
+      "in_camera": false,
+      "summary": "The commission dealt with a witness who had not returned to complete his evidence.",
+      "highlights": [
+        {
+          "id": "d159-h1",
+          "text": "The archive records that the commission resolved to lay criminal charges against S.C. (a North West businessman) for not returning to complete his evidence.",
+          "label": "Established",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-08-14",
+              "url": "https://madlangacommission.co.za/hearings/day-159"
+            }
+          ],
+          "basis": "record",
+          "source_note": "For the first time in its existence the Madlanga Commission resolved to lay criminal charges against a person summoned to give evidence."
+        }
+      ]
+    },
+    {
+      "id": "day-148",
+      "day": 148,
+      "date": "2026-07-27",
+      "witnesses": [
+        {
+          "name": "Adv Andrea Johnson",
+          "role": "Head of the Investigating Directorate Against Corruption (IDAC), later former head"
+        }
+      ],
+      "in_camera": false,
+      "summary": "Adv Andrea Johnson continued her evidence on the day the Investigating Directorate Against Corruption's case against Crime Intelligence head Lt-Gen Dumisani Khumalo fell away.",
+      "highlights": [
+        {
+          "id": "d148-h1",
+          "text": "The prosecuting authority provisionally withdrew the charges in the Investigating Directorate Against Corruption's case against Crime Intelligence head Lt-Gen Dumisani Khumalo.",
+          "label": "Established",
+          "bombshell": true,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-07-27",
+              "url": "https://madlangacommission.co.za/hearings/day-148"
+            }
+          ],
+          "basis": "record",
+          "source_note": "The prosecuting authority provisionally withdraws the charges, and the President accepts Andrea Johnson's resignation - while she is still on the stand."
+        },
+        {
+          "id": "d148-h2",
+          "text": "The President accepted Adv Andrea Johnson's resignation as head of the Investigating Directorate Against Corruption while she was still on the stand.",
+          "label": "Established",
+          "bombshell": true,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-07-27",
+              "url": "https://madlangacommission.co.za/hearings/day-148"
+            }
+          ],
+          "basis": "record",
+          "source_note": "The prosecuting authority provisionally withdraws the charges, and the President accepts Andrea Johnson's resignation - while she is still on the stand."
+        }
+      ]
+    },
+    {
+      "id": "day-144",
+      "day": 144,
+      "date": "2026-07-21",
+      "witnesses": [
+        {
+          "name": "Adv Andrea Johnson",
+          "role": "Head of the Investigating Directorate Against Corruption (IDAC), later former head"
+        }
+      ],
+      "in_camera": false,
+      "summary": "After two postponements, Investigating Directorate Against Corruption head Adv Andrea Johnson testified.",
+      "highlights": [
+        {
+          "id": "d144-h1",
+          "text": "Johnson said she had received a death threat, said her memory needed jogging on a 2018 docket involving Maj-Gen Feroz Khan, and invoked her right against self-incrimination.",
+          "label": "Alleged",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-07-21",
+              "url": "https://madlangacommission.co.za/hearings/day-144"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "Andrea Johnson reveals a 'get body bags ready' death threat, says her 'memory needed jogging' on the Feroz Khan docket, and invokes her right against self-incrimination. The archive places the docket in 2018."
+        }
+      ]
+    },
+    {
+      "id": "day-137",
+      "day": 137,
+      "date": "2026-07-10",
+      "witnesses": [
+        {
+          "name": "A retired Hawks colonel",
+          "role": "Retired officer"
+        },
+        {
+          "name": "A second officer",
+          "role": "Officer"
+        }
+      ],
+      "in_camera": false,
+      "summary": "Whistleblower evidence about the Investigating Directorate Against Corruption.",
+      "highlights": [
+        {
+          "id": "d137-h1",
+          "text": "A retired Hawks colonel told the commission that Investigating Directorate Against Corruption head Adv Andrea Johnson leaked a docket to shield Maj-Gen Feroz Khan in 2018.",
+          "label": "Alleged",
+          "bombshell": true,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-07-10",
+              "url": "https://madlangacommission.co.za/hearings/day-137"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "A retired Hawks colonel tells the commission that the country's top anti-corruption prosecutor, Andrea Johnson, leaked a docket to shield General Feroz Khan in 2018."
+        }
+      ]
+    },
+    {
+      "id": "day-129",
+      "day": 129,
+      "date": "2026-06-30",
+      "witnesses": [
+        {
+          "name": "Vusi Shongwe",
+          "role": "Member of Parliament (MK Party)"
+        }
+      ],
+      "in_camera": false,
+      "summary": "MK Party MP Vusi Shongwe gave evidence.",
+      "highlights": [
+        {
+          "id": "d129-h1",
+          "text": "Shongwe told the commission that, as he pushed to have Maj-Gen Feroz Khan appear before Parliament, Khan's associates offered him a bribe, a tender and vehicles to make him stop.",
+          "label": "Alleged",
+          "bombshell": true,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-06-30",
+              "url": "https://madlangacommission.co.za/hearings/day-129"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "MK Party MP Vusi Shongwe tells the commission that as he pushed to haul Feroz Khan before Parliament, Khan's associates dangled a R10 million bribe, a tender and two bulletproof BMWs to make him stop."
+        }
+      ]
+    },
+    {
+      "id": "day-109",
+      "day": 109,
+      "date": "2026-05-15",
+      "witnesses": [
+        {
+          "name": "B.M. (described as a political fixer)",
+          "role": "North West businessman described in earlier evidence as a middleman"
+        }
+      ],
+      "in_camera": false,
+      "summary": "B.M. (described as a political fixer) returned to the stand after his bid to have the chief evidence leader recused was dismissed.",
+      "highlights": [
+        {
+          "id": "d109-h1",
+          "text": "After his bid to have chief evidence leader Adv Matthew Chaskalson SC recused was dismissed, B.M. (described as a political fixer) declined to answer questions on the ground that he would not incriminate himself.",
+          "label": "Established",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-05-15",
+              "url": "https://madlangacommission.co.za/hearings/day-109"
+            }
+          ],
+          "basis": "record",
+          "source_note": "With his bid to have chief evidence leader Matthew Chaskalson SC recused dismissed, North West businessman B.M. (described as a political fixer) stonewalls the commission - refusing to answer question after question on the ground that he will not incriminate himself."
+        }
+      ]
+    },
+    {
+      "id": "day-102",
+      "day": 102,
+      "date": "2026-05-06",
+      "witnesses": [
+        {
+          "name": "Maj-Gen Hendrik Flynn",
+          "role": "Hawks head of serious organised crime investigations"
+        }
+      ],
+      "in_camera": false,
+      "summary": "Hawks Maj-Gen Hendrik Flynn gave evidence on cocaine stolen from Hawks premises in Port Shepstone.",
+      "highlights": [
+        {
+          "id": "d102-h1",
+          "text": "Flynn told the commission that the theft of cocaine worth about R200 million from Hawks premises in Port Shepstone bore the marks of an inside job, and alleged that suspended KwaZulu-Natal Hawks head Maj-Gen Lesetja Senona took irregular control of the exhibit-safe keys.",
+          "label": "Alleged",
+          "bombshell": true,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-05-06",
+              "url": "https://madlangacommission.co.za/hearings/day-102"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "Hawks Major-General Hendrik Flynn told the commission that the R200 million Port Shepstone cocaine theft bore the marks of an inside job, alleging that suspended KZN Hawks head Lesetja Senona took irregular control of the exhibit-safe keys."
+        }
+      ]
+    },
+    {
+      "id": "day-84",
+      "day": 84,
+      "date": "2026-03-24",
+      "witnesses": [
+        {
+          "name": "Rivo Spies",
+          "role": "Deputy Commissioner, Tshwane Metro Police Department"
+        }
+      ],
+      "in_camera": false,
+      "summary": "The commission turned to the Tshwane Metro Police Department.",
+      "highlights": [
+        {
+          "id": "d84-h1",
+          "text": "Tshwane Metro Police Deputy Commissioner Rivo Spies testified as a whistleblower about an alleged security-tender scandal worth about R2.9 billion and possible cartel links. The firms and officials named deny wrongdoing.",
+          "label": "Alleged",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-03-24",
+              "url": "https://madlangacommission.co.za/hearings/day-84"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "Deputy Commissioner Rivo Spies testifies as a whistleblower about an alleged R2.9 billion security-tender scandal and possible cartel links. The firms and officials named deny wrongdoing and no findings have been made."
+        }
+      ]
+    },
+    {
+      "id": "day-79",
+      "day": 79,
+      "date": "2026-03-17",
+      "witnesses": [
+        {
+          "name": "F.N. (a suspended organised-crime detective)",
+          "role": "Suspended SAPS organised-crime detective who first testified as 'Witness F'"
+        }
+      ],
+      "in_camera": false,
+      "summary": "A suspended organised-crime detective testified in person for the first time after his anonymity was lifted.",
+      "highlights": [
+        {
+          "id": "d79-h1",
+          "text": "F.N. (a suspended organised-crime detective) told the commission he forwarded a blogger's arrest warrant to V.M. (a businessman) on the instruction of suspended Deputy National Commissioner Lt-Gen Shadrack Sibiya.",
+          "label": "Alleged",
+          "bombshell": true,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-03-17",
+              "url": "https://madlangacommission.co.za/hearings/day-79"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "F.N. (a suspended organised-crime detective) told the Madlanga Commission he forwarded blogger M.K.'s arrest warrant to alleged cartel figure V.M. (a businessman) on the instruction of suspended deputy national police commissioner Shadrack Sibiya."
+        }
+      ]
+    },
+    {
+      "id": "day-71",
+      "day": 71,
+      "date": "2026-03-04",
+      "witnesses": [
+        {
+          "name": "Maj-Gen Richard Shibiri",
+          "role": "Former head of the SAPS Organised Crime component"
+        }
+      ],
+      "in_camera": false,
+      "summary": "Maj-Gen Richard Shibiri was questioned about money received from V.M. (a businessman).",
+      "highlights": [
+        {
+          "id": "d71-h1",
+          "text": "Shibiri was questioned over money he received from V.M. (a businessman), which he described as a loan he had since repaid; the archive records that the commission openly doubted that account.",
+          "label": "Alleged",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-03-04",
+              "url": "https://madlangacommission.co.za/hearings/day-71"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "Richard Shibiri was questioned over money he received from V.M. (a businessman), which he characterised as a loan he had since repaid - an account the commission openly doubted."
+        }
+      ]
+    },
+    {
+      "id": "day-64",
+      "day": 64,
+      "date": "2026-02-20",
+      "witnesses": [
+        {
+          "name": "Lt-Gen Shadrack Sibiya",
+          "role": "Suspended Deputy National Commissioner"
+        }
+      ],
+      "in_camera": false,
+      "summary": "Suspended Deputy National Commissioner Lt-Gen Shadrack Sibiya continued his evidence.",
+      "highlights": [
+        {
+          "id": "d64-h1",
+          "text": "Under questioning, Sibiya conceded that he took control of key Political Killings Task Team dockets and let them sit uninvestigated, and that a confidential police document he shared could have reached V.M. (a businessman).",
+          "label": "Alleged",
+          "bombshell": true,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-02-20",
+              "url": "https://madlangacommission.co.za/hearings/day-64"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "Sibiya makes a series of concessions: that he took control of key task-team dockets and let them sit uninvestigated, that he used an unapproved plan to disband the unit, and that a confidential police document he shared could have reached alleged crime boss V.M. (a businessman)."
+        }
+      ]
+    },
+    {
+      "id": "day-62",
+      "day": 62,
+      "date": "2026-02-18",
+      "witnesses": [
+        {
+          "name": "Lt-Gen Shadrack Sibiya",
+          "role": "Suspended Deputy National Commissioner"
+        }
+      ],
+      "in_camera": false,
+      "summary": "Suspended Deputy National Commissioner Lt-Gen Shadrack Sibiya opened a scheduled four-day appearance.",
+      "highlights": [
+        {
+          "id": "d62-h1",
+          "text": "Sibiya faced allegations that he interfered in police work and helped weaken the Political Killings Task Team, and rejected the claims, casting the proceedings as a witch-hunt.",
+          "label": "Disputed",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-02-18",
+              "url": "https://madlangacommission.co.za/hearings/day-62"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "Lieutenant-General Shadrack Sibiya opens a scheduled four-day appearance, facing allegations that he interfered in police work and helped weaken the Political Killings Task Team. He rejects the claims, casting the proceedings as a witch-hunt."
+        }
+      ]
+    },
+    {
+      "id": "day-54",
+      "day": 54,
+      "date": "2026-02-05",
+      "witnesses": [
+        {
+          "name": "Brig Rachel Matjeng",
+          "role": "Section head in SAPS Forensic Services"
+        }
+      ],
+      "in_camera": false,
+      "summary": "Brig Rachel Matjeng of SAPS Forensic Services gave evidence.",
+      "highlights": [
+        {
+          "id": "d54-h1",
+          "text": "Matjeng told the commission she had an intermittent romantic relationship with V.M. (a businessman) since 2017, but insisted she played no part in his police contract worth about R360 million.",
+          "label": "Alleged",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-02-05",
+              "url": "https://madlangacommission.co.za/hearings/day-54"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "SAPS Brigadier Rachel Matjeng, a section head in Forensic Services, told the commission she had an intermittent romantic relationship with alleged crime boss V.M. (a businessman) since 2017 but insisted she played no part in his R360-million police contract."
+        }
+      ]
+    },
+    {
+      "id": "day-47",
+      "day": 47,
+      "date": "2026-01-27",
+      "witnesses": [
+        {
+          "name": "Maj-Gen Lesetja Senona",
+          "role": "Suspended KwaZulu-Natal Hawks provincial head"
+        }
+      ],
+      "in_camera": false,
+      "summary": "Suspended KwaZulu-Natal Hawks head Maj-Gen Lesetja Senona gave evidence on cocaine stored at the Port Shepstone organised-crime office.",
+      "highlights": [
+        {
+          "id": "d47-h1",
+          "text": "Senona gave evidence on how a cocaine seizure of 541 kg, worth about R200 million, came to be stored at the Port Shepstone Serious Organised Crime office, from which it later disappeared.",
+          "label": "Alleged",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-01-27",
+              "url": "https://madlangacommission.co.za/hearings/day-47"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "KZN Hawks provincial head Major General Lesetja Senona takes the stand, opening testimony on how a record 541kg cocaine seizure worth about R200 million came to be stored at the Port Shepstone Serious Organised Crime office - the facility from which it later vanished."
+        }
+      ]
+    },
+    {
+      "id": "day-45",
+      "day": 45,
+      "date": "2025-12-05",
+      "witnesses": [
+        {
+          "name": "Senzo Mchunu",
+          "role": "Minister of Police, on leave of absence"
+        }
+      ],
+      "in_camera": false,
+      "summary": "Police Minister Senzo Mchunu continued his testimony.",
+      "highlights": [
+        {
+          "id": "d45-h1",
+          "text": "Mchunu defended the disbanding of the Political Killings Task Team as lawful housekeeping, while the commission examined whether the timing shielded people the team was investigating.",
+          "label": "Disputed",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2025-12-05",
+              "url": "https://madlangacommission.co.za/hearings/day-45"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "Suspended Police Minister Senzo Mchunu continues his testimony, defending the disbanding of the political killings task team as lawful housekeeping while the commission probes whether the timing shielded people it was investigating."
+        }
+      ]
+    },
+    {
+      "id": "day-44",
+      "day": 44,
+      "date": "2025-12-04",
+      "witnesses": [
+        {
+          "name": "Julius Mkhwanazi",
+          "role": "Suspended deputy chief of the Ekurhuleni Metro Police Department (not the KwaZulu-Natal provincial commissioner)"
+        },
+        {
+          "name": "Senzo Mchunu",
+          "role": "Minister of Police, on leave of absence"
+        }
+      ],
+      "in_camera": false,
+      "summary": "Suspended Ekurhuleni Metro Police deputy chief Julius Mkhwanazi finished his evidence, and Police Minister Senzo Mchunu began his.",
+      "highlights": [
+        {
+          "id": "d44-h1",
+          "text": "Julius Mkhwanazi conceded receiving at least R70 000 in payments from V.M. (a businessman).",
+          "label": "Alleged",
+          "bombshell": true,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2025-12-04",
+              "url": "https://madlangacommission.co.za/hearings/day-44"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "Julius Mkhwanazi finishes his evidence - conceding at least R70,000 in payments from V.M. (a businessman)."
+        },
+        {
+          "id": "d44-h2",
+          "text": "Police Minister Senzo Mchunu opened his testimony on the disbanding of the Political Killings Task Team.",
+          "label": "Established",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2025-12-04",
+              "url": "https://madlangacommission.co.za/hearings/day-44"
+            }
+          ],
+          "basis": "record",
+          "source_note": "Suspended Police Minister Senzo Mchunu opens his own testimony on the disbanding of the political killings task team."
+        }
+      ]
+    },
+    {
+      "id": "day-40",
+      "day": 40,
+      "date": "2025-11-28",
+      "witnesses": [
+        {
+          "name": "Lt-Gen Hilda Sinthumule",
+          "role": "Acting Deputy National Commissioner for Crime Detection"
+        }
+      ],
+      "in_camera": false,
+      "summary": "Lt-Gen Hilda Sinthumule gave evidence on the disbandment of the Political Killings Task Team.",
+      "highlights": [
+        {
+          "id": "d40-h1",
+          "text": "Sinthumule described the decision to disband the Political Killings Task Team as business unusual and said the move plunged the police service into chaos.",
+          "label": "Alleged",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2025-11-28",
+              "url": "https://madlangacommission.co.za/hearings/day-40"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "Lieutenant-General Hilda Sinthumule, testified on 28 November 2025, branding the decision to disband the Political Killings Task Team 'business unusual' and telling the commission the move plunged the police service into chaos."
+        }
+      ]
+    },
+    {
+      "id": "day-35",
+      "day": 35,
+      "date": "2025-11-18",
+      "witnesses": [
+        {
+          "name": "B.M. (described as a political fixer)",
+          "role": "North West businessman described in earlier evidence as a middleman"
+        }
+      ],
+      "in_camera": false,
+      "summary": "The commission's second hearing phase began: people implicated in the first hearing phase started giving their responses.",
+      "highlights": [
+        {
+          "id": "d35-h1",
+          "text": "The commission's second hearing phase started on Day 35 with B.M. (described as a political fixer), whom earlier witnesses had described as a middleman between Police Minister Senzo Mchunu and V.M. (a businessman).",
+          "label": "Established",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission (official), 2025-11-17",
+              "url": "https://criminaljusticecommission.org.za/media"
+            },
+            {
+              "link_text": "Madlanga Commission archive (independent), 2025-11-18",
+              "url": "https://madlangacommission.co.za/hearings/day-35"
+            }
+          ],
+          "basis": "record",
+          "source_note": "The second hearing phase started on Day 35. North West businessman B.M. (described as a political fixer) - cast by earlier witnesses as the middleman between suspended police minister Senzo Mchunu and alleged crime boss V.M. (a businessman) - finally takes the stand. Commission statement of 17 November 2025 on the start of the second hearing phase."
+        }
+      ]
+    },
+    {
+      "id": "day-33",
+      "day": 33,
+      "date": "2025-11-14",
+      "witnesses": [
+        {
+          "name": "Lt-Col Kelebogile Thepa",
+          "role": "Media head, Ekurhuleni Metro Police Department"
+        },
+        {
+          "name": "Witness D (protected witness)",
+          "role": "Protected witness, later identified as Marius van der Merwe"
+        }
+      ],
+      "in_camera": false,
+      "summary": "Ekurhuleni Metro Police evidence continued, including protected testimony.",
+      "highlights": [
+        {
+          "id": "d33-h1",
+          "text": "The protected witness known as Witness D, later identified as Marius van der Merwe, described an April 2022 incident in which he said a suspect was suffocated by officers and Julius Mkhwanazi ordered the body disposed of.",
+          "label": "Alleged",
+          "bombshell": true,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2025-11-14",
+              "url": "https://madlangacommission.co.za/hearings/day-33"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "The protected witness the record calls Witness D describes a night in April 2022 when he says a suspect was suffocated by officers in Brakpan and Julius Mkhwanazi ordered the body disposed of in a dam. Three weeks later that witness, Marius van der Merwe, was shot dead outside his home."
+        },
+        {
+          "id": "d33-h2",
+          "text": "Marius van der Merwe, who testified as Witness D, was killed outside his home on 5 December 2025.",
+          "label": "Established",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission (official), 2025-12-17",
+              "url": "https://criminaljusticecommission.org.za/media"
+            }
+          ],
+          "basis": "record",
+          "source_note": "Killed on 5 December 2025. Commission statement of 5 December 2025: the Commission has noted with profound sadness the brutal killing of one of its witnesses, Mr Marius van der Merwe. The archive (Day 33) records that he was shot dead outside his home three weeks after testifying."
+        }
+      ]
+    },
+    {
+      "id": "day-12",
+      "day": 12,
+      "date": "2025-10-14",
+      "witnesses": [
+        {
+          "name": "Witness X (protected witness)",
+          "role": "Protected witness"
+        }
+      ],
+      "in_camera": false,
+      "summary": "A protected witness gave evidence on WhatsApp messages.",
+      "highlights": [
+        {
+          "id": "d12-h1",
+          "text": "After a media challenge to plans for in-camera hearings, the protected Witness X took the commission through WhatsApp chats said to link V.M. (a businessman) to senior police and political figures.",
+          "label": "Alleged",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2025-10-14",
+              "url": "https://madlangacommission.co.za/hearings/day-12"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "The protected Witness X, who took the Commission through WhatsApp chats said to link alleged syndicate figure V.M. (a businessman) to senior police and political figures."
+        }
+      ]
+    },
+    {
+      "id": "day-8",
+      "day": 8,
+      "date": "2025-09-29",
+      "witnesses": [
+        {
+          "name": "Lt-Gen Dumisani Khumalo",
+          "role": "Head of SAPS Crime Intelligence"
+        }
+      ],
+      "in_camera": false,
+      "summary": "Crime Intelligence head Lt-Gen Dumisani Khumalo took the stand.",
+      "highlights": [
+        {
+          "id": "d8-h1",
+          "text": "Khumalo named alleged members of a 'Big Five' cartel that he said had infiltrated the police, the criminal justice system and politics.",
+          "label": "Alleged",
+          "bombshell": true,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2025-09-29",
+              "url": "https://madlangacommission.co.za/hearings/day-8"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "Crime Intelligence head Lieutenant General Dumisani Khumalo took the stand and named alleged members of a 'Big Five' cartel he said had infiltrated the police, the criminal justice system and politics."
+        }
+      ]
+    },
+    {
+      "id": "day-4",
+      "day": 4,
+      "date": "2025-09-22",
+      "witnesses": [
+        {
+          "name": "Gen Fannie Masemola",
+          "role": "National Commissioner of the South African Police Service"
+        }
+      ],
+      "in_camera": false,
+      "summary": "National Commissioner Gen Fannie Masemola gave evidence.",
+      "highlights": [
+        {
+          "id": "d4-h1",
+          "text": "Masemola gave evidence that, in large part, corroborated Mkhwanazi's account, most pointedly on how and why the Political Killings Task Team was disbanded.",
+          "label": "Alleged",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2025-09-22",
+              "url": "https://madlangacommission.co.za/hearings/day-4"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "National Commissioner General Fannie Masemola gives evidence that, in large part, corroborates Mkhwanazi's account - most pointedly on how and why the Political Killings Task Team was disbanded."
+        }
+      ]
+    },
+    {
+      "id": "day-3",
+      "day": 3,
+      "date": "2025-09-19",
+      "witnesses": [
+        {
+          "name": "Lt-Gen Nhlanhla Mkhwanazi",
+          "role": "KwaZulu-Natal provincial commissioner at the time of his July 2025 allegations; later appointed national head of the Hawks"
+        }
+      ],
+      "in_camera": false,
+      "summary": "Lt-Gen Nhlanhla Mkhwanazi completed his opening testimony.",
+      "highlights": [
+        {
+          "id": "d3-h1",
+          "text": "Mkhwanazi tied the disbandment of the Political Killings Task Team to his wider allegation of political interference and criminal infiltration of the SAPS.",
+          "label": "Alleged",
+          "bombshell": false,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2025-09-19",
+              "url": "https://madlangacommission.co.za/hearings/day-3"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "Mkhwanazi closes out the case he came to make, tying the disbandment of the Political Killings Task Team to his wider allegation of political interference and criminal infiltration of the SAPS."
+        }
+      ]
+    },
+    {
+      "id": "day-1",
+      "day": 1,
+      "date": "2025-09-17",
+      "witnesses": [
+        {
+          "name": "Lt-Gen Nhlanhla Mkhwanazi",
+          "role": "KwaZulu-Natal provincial commissioner at the time of his July 2025 allegations; later appointed national head of the Hawks"
+        }
+      ],
+      "in_camera": false,
+      "summary": "The commission opened its public hearings, with Lt-Gen Nhlanhla Mkhwanazi as the first witness.",
+      "highlights": [
+        {
+          "id": "d1-h1",
+          "text": "Lt-Gen Nhlanhla Mkhwanazi, the first witness, placed under oath his allegation that criminal syndicates had infiltrated South Africa's police, prosecution and political structures.",
+          "label": "Alleged",
+          "bombshell": true,
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2025-09-17",
+              "url": "https://madlangacommission.co.za/hearings/day-1"
+            },
+            {
+              "link_text": "Madlanga Commission (official), 2025-12-17",
+              "url": "https://criminaljusticecommission.org.za/media"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "Lt-Gen Nhlanhla Mkhwanazi takes the stand to lay out, under oath, his allegation that criminal syndicates have infiltrated South Africa's police, prosecution and political structures."
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "cachalia",
+      "name": "Firoz Cachalia",
+      "role": "Acting Minister of Police",
+      "days": [
+        208
+      ],
+      "claims": [
+        {
+          "text": "Warned that criminal networks were accumulating the power to prevent change in policing.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-12-15",
+              "url": "https://madlangacommission.co.za/hearings/day-208"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "Firoz Cachalia told the hearing that criminal networks are now accumulating the power to block reform itself."
+        }
+      ],
+      "response": null
+    },
+    {
+      "id": "mothibi",
+      "name": "Adv Andy Mothibi",
+      "role": "Head of the National Prosecuting Authority",
+      "days": [
+        207
+      ],
+      "claims": [
+        {
+          "text": "Said exculpatory evidence in the collapsed case against the National Commissioner was kept from him.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-12-14",
+              "url": "https://madlangacommission.co.za/hearings/day-207"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "The exculpatory material was kept from him."
+        }
+      ],
+      "response": null
+    },
+    {
+      "id": "ntshavheni",
+      "name": "Khumbudzo Ntshavheni",
+      "role": "Minister in the Presidency",
+      "days": [
+        206
+      ],
+      "claims": [
+        {
+          "text": "Said she asked the suspended Inspector-General of Intelligence to defer monitoring a live counter-intelligence operation.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-12-11",
+              "url": "https://madlangacommission.co.za/hearings/day-206"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "She wrote asking him to stand down until the operation was finished: 'It was a deferment and not a refusal.'"
+        }
+      ],
+      "response": null
+    },
+    {
+      "id": "batohi",
+      "name": "Adv Shamila Batohi",
+      "role": "Former head of the National Prosecuting Authority",
+      "days": [
+        204,
+        205
+      ],
+      "claims": [
+        {
+          "text": "Conceded that not following up a Hawks investigation into the head of the anti-corruption directorate was an oversight on her part.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-12-10",
+              "url": "https://madlangacommission.co.za/hearings/day-205"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "Advocate Shamila Batohi conceded that her failure to follow up the Hawks investigation into the head of the anti-corruption directorate was 'an oversight on my part'."
+        }
+      ],
+      "response": null
+    },
+    {
+      "id": "vm",
+      "name": "V.M. (a businessman)",
+      "role": "Businessman and accused person, testifying under subpoena",
+      "days": [
+        160,
+        192
+      ],
+      "claims": [
+        {
+          "text": "Testified that he paid R500,000 to former police minister Bheki Cele.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-11-11",
+              "url": "https://madlangacommission.co.za/hearings/day-192"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "He testified that he paid R500,000 to a former police minister. Mr Cele denies receiving anything from him."
+        }
+      ],
+      "response": "Cele denies receiving anything from him (Madlanga Commission archive, Day 192)."
+    },
+    {
+      "id": "johnson",
+      "name": "Adv Andrea Johnson",
+      "role": "Former head of the Investigating Directorate Against Corruption",
+      "days": [
+        144,
+        148
+      ],
+      "claims": [
+        {
+          "text": "A retired Hawks colonel alleged that she leaked a docket to shield Maj-Gen Feroz Khan in 2018.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-07-10",
+              "url": "https://madlangacommission.co.za/hearings/day-137"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "A retired Hawks colonel tells the commission that Andrea Johnson leaked a docket to shield General Feroz Khan in 2018."
+        }
+      ],
+      "response": "She said her memory needed jogging on the docket and invoked her right against self-incrimination (Day 144)."
+    },
+    {
+      "id": "sibiya",
+      "name": "Lt-Gen Shadrack Sibiya",
+      "role": "Suspended Deputy National Commissioner",
+      "days": [
+        62,
+        64
+      ],
+      "claims": [
+        {
+          "text": "Conceded under questioning that he took control of key Political Killings Task Team dockets and let them sit uninvestigated.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-02-20",
+              "url": "https://madlangacommission.co.za/hearings/day-64"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "Sibiya makes a series of concessions: that he took control of key task-team dockets and let them sit uninvestigated."
+        }
+      ],
+      "response": "Rejected the allegations against him and called the proceedings a witch-hunt (Day 62)."
+    },
+    {
+      "id": "mchunu",
+      "name": "Senzo Mchunu",
+      "role": "Minister of Police, on leave of absence",
+      "days": [
+        44,
+        45
+      ],
+      "claims": [
+        {
+          "text": "Defended the disbanding of the Political Killings Task Team as lawful housekeeping.",
+          "label": "Disputed",
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2025-12-05",
+              "url": "https://madlangacommission.co.za/hearings/day-45"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "Defending the disbanding of the political killings task team as lawful housekeeping."
+        }
+      ],
+      "response": "Denies the allegations against him (Briefly, 18 Dec 2026)."
+    },
+    {
+      "id": "julius-mkhwanazi",
+      "name": "Julius Mkhwanazi",
+      "role": "Suspended deputy chief, Ekurhuleni Metro Police Department",
+      "days": [
+        44
+      ],
+      "claims": [
+        {
+          "text": "Conceded receiving at least R70 000 in payments from V.M. (a businessman).",
+          "label": "Alleged",
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2025-12-04",
+              "url": "https://madlangacommission.co.za/hearings/day-44"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "Conceding at least R70,000 in payments from V.M. (a businessman)."
+        }
+      ],
+      "response": null
+    },
+    {
+      "id": "senona",
+      "name": "Maj-Gen Lesetja Senona",
+      "role": "Suspended KwaZulu-Natal Hawks provincial head",
+      "days": [
+        47
+      ],
+      "claims": [
+        {
+          "text": "Gave evidence on how 541 kg of cocaine came to be stored at the Port Shepstone organised-crime office before it disappeared.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-01-27",
+              "url": "https://madlangacommission.co.za/hearings/day-47"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "How a record 541kg cocaine seizure worth about R200 million came to be stored at the Port Shepstone Serious Organised Crime office."
+        }
+      ],
+      "response": null
+    },
+    {
+      "id": "khumalo",
+      "name": "Lt-Gen Dumisani Khumalo",
+      "role": "Head of SAPS Crime Intelligence",
+      "days": [
+        8,
+        200
+      ],
+      "claims": [
+        {
+          "text": "Named alleged members of a 'Big Five' cartel that he said had infiltrated the police, the criminal justice system and politics.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2025-09-29",
+              "url": "https://madlangacommission.co.za/hearings/day-8"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "Named alleged members of a 'Big Five' cartel he said had infiltrated the police, the criminal justice system and politics."
+        }
+      ],
+      "response": null
+    },
+    {
+      "id": "masemola",
+      "name": "Gen Fannie Masemola",
+      "role": "National Commissioner of the South African Police Service",
+      "days": [
+        4
+      ],
+      "claims": [
+        {
+          "text": "Gave evidence that largely corroborated Mkhwanazi's account of the disbandment of the Political Killings Task Team.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2025-09-22",
+              "url": "https://madlangacommission.co.za/hearings/day-4"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "Gives evidence that, in large part, corroborates Mkhwanazi's account - most pointedly on how and why the Political Killings Task Team was disbanded."
+        }
+      ],
+      "response": null
+    },
+    {
+      "id": "mkhwanazi",
+      "name": "Lt-Gen Nhlanhla Mkhwanazi",
+      "role": "KwaZulu-Natal provincial commissioner at the time; later appointed national head of the Hawks",
+      "days": [
+        1,
+        3
+      ],
+      "claims": [
+        {
+          "text": "Alleged that criminal syndicates had infiltrated the police, prosecution and political structures, and linked this to the disbandment of the Political Killings Task Team.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2025-09-17",
+              "url": "https://madlangacommission.co.za/hearings/day-1"
+            },
+            {
+              "link_text": "Madlanga Commission archive (independent), 2025-09-19",
+              "url": "https://madlangacommission.co.za/hearings/day-3"
+            }
+          ],
+          "basis": "testimony",
+          "source_note": "His allegation that criminal syndicates have infiltrated South Africa's police, prosecution and political structures."
+        }
+      ],
+      "response": null
+    }
+  ],
+  "chains": [
+    {
+      "id": "reporting-lines",
+      "title": "Who reported to whom",
+      "description": "How the allegations moved from a media briefing to the commission, the President and Parliament.",
+      "nodes": [
+        {
+          "id": "mkhwanazi",
+          "label": "Lt-Gen Nhlanhla Mkhwanazi",
+          "kind": "person"
+        },
+        {
+          "id": "president",
+          "label": "President Cyril Ramaphosa",
+          "kind": "person"
+        },
+        {
+          "id": "commission",
+          "label": "Madlanga Commission",
+          "kind": "body"
+        },
+        {
+          "id": "adhoc",
+          "label": "Parliament ad hoc committee",
+          "kind": "body"
+        },
+        {
+          "id": "taskteam",
+          "label": "Special investigations task team",
+          "kind": "body"
+        },
+        {
+          "id": "speaker",
+          "label": "Speaker of the National Assembly",
+          "kind": "body"
+        }
+      ],
+      "edges": [
+        {
+          "from": "mkhwanazi",
+          "to": "commission",
+          "text": "allegations made under oath from Day 1",
+          "label": "Established",
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2025-09-17",
+              "url": "https://madlangacommission.co.za/hearings/day-1"
+            }
+          ]
+        },
+        {
+          "from": "president",
+          "to": "commission",
+          "text": "established the commission, July 2025",
+          "label": "Proven",
+          "sources": [
+            {
+              "link_text": "Madlanga Commission (official), undated",
+              "url": "https://criminaljusticecommission.org.za/about"
+            }
+          ]
+        },
+        {
+          "from": "commission",
+          "to": "president",
+          "text": "interim reports (Dec 2025, May 2026); final report due 25 Jan 2027",
+          "label": "Proven",
+          "sources": [
+            {
+              "link_text": "South African Government, 2026-01-29",
+              "url": "https://www.gov.za/news/media-statements/president-cyril-ramaphosa-welcomes-madlanga-commission-interim-report-29-jan"
+            },
+            {
+              "link_text": "South African Government, 2026-09-19",
+              "url": "https://www.gov.za/news/media-statements/president-cyril-ramaphosa-grants-final-extension-madlanga-commission-report"
+            }
+          ]
+        },
+        {
+          "from": "president",
+          "to": "taskteam",
+          "text": "directed a special task team to investigate people identified by the commission",
+          "label": "Proven",
+          "sources": [
+            {
+              "link_text": "South African Government, 2026-01-29",
+              "url": "https://www.gov.za/news/media-statements/president-cyril-ramaphosa-welcomes-madlanga-commission-interim-report-29-jan"
+            }
+          ]
+        },
+        {
+          "from": "adhoc",
+          "to": "speaker",
+          "text": "final report adopted 14 Dec 2026, for submission to the Speaker",
+          "label": "Established",
+          "sources": [
+            {
+              "link_text": "TimesLIVE, 2026-12-15",
+              "url": "https://www.timeslive.co.za/politics/2026-12-15-senzo-mchunus-ties-to-fixer-brown-mogotsi-frowned-on-by-mps-in-ad-hoc-committee/"
+            }
+          ]
+        },
+        {
+          "from": "mkhwanazi",
+          "to": "adhoc",
+          "text": "allegations examined in parallel by Parliament",
+          "label": "Established",
+          "sources": [
+            {
+              "link_text": "Parliament, undated",
+              "url": "https://www.parliament.gov.za/ad-hoc-committee-gen-mkhwanazis-allegations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "allegation-chains",
+      "title": "Who alleged what about whom",
+      "description": "Allegations made in evidence, and responses where they are recorded. Every allegation stays Alleged until proven.",
+      "nodes": [
+        {
+          "id": "mkhwanazi",
+          "label": "Lt-Gen Nhlanhla Mkhwanazi",
+          "kind": "person"
+        },
+        {
+          "id": "pktt",
+          "label": "Disbandment of the Political Killings Task Team",
+          "kind": "allegation"
+        },
+        {
+          "id": "mchunu",
+          "label": "Senzo Mchunu, Minister of Police",
+          "kind": "person"
+        },
+        {
+          "id": "sibiya",
+          "label": "Lt-Gen Shadrack Sibiya",
+          "kind": "person"
+        },
+        {
+          "id": "khumalo",
+          "label": "Lt-Gen Dumisani Khumalo",
+          "kind": "person"
+        },
+        {
+          "id": "bigfive",
+          "label": "Alleged 'Big Five' cartel",
+          "kind": "allegation"
+        },
+        {
+          "id": "bm",
+          "label": "B.M. (described as a political fixer)",
+          "kind": "person"
+        },
+        {
+          "id": "vm",
+          "label": "V.M. (a businessman)",
+          "kind": "person"
+        },
+        {
+          "id": "cele",
+          "label": "Bheki Cele, former Minister of Police",
+          "kind": "person"
+        },
+        {
+          "id": "fn",
+          "label": "F.N. (a suspended detective)",
+          "kind": "person"
+        },
+        {
+          "id": "flynn",
+          "label": "Maj-Gen Hendrik Flynn",
+          "kind": "person"
+        },
+        {
+          "id": "senona",
+          "label": "Maj-Gen Lesetja Senona",
+          "kind": "person"
+        },
+        {
+          "id": "colonel",
+          "label": "A retired Hawks colonel",
+          "kind": "person"
+        },
+        {
+          "id": "johnson",
+          "label": "Adv Andrea Johnson, former IDAC head",
+          "kind": "person"
+        },
+        {
+          "id": "govender",
+          "label": "Lt-Col Deenadayalan Govender",
+          "kind": "person"
+        },
+        {
+          "id": "adhoc",
+          "label": "Parliament ad hoc committee",
+          "kind": "body"
+        }
+      ],
+      "edges": [
+        {
+          "from": "mkhwanazi",
+          "to": "pktt",
+          "text": "alleged the disbandment was political interference",
+          "label": "Alleged",
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2025-09-19",
+              "url": "https://madlangacommission.co.za/hearings/day-3"
+            }
+          ]
+        },
+        {
+          "from": "pktt",
+          "to": "mchunu",
+          "text": "directive issued by the Minister of Police",
+          "label": "Established",
+          "sources": [
+            {
+              "link_text": "TimesLIVE, 2026-12-15",
+              "url": "https://www.timeslive.co.za/politics/2026-12-15-senzo-mchunus-ties-to-fixer-brown-mogotsi-frowned-on-by-mps-in-ad-hoc-committee/"
+            }
+          ]
+        },
+        {
+          "from": "pktt",
+          "to": "sibiya",
+          "text": "alleged he helped weaken the task team",
+          "label": "Disputed",
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-02-18",
+              "url": "https://madlangacommission.co.za/hearings/day-62"
+            }
+          ]
+        },
+        {
+          "from": "khumalo",
+          "to": "bigfive",
+          "text": "named alleged members of the cartel",
+          "label": "Alleged",
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2025-09-29",
+              "url": "https://madlangacommission.co.za/hearings/day-8"
+            }
+          ]
+        },
+        {
+          "from": "adhoc",
+          "to": "mchunu",
+          "text": "found a longstanding association with B.M.",
+          "label": "Disputed",
+          "sources": [
+            {
+              "link_text": "TimesLIVE, 2026-12-15",
+              "url": "https://www.timeslive.co.za/politics/2026-12-15-senzo-mchunus-ties-to-fixer-brown-mogotsi-frowned-on-by-mps-in-ad-hoc-committee/"
+            }
+          ]
+        },
+        {
+          "from": "bm",
+          "to": "vm",
+          "text": "described as the link to V.M.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2025-11-18",
+              "url": "https://madlangacommission.co.za/hearings/day-35"
+            }
+          ]
+        },
+        {
+          "from": "vm",
+          "to": "cele",
+          "text": "said he paid Cele R500,000; Cele denies it",
+          "label": "Alleged",
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-11-11",
+              "url": "https://madlangacommission.co.za/hearings/day-192"
+            }
+          ]
+        },
+        {
+          "from": "fn",
+          "to": "sibiya",
+          "text": "said he acted on Sibiya's instruction",
+          "label": "Alleged",
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-03-17",
+              "url": "https://madlangacommission.co.za/hearings/day-79"
+            }
+          ]
+        },
+        {
+          "from": "flynn",
+          "to": "senona",
+          "text": "alleged irregular control of exhibit-safe keys",
+          "label": "Alleged",
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-05-06",
+              "url": "https://madlangacommission.co.za/hearings/day-102"
+            }
+          ]
+        },
+        {
+          "from": "colonel",
+          "to": "johnson",
+          "text": "alleged she leaked a docket to shield Maj-Gen Feroz Khan",
+          "label": "Alleged",
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-07-10",
+              "url": "https://madlangacommission.co.za/hearings/day-137"
+            }
+          ]
+        },
+        {
+          "from": "govender",
+          "to": "mchunu",
+          "text": "alleged the minister tried to steer his evidence",
+          "label": "Alleged",
+          "sources": [
+            {
+              "link_text": "Madlanga Commission archive (independent), 2026-08-21",
+              "url": "https://madlangacommission.co.za/hearings/day-164"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Evidence given before the commission consists of allegations and testimony, not findings. Claims stay Alleged until proven or decided by a court.",
+    "Day-by-day highlights are drawn mainly from the Madlanga Commission archive (madlangacommission.co.za), an independent civic project and not the official commission site, and are checked against official commission statements and news reports where these are cited.",
+    "The session log covers key witnesses and turning points, not every one of the 208 sitting days.",
+    "Private people who are accused or arrested, and junior police officers, are referred to by initials and a description.",
+    "Source links are kept as published. Where a link's address contains a person's name, the link text gives the outlet and publication date only.",
+    "To add a sitting day, add one object to the sessions list in data/madlanga.json. The page sorts sitting days newest first."
+  ],
+  "totals": {
+    "sitting_days": 208,
+    "witnesses": 128,
+    "as_of": "2026-12-15",
+    "sources": [
+      {
+        "link_text": "Madlanga Commission (official), 2026-12-15",
+        "url": "https://criminaljusticecommission.org.za/media"
+      }
+    ]
+  },
+  "source_exceptions": []
+}

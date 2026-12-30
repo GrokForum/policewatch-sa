@@ -16,6 +16,8 @@ Fails closed (exit 1) if:
   - a string outside a source URL names a private person from the Madlanga
     Commission story who must be referred to by initials (privacy rule 3);
     names inside source URLs are allowed, because source links are kept;
+  - a source on a domain listed in data/secondary_only_domains.json has no
+    other source beside it in the same sources list;
   - a CSV has no reviewed column allowlist, or a column that is not on it.
 """
 import csv
@@ -29,6 +31,7 @@ import oversight_schemas as ovs
 import privacy_names
 import groundwork
 import sources_schema as ss
+import secondary_sources
 import wave3_schemas as w3s
 from pw_common import (
     DATA_DIR,
@@ -40,7 +43,8 @@ from pw_common import (
 # Reviewed JSON data files and their validators. Anything else fails closed.
 JSON_FILES = ("sources.json", "stations.json", "satellites.json", "firearm_losses.json", "fleet_provinces.json",
               "performance.json", "oversight_timeline.json", "leadership.json",
-              "ipid_oversight.json", "station_scorecard.json", "politician_links.json")
+              "ipid_oversight.json", "station_scorecard.json", "politician_links.json",
+              "secondary_only_domains.json")
 # Reviewed CSV column allowlists (none yet).
 CSV_ALLOWLIST: dict = {}
 ALLOWED_SUFFIXES = {".json", ".csv"}
@@ -124,9 +128,13 @@ def check_json(path: Path, banned: set, stations_doc=None) -> tuple:
         failures = w3s.validate_scorecard(doc, stations_doc)
     elif name == "politician_links.json":
         failures = w3s.validate_politician_links(doc)
+    elif name == secondary_sources.CONFIG:
+        failures = secondary_sources.validate_config(doc)
     else:
         failures = [f"{name}: JSON file has no reviewed rule (fails closed)"]
     failures = list(failures) + scan_strings(_walk_strings(doc, name), banned)
+    if name != secondary_sources.CONFIG:
+        failures += secondary_sources.check_file(doc, path)
     if doc is not None:
         failures += groundwork.province_code_findings(doc, name)
     if name in privacy_names.CHECKED_FILES:
